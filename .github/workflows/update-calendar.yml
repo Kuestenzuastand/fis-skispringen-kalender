@@ -38,12 +38,28 @@ jobs:
       - name: FIS-Kalender abrufen & ICS erzeugen
         run: python generate_ics.py
 
-      - name: Änderungen committen und pushen (falls sich Termine geändert haben)
+      - name: Änderungen committen und pushen (inkl. 45-Tage-Keepalive)
         run: |
           UNTRACKED=$(git ls-files --others --exclude-standard docs/)
+          LAST_COMMIT_TS=$(git log -1 --format=%ct)
+          NOW_TS=$(date +%s)
+          AGE_DAYS=$(( (NOW_TS - LAST_COMMIT_TS) / 86400 ))
+
           if [ -z "$UNTRACKED" ] && git diff --quiet -I'^DTSTAMP:' -- docs/*.ics; then
-            echo "Keine Termin- oder Zeitänderungen gefunden."
-            git checkout -- docs/
+            if [ "$AGE_DAYS" -lt 45 ]; then
+              echo "Keine Terminänderungen (letzter Commit vor ${AGE_DAYS} Tagen)."
+              git checkout -- docs/
+              exit 0
+            fi
+            echo "Keepalive fällig (letzter Commit vor ${AGE_DAYS} Tagen) – aktualisiere docs/status.json."
+            git checkout -- docs/*.ics docs/index.html
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add docs/status.json
+            if ! git diff --cached --quiet; then
+              git commit -m "chore: Keepalive-Check ($(date -u '+%Y-%m-%d'))"
+              git push
+            fi
             exit 0
           fi
 
