@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FIS Skispringen – Auto-Update Kalender</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 2rem 1rem;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; }
+    h1 { margin: 0 0 .4rem; font-size: 1.9rem; }
+    .sub { color: var(--muted); margin: 0 0 1.8rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+    }
+    .card h2 { margin: 0 0 .35rem; font-size: 1.1rem; }
+    .card p { margin: 0 0 1rem; color: var(--muted); font-size: .9rem; }
+    .btns { display: flex; flex-wrap: wrap; gap: .5rem; }
+    a.btn, button.btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #082f49;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      border-radius: 8px;
+      padding: .5rem .85rem;
+      font-size: .88rem;
+      cursor: pointer;
+    }
+    a.btn:hover, button.btn:hover { background: var(--accent-hover); color: #fff; }
+    a.btn.secondary, button.btn.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    a.btn.secondary:hover, button.btn.secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .stats {
+      display: flex; flex-wrap: wrap; gap: 1.5rem;
+      font-size: .9rem; color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+    .stats strong { color: var(--text); }
+    table {
+      width: 100%; border-collapse: collapse;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; overflow: hidden;
+    }
+    th, td {
+      text-align: left; padding: .75rem .9rem;
+      border-bottom: 1px solid var(--border); font-size: .92rem;
+    }
+    th { color: var(--muted); font-weight: 600; font-size: .82rem; text-transform: uppercase; }
+    tr:last-child td { border-bottom: none; }
+    td a { color: var(--text); text-decoration: none; }
+    td a:hover { color: var(--accent); text-decoration: underline; }
+    .badge {
+      display: inline-block; padding: .15rem .55rem; border-radius: 999px;
+      font-size: .78rem; font-weight: 600; white-space: nowrap;
+    }
+    .badge.ok { background: rgba(34,197,94,.18); color: #86efac; }
+    .badge.pending { background: rgba(245,158,11,.18); color: #fcd34d; }
+    footer { margin-top: 2rem; color: var(--muted); font-size: .85rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>🎿 FIS Skispringen – Live-Kalender</h1>
+    <p class="sub">Weltcup, Nordische Ski-WM, Skiflug-WM &amp; Olympische Winterspiele – automatisch aktualisiert aus offiziellen FIS-Daten inkl. Event-Programmen.</p>
+
+    <div class="stats">
+      <div><strong>123</strong> Termine gesamt</div>
+      <div><strong>98</strong> mit exakter Startzeit</div>
+      <div>Saisons: <strong>2026/27, 2027/28</strong></div>
+      <div>Stand: <strong>03.12.2026, 18:56 Uhr MEZ/MESZ</strong></div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Komplett-Kalender (Empfohlen)</h2>
+        <p>Alle Weltcups, WMs, Skiflug-WMs &amp; Olympia – Herren, Damen, Mixed inkl. Qualifikationen.</p>
+        <div class="btns">
+          <a class="btn sub-link" data-file="skispringen.ics" href="skispringen.ics">Abonnieren</a>
+          <button class="btn secondary copy-btn" data-file="skispringen.ics">URL kopieren</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Ohne Qualifikationen</h2>
+        <p>Nur die Hauptwettkämpfe (Herren, Damen &amp; Mixed).</p>
+        <div class="btns">
+          <a class="btn sub-link" data-file="skispringen-ohne-quali.ics" href="skispringen-ohne-quali.ics">Abonnieren</a>
+          <button class="btn secondary copy-btn" data-file="skispringen-ohne-quali.ics">URL kopieren</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Nur Herren (+ Mixed)</h2>
+        <p>Herren-Wettkämpfe &amp; Qualifikationen inkl. Mixed-Team.</p>
+        <div class="btns">
+          <a class="btn sub-link" data-file="skispringen-herren.ics" href="skispringen-herren.ics">Abonnieren</a>
+          <button class="btn secondary copy-btn" data-file="skispringen-herren.ics">URL kopieren</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Nur Damen (+ Mixed)</h2>
+        <p>Damen-Wettkämpfe &amp; Qualifikationen inkl. Mixed-Team.</p>
+        <div class="btns">
+          <a class="btn sub-link" data-file="skispringen-damen.ics" href="skispringen-damen.ics">Abonnieren</a>
+          <button class="btn secondary copy-btn" data-file="skispringen-damen.ics">URL kopieren</button>
+        </div>
+      </div>
+    </div>
+
+    <h2>Nächste Termine (MEZ/MESZ)</h2>
+    <table>
+      <thead>
+        <tr><th>Zeit (DE)</th><th>Wettbewerb</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>04.12.2026 · 14:15 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7821" target="_blank" rel="noopener">🎿 WC Damen: Wisla – Qualifikation – Einzel (Großschanze)</a></td><td><span class="badge ok">Uhrzeit bestätigt</span></td></tr>
+<tr><td>04.12.2026 · 15:45 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7822" target="_blank" rel="noopener">🎿 WC Damen: Wisla – Einzel (Großschanze)</a></td><td><span class="badge ok">Uhrzeit bestätigt</span></td></tr>
+<tr><td>04.12.2026 · 18:00 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7804" target="_blank" rel="noopener">🎿 WC Herren: Wisla – Qualifikation – Einzel (Großschanze)</a></td><td><span class="badge ok">Uhrzeit bestätigt</span></td></tr>
+<tr><td>05.12.2026 · 11:15 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=8014" target="_blank" rel="noopener">🎿 WC Damen: Wisla – Qualifikation – Einzel (Großschanze)</a></td><td><span class="badge ok">Uhrzeit bestätigt</span></td></tr>
+<tr><td>05.12.2026 · 12:45 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7823" target="_blank" rel="noopener">🎿 WC Damen: Wisla – Einzel (Großschanze)</a></td><td><span class="badge ok">Uhrzeit bestätigt</span></td></tr>
+<tr><td>05.12.2026 · 16:00 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7805" target="_blank" rel="noopener">🎿 WC Herren: Wisla – Einzel (Großschanze)</a></td><td><span class="badge ok">Uhrzeit bestätigt</span></td></tr>
+<tr><td>06.12.2026 · 14:00 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=8015" target="_blank" rel="noopener">🎿 WC Herren: Wisla – Qualifikation – Einzel (Großschanze)</a></td><td><span class="badge ok">Uhrzeit bestätigt</span></td></tr>
+<tr><td>06.12.2026 · 15:40 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7806" target="_blank" rel="noopener">🎿 WC Herren: Wisla – Einzel (Großschanze)</a></td><td><span class="badge ok">Uhrzeit bestätigt</span></td></tr>
+<tr><td>11.12.2026 · 11:45 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7824" target="_blank" rel="noopener">🎿 WC Damen: Titisee-Neustadt – Qualifikation – Einzel (Großschanze)</a></td><td><span class="badge ok">Uhrzeit bestätigt</span></td></tr>
+<tr><td>11.12.2026 · 16:10 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7808" target="_blank" rel="noopener">🎿 WC Herren: Titisee-Neustadt – Team (Großschanze)</a></td><td><span class="badge ok">Uhrzeit bestätigt</span></td></tr>
+<tr><td>12.12.2026 · 10:00 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7809" target="_blank" rel="noopener">🎿 WC Herren: Titisee-Neustadt – Qualifikation – Einzel (Großschanze)</a></td><td><span class="badge ok">Uhrzeit bestätigt</span></td></tr>
+<tr><td>12.12.2026 · 13:00 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7825" target="_blank" rel="noopener">🎿 WC Damen: Titisee-Neustadt – Einzel (Großschanze)</a></td><td><span class="badge ok">Uhrzeit bestätigt</span></td></tr>
+<tr><td>12.12.2026 · 15:40 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7810" target="_blank" rel="noopener">🎿 WC Herren: Titisee-Neustadt – Einzel (Großschanze)</a></td><td><span class="badge ok">Uhrzeit bestätigt</span></td></tr>
+<tr><td>13.12.2026 · 13:00 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7826" target="_blank" rel="noopener">🎿 WC Damen: Titisee-Neustadt – Einzel (Großschanze)</a></td><td><span class="badge ok">Uhrzeit bestätigt</span></td></tr>
+<tr><td>13.12.2026 · 15:30 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7811" target="_blank" rel="noopener">🎿 WC Herren: Titisee-Neustadt – Einzel (Großschanze)</a></td><td><span class="badge ok">Uhrzeit bestätigt</span></td></tr>
+      </tbody>
+    </table>
+
+    <footer>
+      Tipp für Google Kalender: „URL kopieren“ klicken → Google Kalender im Browser öffnen → links neben „Weitere Kalender“ auf <strong>+</strong> → <strong>Per URL</strong> → Link einfügen.<br />
+      Datenquelle: <a href="https://www.fis-ski.com/DB/ski-jumping/calendar-results.html" style="color:var(--accent)">fis-ski.com</a>
+    </footer>
+  </div>
+
+  <script>
+    function fullHttpsUrl(file) {
+      return new URL(file, window.location.href).href;
+    }
+    document.querySelectorAll('.sub-link').forEach(a => {
+      const file = a.dataset.file;
+      if (window.location.protocol.startsWith('http')) {
+        a.href = fullHttpsUrl(file).replace(/^https?:/, 'webcal:');
+      }
+    });
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const url = fullHttpsUrl(btn.dataset.file);
+        await navigator.clipboard.writeText(url);
+        const orig = btn.textContent;
+        btn.textContent = 'Kopiert!';
+        setTimeout(() => btn.textContent = orig, 1800);
+      });
+    });
+  </script>
+</body>
+</html>
