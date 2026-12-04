@@ -10,7 +10,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:fis-jp-race-7796@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20261120T130000Z
 DTEND:20261120T141500Z
 SUMMARY:🎿 WC Herren: Lillehammer – Qualifikation – Einzel (Großscha
@@ -30,7 +30,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7794@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20261120T150000Z
 DTEND:20261120T171500Z
 SUMMARY:🎿 WC Mixed: Lillehammer – Mixed-Team (Großschanze)
@@ -49,7 +49,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7795@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20261121T155000Z
 DTEND:20261121T175000Z
 SUMMARY:🎿 WC Herren: Lillehammer – Einzel (Großschanze)
@@ -68,7 +68,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-8010@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20261122T133000Z
 DTEND:20261122T144500Z
 SUMMARY:🎿 WC Herren: Lillehammer – Qualifikation – Einzel (Großscha
@@ -88,7 +88,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7797@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20261122T150000Z
 DTEND:20261122T170000Z
 SUMMARY:🎿 WC Herren: Lillehammer – Einzel (Großschanze)
@@ -107,7 +107,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7801@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20261127T161500Z
 DTEND:20261127T173000Z
 SUMMARY:🎿 WC Herren: Ruka – Qualifikation – Einzel (Großschanze)
@@ -126,7 +126,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7802@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20261128T153000Z
 DTEND:20261128T173000Z
 SUMMARY:🎿 WC Herren: Ruka – Einzel (Großschanze)
@@ -145,7 +145,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-8044@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20261129T121500Z
 DTEND:20261129T133000Z
 SUMMARY:🎿 WC Herren: Ruka – Qualifikation – Einzel (Großschanze)
@@ -164,7 +164,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7803@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20261129T132000Z
 DTEND:20261129T152000Z
 SUMMARY:🎿 WC Herren: Ruka – Einzel (Großschanze)
@@ -183,17 +183,16 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7804@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20261204T170000Z
 DTEND:20261204T181500Z
 SUMMARY:🎿 WC Herren: Wisla – Qualifikation – Einzel (Großschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Qualifikati
- on – Einzel (Großschanze) (Herren)\nOrt: Wisla (POL)\nSchanze: HS 134\n
- Startzeit (Ortszeit): 18:00 (Europe/Warsaw) [Quelle: FIS Datenbank]\n\nSta
- rtliste & Ergebnisse: https://www.fis-ski.com/DB/general/results.html?seas
- oncode=2027&sectorcode=JP&raceid=7804\nFIS Event-Übersicht: https://www.f
- is-ski.com/DB/general/event-details.html?sectorcode=JP&eventid=63026&seaso
- ncode=2027
+ on – Einzel (Großschanze) (Herren)\nOrt: Wisla (POL)\nStartzeit (Ortsze
+ it): 18:00 (Europe/Warsaw) [Quelle: FIS Datenbank]\n\nStartliste & Ergebni
+ sse: https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&secto
+ rcode=JP&raceid=7804\nFIS Event-Übersicht: https://www.fis-ski.com/DB/gen
+ eral/event-details.html?sectorcode=JP&eventid=63026&seasoncode=2027
 LOCATION:Wisla\, POL
 URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
  ode=JP&raceid=7804
@@ -203,16 +202,16 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7805@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20261205T150000Z
 DTEND:20261205T170000Z
 SUMMARY:🎿 WC Herren: Wisla – Einzel (Großschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Einzel (Gro
- ßschanze) (Herren)\nOrt: Wisla (POL)\nSchanze: HS 134\nStartzeit (Ortszei
- t): 16:00 (Europe/Warsaw) [Quelle: FIS Event-Programm]\n\nStartliste & Erg
- ebnisse: https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&s
- ectorcode=JP&raceid=7805\nFIS Event-Übersicht: https://www.fis-ski.com/DB
- /general/event-details.html?sectorcode=JP&eventid=63026&seasoncode=2027
+ ßschanze) (Herren)\nOrt: Wisla (POL)\nStartzeit (Ortszeit): 16:00 (Europe
+ /Warsaw) [Quelle: FIS Datenbank]\n\nStartliste & Ergebnisse: https://www.f
+ is-ski.com/DB/general/results.html?seasoncode=2027&sectorcode=JP&raceid=78
+ 05\nFIS Event-Übersicht: https://www.fis-ski.com/DB/general/event-details
+ .html?sectorcode=JP&eventid=63026&seasoncode=2027
 LOCATION:Wisla\, POL
 URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
  ode=JP&raceid=7805
@@ -222,17 +221,16 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-8015@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20261206T130000Z
 DTEND:20261206T141500Z
 SUMMARY:🎿 WC Herren: Wisla – Qualifikation – Einzel (Großschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Qualifikati
- on – Einzel (Großschanze) (Herren)\nOrt: Wisla (POL)\nSchanze: HS 134\n
- Startzeit (Ortszeit): 14:00 (Europe/Warsaw) [Quelle: FIS Event-Programm]\n
- \nStartliste & Ergebnisse: https://www.fis-ski.com/DB/general/results.html
- ?seasoncode=2027&sectorcode=JP&raceid=8015\nFIS Event-Übersicht: https://
- www.fis-ski.com/DB/general/event-details.html?sectorcode=JP&eventid=63026&
- seasoncode=2027
+ on – Einzel (Großschanze) (Herren)\nOrt: Wisla (POL)\nStartzeit (Ortsze
+ it): 14:00 (Europe/Warsaw) [Quelle: FIS Datenbank]\n\nStartliste & Ergebni
+ sse: https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&secto
+ rcode=JP&raceid=8015\nFIS Event-Übersicht: https://www.fis-ski.com/DB/gen
+ eral/event-details.html?sectorcode=JP&eventid=63026&seasoncode=2027
 LOCATION:Wisla\, POL
 URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
  ode=JP&raceid=8015
@@ -242,16 +240,16 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7806@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20261206T144000Z
 DTEND:20261206T164000Z
 SUMMARY:🎿 WC Herren: Wisla – Einzel (Großschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Einzel (Gro
- ßschanze) (Herren)\nOrt: Wisla (POL)\nSchanze: HS 134\nStartzeit (Ortszei
- t): 15:40 (Europe/Warsaw) [Quelle: FIS Event-Programm]\n\nStartliste & Erg
- ebnisse: https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&s
- ectorcode=JP&raceid=7806\nFIS Event-Übersicht: https://www.fis-ski.com/DB
- /general/event-details.html?sectorcode=JP&eventid=63026&seasoncode=2027
+ ßschanze) (Herren)\nOrt: Wisla (POL)\nStartzeit (Ortszeit): 15:40 (Europe
+ /Warsaw) [Quelle: FIS Datenbank]\n\nStartliste & Ergebnisse: https://www.f
+ is-ski.com/DB/general/results.html?seasoncode=2027&sectorcode=JP&raceid=78
+ 06\nFIS Event-Übersicht: https://www.fis-ski.com/DB/general/event-details
+ .html?sectorcode=JP&eventid=63026&seasoncode=2027
 LOCATION:Wisla\, POL
 URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
  ode=JP&raceid=7806
@@ -261,7 +259,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7808@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20261211T151000Z
 DTEND:20261211T172500Z
 SUMMARY:🎿 WC Herren: Titisee-Neustadt – Team (Großschanze)
@@ -280,7 +278,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7809@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20261212T090000Z
 DTEND:20261212T101500Z
 SUMMARY:🎿 WC Herren: Titisee-Neustadt – Qualifikation – Einzel (Gro
@@ -301,7 +299,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7810@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20261212T144000Z
 DTEND:20261212T164000Z
 SUMMARY:🎿 WC Herren: Titisee-Neustadt – Einzel (Großschanze)
@@ -320,7 +318,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7811@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20261213T143000Z
 DTEND:20261213T163000Z
 SUMMARY:🎿 WC Herren: Titisee-Neustadt – Einzel (Großschanze)
@@ -339,7 +337,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7813@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20261218T160000Z
 DTEND:20261218T171500Z
 SUMMARY:🎿 WC Herren: Engelberg – Qualifikation – Einzel (Großschanz
@@ -360,7 +358,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7815@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20261219T150000Z
 DTEND:20261219T170000Z
 SUMMARY:🎿 WC Herren: Engelberg – Einzel (Großschanze)
@@ -379,7 +377,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7816@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20261220T150000Z
 DTEND:20261220T170000Z
 SUMMARY:🎿 WC Herren: Engelberg – Einzel (Großschanze)
@@ -398,7 +396,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7828@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20261228T164500Z
 DTEND:20261228T180000Z
 SUMMARY:🎿 WC Herren: Oberstdorf – Qualifikation – Einzel (Großschan
@@ -419,7 +417,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7830@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20261229T153000Z
 DTEND:20261229T173000Z
 SUMMARY:🎿 WC Herren: Oberstdorf – Einzel (Großschanze)
@@ -438,7 +436,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7832@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20261231T153000Z
 DTEND:20261231T164500Z
 SUMMARY:🎿 WC Herren: Garmisch-Partenkirchen – Qualifikation – Einzel
@@ -459,7 +457,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7835@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20270101T153000Z
 DTEND:20270101T173000Z
 SUMMARY:🎿 WC Herren: Garmisch-Partenkirchen – Einzel (Großschanze)
@@ -479,7 +477,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7837@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20270102T164500Z
 DTEND:20270102T180000Z
 SUMMARY:🎿 WC Herren: Innsbruck – Qualifikation – Einzel (Großschanz
@@ -500,7 +498,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7839@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20270103T153000Z
 DTEND:20270103T173000Z
 SUMMARY:🎿 WC Herren: Innsbruck – Einzel (Großschanze)
@@ -519,7 +517,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7841@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20270105T154000Z
 DTEND:20270105T165500Z
 SUMMARY:🎿 WC Herren: Bischofshofen – Qualifikation – Einzel (Großsc
@@ -540,7 +538,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7843@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20270106T153000Z
 DTEND:20270106T173000Z
 SUMMARY:🎿 WC Herren: Bischofshofen – Einzel (Großschanze)
@@ -560,7 +558,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7856@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20270115T161500Z
 DTEND:20270115T173000Z
 SUMMARY:🎿 WC Herren: Zakopane – Qualifikation – Einzel (Großschanze
@@ -581,7 +579,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7855@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20270116T150000Z
 DTEND:20270116T171500Z
 SUMMARY:🎿 WC Herren: Zakopane – Team (Großschanze)
@@ -600,7 +598,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7857@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20270117T150000Z
 DTEND:20270117T170000Z
 SUMMARY:🎿 WC Herren: Zakopane – Einzel (Großschanze)
@@ -619,7 +617,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7861@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20270122T054500Z
 DTEND:20270122T070000Z
 SUMMARY:🎿 WC Herren: Sapporo – Qualifikation – Einzel (Großschanze)
@@ -639,7 +637,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7858@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20270123T043000Z
 DTEND:20270123T064500Z
 SUMMARY:🎿 WC Mixed: Sapporo – Mixed-Team (Großschanze)
@@ -658,7 +656,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7862@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20270123T071500Z
 DTEND:20270123T091500Z
 SUMMARY:🎿 WC Herren: Sapporo – Einzel (Großschanze)
@@ -677,7 +675,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-8043@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20270124T003000Z
 DTEND:20270124T014500Z
 SUMMARY:🎿 WC Herren: Sapporo – Qualifikation – Einzel (Großschanze)
@@ -697,7 +695,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7863@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20270124T020000Z
 DTEND:20270124T040000Z
 SUMMARY:🎿 WC Herren: Sapporo – Einzel (Großschanze)
@@ -716,7 +714,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7866@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20270129T131500Z
 DTEND:20270129T143000Z
 SUMMARY:🎿 WC Herren: Willingen – Qualifikation – Einzel (Großschanz
@@ -737,7 +735,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7864@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20270129T151000Z
 DTEND:20270129T172500Z
 SUMMARY:🎿 WC Mixed: Willingen – Mixed-Team (Großschanze)
@@ -756,7 +754,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7868@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20270130T151000Z
 DTEND:20270130T171000Z
 SUMMARY:🎿 WC Herren: Willingen – Einzel (Großschanze)
@@ -775,7 +773,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7870@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20270131T150500Z
 DTEND:20270131T170500Z
 SUMMARY:🎿 WC Herren: Willingen – Einzel (Großschanze)
@@ -794,7 +792,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7872@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART;VALUE=DATE:20270206
 DTEND;VALUE=DATE:20270207
 SUMMARY:🎿 WC Herren: Lake Placid – Qualifikation – Einzel (Großscha
@@ -815,7 +813,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7874@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART;VALUE=DATE:20270206
 DTEND;VALUE=DATE:20270207
 SUMMARY:🎿 WC Herren: Lake Placid – Einzel (Großschanze)
@@ -835,7 +833,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7876@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART;VALUE=DATE:20270207
 DTEND;VALUE=DATE:20270208
 SUMMARY:🎿 WC Mixed: Lake Placid – Mixed-Team (Großschanze)
@@ -855,7 +853,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7881@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20270213T140500Z
 DTEND:20270213T162000Z
 SUMMARY:🎿 WC Herren: Lahti – Team (Großschanze)
@@ -874,7 +872,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7880@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20270214T141500Z
 DTEND:20270214T153000Z
 SUMMARY:🎿 WC Herren: Lahti – Qualifikation – Einzel (Großschanze)
@@ -894,7 +892,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7882@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20270214T154500Z
 DTEND:20270214T174500Z
 SUMMARY:🎿 WC Herren: Lahti – Einzel (Großschanze)
@@ -913,7 +911,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7887@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20270219T151500Z
 DTEND:20270219T163000Z
 SUMMARY:🎿 WC Herren: Vikersund – Qualifikation – Skifliegen Einzel
@@ -932,7 +930,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7888@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20270220T143000Z
 DTEND:20270220T163000Z
 SUMMARY:🎿 WC Herren: Vikersund – Skifliegen Einzel
@@ -951,7 +949,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7889@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20270221T151500Z
 DTEND:20270221T171500Z
 SUMMARY:🎿 WC Herren: Vikersund – Skifliegen Einzel
@@ -970,7 +968,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7922@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART;VALUE=DATE:20270227
 DTEND;VALUE=DATE:20270228
 SUMMARY:🏆 WM Mixed: Falun – Mixed-Team (Normalschanze)
@@ -990,7 +988,7 @@ CATEGORIES:Skispringen,Nordische Ski-WM
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7923@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART;VALUE=DATE:20270228
 DTEND;VALUE=DATE:20270301
 SUMMARY:🏆 WM Herren: Falun – Qualifikation – Einzel (Normalschanze)
@@ -1010,7 +1008,7 @@ CATEGORIES:Skispringen,Nordische Ski-WM
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7924@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART;VALUE=DATE:20270228
 DTEND;VALUE=DATE:20270301
 SUMMARY:🏆 WM Herren: Falun – Einzel (Normalschanze)
@@ -1029,7 +1027,7 @@ CATEGORIES:Skispringen,Nordische Ski-WM
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7926@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART;VALUE=DATE:20270304
 DTEND;VALUE=DATE:20270305
 SUMMARY:🏆 WM Herren: Falun – Team (Großschanze)
@@ -1048,7 +1046,7 @@ CATEGORIES:Skispringen,Nordische Ski-WM
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7929@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART;VALUE=DATE:20270306
 DTEND;VALUE=DATE:20270307
 SUMMARY:🏆 WM Herren: Falun – Qualifikation – Einzel (Großschanze)
@@ -1068,7 +1066,7 @@ CATEGORIES:Skispringen,Nordische Ski-WM
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7930@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART;VALUE=DATE:20270306
 DTEND;VALUE=DATE:20270307
 SUMMARY:🏆 WM Herren: Falun – Einzel (Großschanze)
@@ -1087,7 +1085,7 @@ CATEGORIES:Skispringen,Nordische Ski-WM
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7891@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART;VALUE=DATE:20270313
 DTEND;VALUE=DATE:20270314
 SUMMARY:🎿 WC Herren: Oslo – Qualifikation – Einzel (Großschanze)
@@ -1107,7 +1105,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7893@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART;VALUE=DATE:20270313
 DTEND;VALUE=DATE:20270314
 SUMMARY:🎿 WC Herren: Oslo – Einzel (Großschanze)
@@ -1126,7 +1124,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7895@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART;VALUE=DATE:20270314
 DTEND;VALUE=DATE:20270315
 SUMMARY:🎿 WC Herren: Oslo – Einzel (Großschanze)
@@ -1145,7 +1143,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7896@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20270318T090000Z
 DTEND:20270318T101500Z
 SUMMARY:🎿 WC Herren: Planica – Qualifikation – Skifliegen Einzel
@@ -1164,7 +1162,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7897@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20270319T140000Z
 DTEND:20270319T160000Z
 SUMMARY:🎿 WC Herren: Planica – Skifliegen Einzel
@@ -1183,7 +1181,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7899@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20270320T083000Z
 DTEND:20270320T104500Z
 SUMMARY:🎿 WC Herren: Planica – Team (Skifliegen)
@@ -1202,7 +1200,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7900@fis-skispringen-kalender
-DTSTAMP:20261203T181839Z
+DTSTAMP:20261204T051810Z
 DTSTART:20270321T090000Z
 DTEND:20270321T110000Z
 SUMMARY:🎿 WC Herren: Planica – Skifliegen Einzel
