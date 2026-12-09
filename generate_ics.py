@@ -1409,6 +1409,11 @@ def main() -> int:
     landing = build_landing_page(races, standings, now_utc, seasons)
     (out_dir / "index.html").write_text(landing, encoding="utf-8")
 
+    sorted_schedule = sorted(
+        races,
+        key=lambda r: (r.race_date, r.start_time_local or "99:99", int(r.race_id) if r.race_id.isdigit() else 0),
+    )
+
     summary_json = {
         "generated_utc": now_utc.isoformat(),
         "seasons": seasons,
@@ -1428,6 +1433,26 @@ def main() -> int:
                 for s in standings.get("l", [])
             ],
         },
+        "schedule": [
+            {
+                "race_id": r.race_id,
+                "codex": r.codex,
+                "category": r.category,
+                "place": r.place,
+                "country": r.country,
+                "date": r.race_date.isoformat(),
+                "start_utc": r.start_utc.isoformat() if r.start_utc else None,
+                "gender": r.gender,
+                "discipline": translate_discipline(r.discipline_en, r.gender),
+                "is_qualification": r.is_qualification,
+                "is_team": r.is_team,
+                "cancelled": r.cancelled,
+                "hill_info": r.hill_info,
+                "has_results": bool(r.results_top10),
+            }
+            for r in sorted_schedule
+            if not r.cancelled
+        ],
     }
     (out_dir / "status.json").write_text(json.dumps(summary_json, indent=2, ensure_ascii=False), encoding="utf-8")
     log.info("Fertig! Landing-Page: %s", out_dir / "index.html")
