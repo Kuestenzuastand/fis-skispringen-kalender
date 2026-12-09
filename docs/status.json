@@ -1,11 +1,11 @@
 {
-  "generated_utc": "2026-12-04T05:18:10.627933+00:00",
+  "generated_utc": "2026-12-09T17:18:04.245885+00:00",
   "seasons": [
     2027,
     2028
   ],
-  "total_events": 123,
+  "total_events": 124,
   "timed_from_fis_db": 25,
-  "timed_from_fis_pdf": 73,
+  "timed_from_fis_pdf": 74,
   "all_day_pending": 25
 }
