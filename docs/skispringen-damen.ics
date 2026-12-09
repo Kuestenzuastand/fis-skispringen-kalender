@@ -5,22 +5,30 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:FIS Skispringen – Damen & Mixed
 X-WR-CALDESC:Weltcup\, WM\, Skiflug-WM & Olympia – Damen inkl. Mixed-Team
-  & Qualifikationen.
+ \, Qualifikationen\, Ergebnissen & Gesamtweltcup.
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:fis-jp-race-7798@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20261120T093000Z
 DTEND:20261120T104500Z
 SUMMARY:🎿 WC Damen: Lillehammer – Qualifikation – Einzel (Großschan
  ze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Qualifikati
  on – Einzel (Großschanze) (Damen)\nOrt: Lillehammer (NOR)\nStartzeit (O
- rtszeit): 10:30 (Europe/Oslo) [Quelle: FIS Datenbank]\n\nStartliste & Erge
- bnisse: https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&se
- ctorcode=JP&raceid=7798\nFIS Event-Übersicht: https://www.fis-ski.com/DB/
- general/event-details.html?sectorcode=JP&eventid=63024&seasoncode=2027
+ rtszeit): 10:30 (Europe/Oslo) [Quelle: FIS Datenbank]\n\n🏁 Offizielles 
+ Ergebnis (Top 10):\n🥇 Ingvild Synnoeve Midtskogen (NOR) · 130.5m · 12
+ 1.4 Pkt.\n🥈 Gyda Westvold Hansen (NOR) · 129.5m · 121.0 Pkt.\n🥉 Ei
+ rin Maria Kvandal (NOR) · 127.5m · 118.9 Pkt.\n4. Nozomi Maruyama (JPN) 
+ · 128.0m · 116.9 Pkt.\n5. Heidi Dyhre Traaserud (NOR) · 127.0m · 115.1
+  Pkt.\n6. Selina Freitag (GER) · 125.5m · 113.8 Pkt.\n7. Yuki Ito (JPN) 
+ · 133.0m · 112.4 Pkt.\n8. Nika Prevc (SLO) · 126.0m · 111.0 Pkt.\n9. Y
+ uka Seto (JPN) · 128.0m · 110.9 Pkt.\n10. Agnes Reisch (GER) · 126.5m 
+ · 108.4 Pkt.\n\nStartliste & Ergebnisse: https://www.fis-ski.com/DB/gener
+ al/results.html?seasoncode=2027&sectorcode=JP&raceid=7798\nFIS Event-Über
+ sicht: https://www.fis-ski.com/DB/general/event-details.html?sectorcode=JP
+ &eventid=63024&seasoncode=2027
 LOCATION:Lillehammer\, NOR
 URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
  ode=JP&raceid=7798
@@ -30,16 +38,21 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7794@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20261120T150000Z
 DTEND:20261120T171500Z
 SUMMARY:🎿 WC Mixed: Lillehammer – Mixed-Team (Großschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Mixed-Team 
  (Großschanze) (Mixed)\nOrt: Lillehammer (NOR)\nStartzeit (Ortszeit): 16:0
- 0 (Europe/Oslo) [Quelle: FIS Datenbank]\n\nStartliste & Ergebnisse: https:
- //www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorcode=JP&ra
- ceid=7794\nFIS Event-Übersicht: https://www.fis-ski.com/DB/general/event-
- details.html?sectorcode=JP&eventid=63024&seasoncode=2027
+ 0 (Europe/Oslo) [Quelle: FIS Datenbank]\n\n🏁 Offizielles Ergebnis (Top 
+ 10):\n🥇 Norwegen · 1012.4 Pkt.\n🥈 Japan · 951.3 Pkt.\n🥉 Österr
+ eich · 893.5 Pkt.\n4. Slowenien · 881.3 Pkt.\n5. Deutschland · 821.7 Pk
+ t.\n6. Finnland · 801.2 Pkt.\n7. Polen · 676.6 Pkt.\n8. Italien · 548.1
+  Pkt.\n9. P.R. China · 256.3 Pkt.\n10. Frankreich · 248.9 Pkt.\n\nStartl
+ iste & Ergebnisse: https://www.fis-ski.com/DB/general/results.html?seasonc
+ ode=2027&sectorcode=JP&raceid=7794\nFIS Event-Übersicht: https://www.fis-
+ ski.com/DB/general/event-details.html?sectorcode=JP&eventid=63024&seasonco
+ de=2027
 LOCATION:Lillehammer\, NOR
 URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
  ode=JP&raceid=7794
@@ -49,16 +62,25 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7799@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20261121T133500Z
 DTEND:20261121T153500Z
 SUMMARY:🎿 WC Damen: Lillehammer – Einzel (Großschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Einzel (Gro
  ßschanze) (Damen)\nOrt: Lillehammer (NOR)\nStartzeit (Ortszeit): 14:35 (E
- urope/Oslo) [Quelle: FIS Datenbank]\n\nStartliste & Ergebnisse: https://ww
- w.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorcode=JP&raceid
- =7799\nFIS Event-Übersicht: https://www.fis-ski.com/DB/general/event-deta
- ils.html?sectorcode=JP&eventid=63024&seasoncode=2027
+ urope/Oslo) [Quelle: FIS Datenbank]\n\n🏁 Offizielles Ergebnis (Top 10):
+ \n🥇 Eirin Maria Kvandal (NOR) · 135.5m / 130.0m · 281.5 Pkt.\n🥈 In
+ gvild Synnoeve Midtskogen (NOR) · 122.5m / 130.0m · 263.8 Pkt.\n🥉 Gyd
+ a Westvold Hansen (NOR) · 134.5m / 119.5m · 263.1 Pkt.\n4. Anna Odine St
+ roem (NOR) · 124.5m / 127.0m · 243.4 Pkt.\n5. Heidi Dyhre Traaserud (NOR
+ ) · 133.5m / 120.5m · 232.0 Pkt.\n6. Hannah Wiegele (AUT) · 123.0m / 12
+ 4.0m · 225.7 Pkt.\n7. Nika Vodan (SLO) · 123.5m / 127.0m · 221.7 Pkt.\n
+ 8. Selina Freitag (GER) · 117.0m / 124.0m · 218.5 Pkt.\n9. Nozomi Maruya
+ ma (JPN) · 117.5m / 120.5m · 216.8 Pkt.\n10. Agnes Reisch (GER) · 123.0
+ m / 118.5m · 216.5 Pkt.\n\nStartliste & Ergebnisse: https://www.fis-ski.c
+ om/DB/general/results.html?seasoncode=2027&sectorcode=JP&raceid=7799\nFIS 
+ Event-Übersicht: https://www.fis-ski.com/DB/general/event-details.html?se
+ ctorcode=JP&eventid=63024&seasoncode=2027
 LOCATION:Lillehammer\, NOR
 URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
  ode=JP&raceid=7799
@@ -68,17 +90,25 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-8011@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20261122T093000Z
 DTEND:20261122T104500Z
 SUMMARY:🎿 WC Damen: Lillehammer – Qualifikation – Einzel (Großschan
  ze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Qualifikati
  on – Einzel (Großschanze) (Damen)\nOrt: Lillehammer (NOR)\nStartzeit (O
- rtszeit): 10:30 (Europe/Oslo) [Quelle: FIS Datenbank]\n\nStartliste & Erge
- bnisse: https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&se
- ctorcode=JP&raceid=8011\nFIS Event-Übersicht: https://www.fis-ski.com/DB/
- general/event-details.html?sectorcode=JP&eventid=63024&seasoncode=2027
+ rtszeit): 10:30 (Europe/Oslo) [Quelle: FIS Datenbank]\n\n🏁 Offizielles 
+ Ergebnis (Top 10):\n🥇 Ingvild Synnoeve Midtskogen (NOR) · 126.5m · 12
+ 7.3 Pkt.\n🥈 Gyda Westvold Hansen (NOR) · 128.5m · 124.6 Pkt.\n🥉 Ei
+ rin Maria Kvandal (NOR) · 127.5m · 122.6 Pkt.\n4. Frida Westman (SWE) ·
+  132.0m · 121.5 Pkt.\n5. Nozomi Maruyama (JPN) · 137.5m · 120.8 Pkt.\n6
+ . Nika Vodan (SLO) · 123.0m · 109.8 Pkt.\n7. Heidi Dyhre Traaserud (NOR)
+  · 125.5m · 109.2 Pkt.\n8. Josephine Pagnier (FRA) · 129.0m · 106.5 Pk
+ t.\n8. Anna Odine Stroem (NOR) · 121.5m · 106.5 Pkt.\n10. Maja Kovacic (
+ SLO) · 123.5m · 102.6 Pkt.\n\nStartliste & Ergebnisse: https://www.fis-s
+ ki.com/DB/general/results.html?seasoncode=2027&sectorcode=JP&raceid=8011\n
+ FIS Event-Übersicht: https://www.fis-ski.com/DB/general/event-details.htm
+ l?sectorcode=JP&eventid=63024&seasoncode=2027
 LOCATION:Lillehammer\, NOR
 URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
  ode=JP&raceid=8011
@@ -88,16 +118,25 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7800@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20261122T110000Z
 DTEND:20261122T130000Z
 SUMMARY:🎿 WC Damen: Lillehammer – Einzel (Großschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Einzel (Gro
  ßschanze) (Damen)\nOrt: Lillehammer (NOR)\nStartzeit (Ortszeit): 12:00 (E
- urope/Oslo) [Quelle: FIS Datenbank]\n\nStartliste & Ergebnisse: https://ww
- w.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorcode=JP&raceid
- =7800\nFIS Event-Übersicht: https://www.fis-ski.com/DB/general/event-deta
- ils.html?sectorcode=JP&eventid=63024&seasoncode=2027
+ urope/Oslo) [Quelle: FIS Datenbank]\n\n🏁 Offizielles Ergebnis (Top 10):
+ \n🥇 Anna Odine Stroem (NOR) · 131.0m / 132.5m · 251.3 Pkt.\n🥈 Eiri
+ n Maria Kvandal (NOR) · 127.0m / 134.0m · 240.4 Pkt.\n🥉 Gyda Westvold
+  Hansen (NOR) · 130.0m / 125.0m · 239.1 Pkt.\n4. Nozomi Maruyama (JPN) 
+ · 132.0m / 123.5m · 230.4 Pkt.\n5. Frida Westman (SWE) · 124.0m / 133.5
+ m · 229.9 Pkt.\n6. Ingvild Synnoeve Midtskogen (NOR) · 124.0m / 120.0m 
+ · 229.4 Pkt.\n7. Nika Vodan (SLO) · 133.0m / 123.0m · 228.3 Pkt.\n8. Yu
+ ki Ito (JPN) · 127.5m / 130.0m · 225.9 Pkt.\n9. Josephine Pagnier (FRA) 
+ · 125.0m / 136.5m · 225.8 Pkt.\n10. Nika Prevc (SLO) · 135.0m / 120.5m 
+ · 223.9 Pkt.\n\nStartliste & Ergebnisse: https://www.fis-ski.com/DB/gener
+ al/results.html?seasoncode=2027&sectorcode=JP&raceid=7800\nFIS Event-Über
+ sicht: https://www.fis-ski.com/DB/general/event-details.html?sectorcode=JP
+ &eventid=63024&seasoncode=2027
 LOCATION:Lillehammer\, NOR
 URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
  ode=JP&raceid=7800
@@ -107,17 +146,25 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7818@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20261128T110000Z
 DTEND:20261128T121500Z
 SUMMARY:🎿 WC Damen: Hinzenbach – Qualifikation – Einzel (Normalschan
  ze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Qualifikati
  on – Einzel (Normalschanze) (Damen)\nOrt: Hinzenbach (AUT)\nStartzeit (O
- rtszeit): 12:00 (Europe/Vienna) [Quelle: FIS Datenbank]\n\nStartliste & Er
- gebnisse: https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&
- sectorcode=JP&raceid=7818\nFIS Event-Übersicht: https://www.fis-ski.com/D
- B/general/event-details.html?sectorcode=JP&eventid=63029&seasoncode=2027
+ rtszeit): 12:00 (Europe/Vienna) [Quelle: FIS Datenbank]\n\n🏁 Offizielle
+ s Ergebnis (Top 10):\n🥇 Nika Prevc (SLO) · 90.0m · 122.7 Pkt.\n🥈 A
+ gnes Reisch (GER) · 85.5m · 118.9 Pkt.\n🥉 Anna Odine Stroem (NOR) · 
+ 87.0m · 118.6 Pkt.\n4. Lisa Fettner (AUT) · 88.5m · 118.1 Pkt.\n5. Ingv
+ ild Synnoeve Midtskogen (NOR) · 87.5m · 115.1 Pkt.\n6. Luisa Goerlich (G
+ ER) · 87.0m · 112.9 Pkt.\n7. Nika Vodan (SLO) · 87.5m · 111.8 Pkt.\n8.
+  Josephine Pagnier (FRA) · 85.0m · 111.1 Pkt.\n9. Anna Twardosz (POL) ·
+  85.0m · 109.8 Pkt.\n10. Heidi Dyhre Traaserud (NOR) · 84.0m · 107.6 Pk
+ t.\n\nStartliste & Ergebnisse: https://www.fis-ski.com/DB/general/results.
+ html?seasoncode=2027&sectorcode=JP&raceid=7818\nFIS Event-Übersicht: http
+ s://www.fis-ski.com/DB/general/event-details.html?sectorcode=JP&eventid=63
+ 029&seasoncode=2027
 LOCATION:Hinzenbach\, AUT
 URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
  ode=JP&raceid=7818
@@ -127,16 +174,24 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7819@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20261128T123000Z
 DTEND:20261128T143000Z
 SUMMARY:🎿 WC Damen: Hinzenbach – Einzel (Normalschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Einzel (Nor
  malschanze) (Damen)\nOrt: Hinzenbach (AUT)\nStartzeit (Ortszeit): 13:30 (E
- urope/Vienna) [Quelle: FIS Datenbank]\n\nStartliste & Ergebnisse: https://
- www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorcode=JP&race
- id=7819\nFIS Event-Übersicht: https://www.fis-ski.com/DB/general/event-de
- tails.html?sectorcode=JP&eventid=63029&seasoncode=2027
+ urope/Vienna) [Quelle: FIS Datenbank]\n\n🏁 Offizielles Ergebnis (Top 10
+ ):\n🥇 Lisa Fettner (AUT) · 90.5m / 90.0m · 239.7 Pkt.\n🥈 Nika Prev
+ c (SLO) · 90.0m / 90.0m · 239.0 Pkt.\n🥉 Anna Odine Stroem (NOR) · 87
+ .5m / 89.0m · 232.1 Pkt.\n4. Nika Vodan (SLO) · 86.5m / 88.0m · 230.6 P
+ kt.\n5. Anna Twardosz (POL) · 88.0m / 86.0m · 225.6 Pkt.\n6. Luisa Goerl
+ ich (GER) · 88.0m / 85.5m · 224.7 Pkt.\n7. Ingvild Synnoeve Midtskogen (
+ NOR) · 85.5m / 86.0m · 221.3 Pkt.\n8. Agnes Reisch (GER) · 84.5m / 87.5
+ m · 219.8 Pkt.\n9. Josephine Pagnier (FRA) · 86.0m / 85.5m · 219.0 Pkt.
+ \n10. Abigail Strate (CAN) · 85.5m / 89.5m · 214.6 Pkt.\n\nStartliste & 
+ Ergebnisse: https://www.fis-ski.com/DB/general/results.html?seasoncode=202
+ 7&sectorcode=JP&raceid=7819\nFIS Event-Übersicht: https://www.fis-ski.com
+ /DB/general/event-details.html?sectorcode=JP&eventid=63029&seasoncode=2027
 LOCATION:Hinzenbach\, AUT
 URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
  ode=JP&raceid=7819
@@ -146,17 +201,24 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-8045@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20261129T074500Z
 DTEND:20261129T090000Z
 SUMMARY:🎿 WC Damen: Hinzenbach – Qualifikation – Einzel (Normalschan
  ze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Qualifikati
  on – Einzel (Normalschanze) (Damen)\nOrt: Hinzenbach (AUT)\nStartzeit (O
- rtszeit): 08:45 (Europe/Vienna) [Quelle: FIS Datenbank]\n\nStartliste & Er
- gebnisse: https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&
- sectorcode=JP&raceid=8045\nFIS Event-Übersicht: https://www.fis-ski.com/D
- B/general/event-details.html?sectorcode=JP&eventid=63029&seasoncode=2027
+ rtszeit): 08:45 (Europe/Vienna) [Quelle: FIS Datenbank]\n\n🏁 Offizielle
+ s Ergebnis (Top 10):\n🥇 Lisa Fettner (AUT) · 87.5m · 117.9 Pkt.\n🥈
+  Nika Prevc (SLO) · 90.0m · 117.8 Pkt.\n🥉 Luisa Goerlich (GER) · 89.
+ 5m · 117.2 Pkt.\n4. Agnes Reisch (GER) · 87.5m · 115.3 Pkt.\n5. Josephi
+ ne Pagnier (FRA) · 87.0m · 114.4 Pkt.\n6. Heidi Dyhre Traaserud (NOR) ·
+  86.5m · 114.2 Pkt.\n7. Nika Vodan (SLO) · 87.0m · 113.9 Pkt.\n8. Taja 
+ Bodlaj (SLO) · 89.0m · 110.8 Pkt.\n9. Anna Twardosz (POL) · 85.0m · 11
+ 0.3 Pkt.\n10. Yuki Ito (JPN) · 84.0m · 109.6 Pkt.\n\nStartliste & Ergebn
+ isse: https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sect
+ orcode=JP&raceid=8045\nFIS Event-Übersicht: https://www.fis-ski.com/DB/ge
+ neral/event-details.html?sectorcode=JP&eventid=63029&seasoncode=2027
 LOCATION:Hinzenbach\, AUT
 URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
  ode=JP&raceid=8045
@@ -166,16 +228,25 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7820@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20261129T091500Z
 DTEND:20261129T111500Z
 SUMMARY:🎿 WC Damen: Hinzenbach – Einzel (Normalschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Einzel (Nor
  malschanze) (Damen)\nOrt: Hinzenbach (AUT)\nStartzeit (Ortszeit): 10:15 (E
- urope/Vienna) [Quelle: FIS Datenbank]\n\nStartliste & Ergebnisse: https://
- www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorcode=JP&race
- id=7820\nFIS Event-Übersicht: https://www.fis-ski.com/DB/general/event-de
- tails.html?sectorcode=JP&eventid=63029&seasoncode=2027
+ urope/Vienna) [Quelle: FIS Datenbank]\n\n🏁 Offizielles Ergebnis (Top 10
+ ):\n🥇 Nika Prevc (SLO) · 89.5m / 88.0m · 235.7 Pkt.\n🥈 Lisa Fettne
+ r (AUT) · 87.5m / 88.0m · 233.5 Pkt.\n🥉 Agnes Reisch (GER) · 91.0m /
+  87.0m · 230.5 Pkt.\n4. Nika Vodan (SLO) · 88.5m / 89.5m · 222.9 Pkt.\n
+ 5. Ingvild Synnoeve Midtskogen (NOR) · 88.0m / 90.0m · 220.9 Pkt.\n6. He
+ idi Dyhre Traaserud (NOR) · 87.5m / 88.5m · 216.6 Pkt.\n6. Luisa Goerlic
+ h (GER) · 84.5m / 88.0m · 216.6 Pkt.\n8. Anna Odine Stroem (NOR) · 83.5
+ m / 88.5m · 215.5 Pkt.\n9. Jessica Malsiner (ITA) · 84.5m / 87.0m · 213
+ .1 Pkt.\n10. Sara Takanashi (JPN) · 86.0m / 85.0m · 207.5 Pkt.\n\nStartl
+ iste & Ergebnisse: https://www.fis-ski.com/DB/general/results.html?seasonc
+ ode=2027&sectorcode=JP&raceid=7820\nFIS Event-Übersicht: https://www.fis-
+ ski.com/DB/general/event-details.html?sectorcode=JP&eventid=63029&seasonco
+ de=2027
 LOCATION:Hinzenbach\, AUT
 URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
  ode=JP&raceid=7820
@@ -185,16 +256,24 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7821@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20261204T131500Z
 DTEND:20261204T143000Z
 SUMMARY:🎿 WC Damen: Wisla – Qualifikation – Einzel (Großschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Qualifikati
  on – Einzel (Großschanze) (Damen)\nOrt: Wisla (POL)\nStartzeit (Ortszei
- t): 14:15 (Europe/Warsaw) [Quelle: FIS Datenbank]\n\nStartliste & Ergebnis
- se: https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sector
- code=JP&raceid=7821\nFIS Event-Übersicht: https://www.fis-ski.com/DB/gene
- ral/event-details.html?sectorcode=JP&eventid=63026&seasoncode=2027
+ t): 14:15 (Europe/Warsaw) [Quelle: FIS Datenbank]\n\n🏁 Offizielles Erge
+ bnis (Top 10):\n🥇 Nika Prevc (SLO) · 129.0m · 139.7 Pkt.\n🥈 Gyda W
+ estvold Hansen (NOR) · 127.5m · 136.1 Pkt.\n🥉 Frida Westman (SWE) · 
+ 128.0m · 132.3 Pkt.\n4. Anna Odine Stroem (NOR) · 121.0m · 128.2 Pkt.\n
+ 5. Eirin Maria Kvandal (NOR) · 121.0m · 126.1 Pkt.\n6. Yuki Ito (JPN) ·
+  124.5m · 124.4 Pkt.\n7. Ingvild Synnoeve Midtskogen (NOR) · 120.0m · 1
+ 24.3 Pkt.\n8. Heidi Dyhre Traaserud (NOR) · 123.5m · 120.1 Pkt.\n9. Ping
+  Zeng (CHN) · 126.0m · 120.0 Pkt.\n10. Nozomi Maruyama (JPN) · 121.5m 
+ · 119.5 Pkt.\n\nStartliste & Ergebnisse: https://www.fis-ski.com/DB/gener
+ al/results.html?seasoncode=2027&sectorcode=JP&raceid=7821\nFIS Event-Über
+ sicht: https://www.fis-ski.com/DB/general/event-details.html?sectorcode=JP
+ &eventid=63026&seasoncode=2027
 LOCATION:Wisla\, POL
 URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
  ode=JP&raceid=7821
@@ -204,16 +283,25 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7822@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20261204T144500Z
 DTEND:20261204T164500Z
 SUMMARY:🎿 WC Damen: Wisla – Einzel (Großschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Einzel (Gro
  ßschanze) (Damen)\nOrt: Wisla (POL)\nStartzeit (Ortszeit): 15:45 (Europe/
- Warsaw) [Quelle: FIS Datenbank]\n\nStartliste & Ergebnisse: https://www.fi
- s-ski.com/DB/general/results.html?seasoncode=2027&sectorcode=JP&raceid=782
- 2\nFIS Event-Übersicht: https://www.fis-ski.com/DB/general/event-details.
- html?sectorcode=JP&eventid=63026&seasoncode=2027
+ Warsaw) [Quelle: FIS Datenbank]\n\n🏁 Offizielles Ergebnis (Top 10):\n
+ 🥇 Frida Westman (SWE) · 127.5m / 129.5m · 259.4 Pkt.\n🥈 Nika Prevc
+  (SLO) · 129.5m / 124.5m · 256.5 Pkt.\n🥉 Gyda Westvold Hansen (NOR) 
+ · 127.0m / 121.0m · 256.4 Pkt.\n4. Anna Odine Stroem (NOR) · 122.5m / 1
+ 28.5m · 248.8 Pkt.\n5. Eirin Maria Kvandal (NOR) · 125.0m / 129.5m · 24
+ 8.1 Pkt.\n6. Ingvild Synnoeve Midtskogen (NOR) · 127.0m / 123.0m · 246.1
+  Pkt.\n7. Yuki Ito (JPN) · 126.5m / 120.5m · 243.5 Pkt.\n8. Agnes Reisch
+  (GER) · 125.5m / 122.0m · 242.3 Pkt.\n9. Nozomi Maruyama (JPN) · 124.0
+ m / 127.0m · 241.4 Pkt.\n10. Ping Zeng (CHN) · 126.0m / 127.5m · 240.6 
+ Pkt.\n\nStartliste & Ergebnisse: https://www.fis-ski.com/DB/general/result
+ s.html?seasoncode=2027&sectorcode=JP&raceid=7822\nFIS Event-Übersicht: ht
+ tps://www.fis-ski.com/DB/general/event-details.html?sectorcode=JP&eventid=
+ 63026&seasoncode=2027
 LOCATION:Wisla\, POL
 URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
  ode=JP&raceid=7822
@@ -223,16 +311,24 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-8014@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20261205T101500Z
 DTEND:20261205T113000Z
 SUMMARY:🎿 WC Damen: Wisla – Qualifikation – Einzel (Großschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Qualifikati
  on – Einzel (Großschanze) (Damen)\nOrt: Wisla (POL)\nStartzeit (Ortszei
- t): 11:15 (Europe/Warsaw) [Quelle: FIS Datenbank]\n\nStartliste & Ergebnis
- se: https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sector
- code=JP&raceid=8014\nFIS Event-Übersicht: https://www.fis-ski.com/DB/gene
- ral/event-details.html?sectorcode=JP&eventid=63026&seasoncode=2027
+ t): 11:15 (Europe/Warsaw) [Quelle: FIS Datenbank]\n\n🏁 Offizielles Erge
+ bnis (Top 10):\n🥇 Anna Odine Stroem (NOR) · 128.0m · 131.0 Pkt.\n🥈
+  Yuki Ito (JPN) · 126.0m · 129.0 Pkt.\n🥉 Eirin Maria Kvandal (NOR) ·
+  127.0m · 127.9 Pkt.\n4. Frida Westman (SWE) · 124.5m · 127.7 Pkt.\n5. 
+ Nika Prevc (SLO) · 127.5m · 127.6 Pkt.\n6. Ingvild Synnoeve Midtskogen (
+ NOR) · 125.5m · 125.4 Pkt.\n7. Nozomi Maruyama (JPN) · 126.0m · 125.3 
+ Pkt.\n8. Abigail Strate (CAN) · 128.0m · 123.5 Pkt.\n9. Gyda Westvold Ha
+ nsen (NOR) · 127.0m · 122.6 Pkt.\n10. Lisa Fettner (AUT) · 124.0m · 12
+ 1.3 Pkt.\n\nStartliste & Ergebnisse: https://www.fis-ski.com/DB/general/re
+ sults.html?seasoncode=2027&sectorcode=JP&raceid=8014\nFIS Event-Übersicht
+ : https://www.fis-ski.com/DB/general/event-details.html?sectorcode=JP&even
+ tid=63026&seasoncode=2027
 LOCATION:Wisla\, POL
 URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
  ode=JP&raceid=8014
@@ -242,16 +338,31 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7823@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20261205T114500Z
 DTEND:20261205T134500Z
 SUMMARY:🎿 WC Damen: Wisla – Einzel (Großschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Einzel (Gro
  ßschanze) (Damen)\nOrt: Wisla (POL)\nStartzeit (Ortszeit): 12:45 (Europe/
- Warsaw) [Quelle: FIS Datenbank]\n\nStartliste & Ergebnisse: https://www.fi
- s-ski.com/DB/general/results.html?seasoncode=2027&sectorcode=JP&raceid=782
- 3\nFIS Event-Übersicht: https://www.fis-ski.com/DB/general/event-details.
- html?sectorcode=JP&eventid=63026&seasoncode=2027
+ Warsaw) [Quelle: FIS Datenbank]\n\n🏁 Offizielles Ergebnis (Top 10):\n
+ 🥇 Ingvild Synnoeve Midtskogen (NOR) · 127.5m / 133.0m · 263.2 Pkt.\n
+ 🥈 Nika Prevc (SLO) · 130.5m / 132.0m · 259.7 Pkt.\n🥉 Eirin Maria K
+ vandal (NOR) · 127.0m / 132.0m · 255.4 Pkt.\n4. Gyda Westvold Hansen (NO
+ R) · 130.5m / 127.0m · 254.3 Pkt.\n5. Abigail Strate (CAN) · 129.5m / 1
+ 29.0m · 250.5 Pkt.\n6. Lisa Fettner (AUT) · 128.0m / 126.0m · 250.3 Pkt
+ .\n7. Heidi Dyhre Traaserud (NOR) · 124.5m / 129.0m · 250.1 Pkt.\n8. Fri
+ da Westman (SWE) · 122.0m / 127.0m · 248.8 Pkt.\n9. Agnes Reisch (GER) 
+ · 124.5m / 129.0m · 247.6 Pkt.\n9. Yuki Ito (JPN) · 123.5m / 127.0m · 
+ 247.6 Pkt.\n\n🏆 Aktueller Gesamtweltcup Damen (Top 10):\n1. Nika Prevc 
+ (SLO) – 380 Pkt.\n2. Ingvild Synnoeve Midtskogen (NOR) – 341 Pkt.\n3. 
+ Anna Odine Stroem (NOR) – 314 Pkt.\n4. Eirin Maria Kvandal (NOR) – 285
+  Pkt.\n5. Lisa Fettner (AUT) – 276 Pkt.\n6. Gyda Westvold Hansen (NOR) 
+ – 230 Pkt.\n7. Nika Vodan (SLO) – 212 Pkt.\n8. Agnes Reisch (GER) – 
+ 195 Pkt.\n9. Frida Westman (SWE) – 187 Pkt.\n10. Heidi Dyhre Traaserud (
+ NOR) – 173 Pkt.\n\nStartliste & Ergebnisse: https://www.fis-ski.com/DB/g
+ eneral/results.html?seasoncode=2027&sectorcode=JP&raceid=7823\nFIS Event-
+ Übersicht: https://www.fis-ski.com/DB/general/event-details.html?sectorco
+ de=JP&eventid=63026&seasoncode=2027
 LOCATION:Wisla\, POL
 URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
  ode=JP&raceid=7823
@@ -261,99 +372,126 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7824@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20261211T104500Z
 DTEND:20261211T120000Z
 SUMMARY:🎿 WC Damen: Titisee-Neustadt – Qualifikation – Einzel (Groß
  schanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Qualifikati
  on – Einzel (Großschanze) (Damen)\nOrt: Titisee-Neustadt (GER)\nStartze
- it (Ortszeit): 11:45 (Europe/Berlin) [Quelle: FIS Event-Programm]\n\nStart
+ it (Ortszeit): 11:45 (Europe/Berlin) [Quelle: FIS Event-Programm]\n\n🔴 
+ FIS Live-Ticker: https://live.fis-ski.com/jp-0019/results-pda.htm\n\nStart
  liste & Ergebnisse: https://www.fis-ski.com/DB/general/results.html?season
  code=2027&sectorcode=JP&raceid=7824\nFIS Event-Übersicht: https://www.fis
  -ski.com/DB/general/event-details.html?sectorcode=JP&eventid=63027&seasonc
  ode=2027
 LOCATION:Titisee-Neustadt\, GER
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7824
+URL:https://live.fis-ski.com/jp-0019/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7825@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20261212T120000Z
 DTEND:20261212T140000Z
 SUMMARY:🎿 WC Damen: Titisee-Neustadt – Einzel (Großschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Einzel (Gro
  ßschanze) (Damen)\nOrt: Titisee-Neustadt (GER)\nStartzeit (Ortszeit): 13:
- 00 (Europe/Berlin) [Quelle: FIS Event-Programm]\n\nStartliste & Ergebnisse
- : https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorco
- de=JP&raceid=7825\nFIS Event-Übersicht: https://www.fis-ski.com/DB/genera
- l/event-details.html?sectorcode=JP&eventid=63027&seasoncode=2027
+ 00 (Europe/Berlin) [Quelle: FIS Event-Programm]\n\n🔴 FIS Live-Ticker: h
+ ttps://live.fis-ski.com/jp-0020/results-pda.htm\n\n🏆 Aktueller Gesamtwe
+ ltcup Damen (Top 10):\n1. Nika Prevc (SLO) – 380 Pkt.\n2. Ingvild Synnoe
+ ve Midtskogen (NOR) – 341 Pkt.\n3. Anna Odine Stroem (NOR) – 314 Pkt.\
+ n4. Eirin Maria Kvandal (NOR) – 285 Pkt.\n5. Lisa Fettner (AUT) – 276 
+ Pkt.\n6. Gyda Westvold Hansen (NOR) – 230 Pkt.\n7. Nika Vodan (SLO) – 
+ 212 Pkt.\n8. Agnes Reisch (GER) – 195 Pkt.\n9. Frida Westman (SWE) – 1
+ 87 Pkt.\n10. Heidi Dyhre Traaserud (NOR) – 173 Pkt.\n\nStartliste & Erge
+ bnisse: https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&se
+ ctorcode=JP&raceid=7825\nFIS Event-Übersicht: https://www.fis-ski.com/DB/
+ general/event-details.html?sectorcode=JP&eventid=63027&seasoncode=2027
 LOCATION:Titisee-Neustadt\, GER
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7825
+URL:https://live.fis-ski.com/jp-0020/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7826@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20261213T120000Z
 DTEND:20261213T140000Z
 SUMMARY:🎿 WC Damen: Titisee-Neustadt – Einzel (Großschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Einzel (Gro
  ßschanze) (Damen)\nOrt: Titisee-Neustadt (GER)\nStartzeit (Ortszeit): 13:
- 00 (Europe/Berlin) [Quelle: FIS Event-Programm]\n\nStartliste & Ergebnisse
+ 00 (Europe/Berlin) [Quelle: FIS Event-Programm]\n\n🔴 FIS Live-Ticker: h
+ ttps://live.fis-ski.com/jp-0021/results-pda.htm\n\nStartliste & Ergebnisse
  : https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorco
  de=JP&raceid=7826\nFIS Event-Übersicht: https://www.fis-ski.com/DB/genera
  l/event-details.html?sectorcode=JP&eventid=63027&seasoncode=2027
 LOCATION:Titisee-Neustadt\, GER
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7826
+URL:https://live.fis-ski.com/jp-0021/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7812@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20261218T111500Z
 DTEND:20261218T123000Z
 SUMMARY:🎿 WC Damen: Engelberg – Qualifikation – Einzel (Großschanze
  )
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Qualifikati
  on – Einzel (Großschanze) (Damen)\nOrt: Engelberg (SUI)\nStartzeit (Ort
- szeit): 12:15 (Europe/Zurich) [Quelle: FIS Event-Programm]\n\nStartliste &
+ szeit): 12:15 (Europe/Zurich) [Quelle: FIS Event-Programm]\n\n🔴 FIS Liv
+ e-Ticker: https://live.fis-ski.com/jp-0322/results-pda.htm\n\nStartliste &
   Ergebnisse: https://www.fis-ski.com/DB/general/results.html?seasoncode=20
  27&sectorcode=JP&raceid=7812\nFIS Event-Übersicht: https://www.fis-ski.co
  m/DB/general/event-details.html?sectorcode=JP&eventid=63028&seasoncode=202
  7
 LOCATION:Engelberg\, SUI
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7812
+URL:https://live.fis-ski.com/jp-0322/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7814@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20261219T121500Z
 DTEND:20261219T141500Z
 SUMMARY:🎿 WC Damen: Engelberg – Einzel (Großschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Einzel (Gro
  ßschanze) (Damen)\nOrt: Engelberg (SUI)\nStartzeit (Ortszeit): 13:15 (Eur
- ope/Zurich) [Quelle: FIS Event-Programm]\n\nStartliste & Ergebnisse: https
+ ope/Zurich) [Quelle: FIS Event-Programm]\n\n🔴 FIS Live-Ticker: https://
+ live.fis-ski.com/jp-0324/results-pda.htm\n\nStartliste & Ergebnisse: https
  ://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorcode=JP&r
  aceid=7814\nFIS Event-Übersicht: https://www.fis-ski.com/DB/general/event
  -details.html?sectorcode=JP&eventid=63028&seasoncode=2027
 LOCATION:Engelberg\, SUI
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7814
+URL:https://live.fis-ski.com/jp-0324/results-pda.htm
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+CATEGORIES:Skispringen,Weltcup
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-jp-race-8047@fis-skispringen-kalender
+DTSTAMP:20261209T172722Z
+DTSTART:20261220T110000Z
+DTEND:20261220T121500Z
+SUMMARY:🎿 WC Damen: Engelberg – Qualifikation – Einzel (Großschanze
+ )
+DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Qualifikati
+ on – Einzel (Großschanze) (Damen)\nOrt: Engelberg (SUI)\nStartzeit (Ort
+ szeit): 12:00 (Europe/Zurich) [Quelle: FIS Event-Programm]\n\n🔴 FIS Liv
+ e-Ticker: https://live.fis-ski.com/jp-0086/results-pda.htm\n\nStartliste &
+  Ergebnisse: https://www.fis-ski.com/DB/general/results.html?seasoncode=20
+ 27&sectorcode=JP&raceid=8047\nFIS Event-Übersicht: https://www.fis-ski.co
+ m/DB/general/event-details.html?sectorcode=JP&eventid=63028&seasoncode=202
+ 7
+LOCATION:Engelberg\, SUI
+URL:https://live.fis-ski.com/jp-0086/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
@@ -381,66 +519,66 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7817@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20261220T123000Z
 DTEND:20261220T143000Z
 SUMMARY:🎿 WC Damen: Engelberg – Einzel (Großschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Einzel (Gro
  ßschanze) (Damen)\nOrt: Engelberg (SUI)\nStartzeit (Ortszeit): 13:30 (Eur
- ope/Zurich) [Quelle: FIS Event-Programm]\n\nStartliste & Ergebnisse: https
+ ope/Zurich) [Quelle: FIS Event-Programm]\n\n🔴 FIS Live-Ticker: https://
+ live.fis-ski.com/jp-0014/results-pda.htm\n\nStartliste & Ergebnisse: https
  ://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorcode=JP&r
  aceid=7817\nFIS Event-Übersicht: https://www.fis-ski.com/DB/general/event
  -details.html?sectorcode=JP&eventid=63028&seasoncode=2027
 LOCATION:Engelberg\, SUI
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7817
+URL:https://live.fis-ski.com/jp-0014/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7827@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20261228T123000Z
 DTEND:20261228T134500Z
 SUMMARY:🎿 WC Damen: Oberstdorf – Qualifikation – Einzel (Großschanz
  e)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Qualifikati
  on – Einzel (Großschanze) (Damen)\nOrt: Oberstdorf (GER)\nStartzeit (Or
- tszeit): 13:30 (Europe/Berlin) [Quelle: FIS Event-Programm]\n\nStartliste 
+ tszeit): 13:30 (Europe/Berlin) [Quelle: FIS Event-Programm]\n\n🔴 FIS Li
+ ve-Ticker: https://live.fis-ski.com/jp-0327/results-pda.htm\n\nStartliste 
  & Ergebnisse: https://www.fis-ski.com/DB/general/results.html?seasoncode=2
  027&sectorcode=JP&raceid=7827\nFIS Event-Übersicht: https://www.fis-ski.c
  om/DB/general/event-details.html?sectorcode=JP&eventid=63030&seasoncode=20
  27
 LOCATION:Oberstdorf\, GER
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7827
+URL:https://live.fis-ski.com/jp-0327/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7829@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20261228T141500Z
 DTEND:20261228T161500Z
 SUMMARY:🎿 WC Damen: Oberstdorf – Einzel (Großschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Einzel (Gro
  ßschanze) (Damen)\nOrt: Oberstdorf (GER)\nStartzeit (Ortszeit): 15:15 (Eu
- rope/Berlin) [Quelle: FIS Event-Programm]\n\nStartliste & Ergebnisse: http
+ rope/Berlin) [Quelle: FIS Event-Programm]\n\n🔴 FIS Live-Ticker: https:/
+ /live.fis-ski.com/jp-0329/results-pda.htm\n\nStartliste & Ergebnisse: http
  s://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorcode=JP&
  raceid=7829\nFIS Event-Übersicht: https://www.fis-ski.com/DB/general/even
  t-details.html?sectorcode=JP&eventid=63030&seasoncode=2027
 LOCATION:Oberstdorf\, GER
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7829
+URL:https://live.fis-ski.com/jp-0329/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7831@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20261231T111500Z
 DTEND:20261231T123000Z
 SUMMARY:🎿 WC Damen: Garmisch-Partenkirchen – Qualifikation – Einzel 
@@ -448,80 +586,80 @@ SUMMARY:🎿 WC Damen: Garmisch-Partenkirchen – Qualifikation – Einzel
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Qualifikati
  on – Einzel (Großschanze) (Damen)\nOrt: Garmisch-Partenkirchen (GER)\nS
  chanze: HS 142\nStartzeit (Ortszeit): 12:15 (Europe/Berlin) [Quelle: FIS E
- vent-Programm]\n\nStartliste & Ergebnisse: https://www.fis-ski.com/DB/gene
+ vent-Programm]\n\n🔴 FIS Live-Ticker: https://live.fis-ski.com/jp-0330/r
+ esults-pda.htm\n\nStartliste & Ergebnisse: https://www.fis-ski.com/DB/gene
  ral/results.html?seasoncode=2027&sectorcode=JP&raceid=7831\nFIS Event-Übe
  rsicht: https://www.fis-ski.com/DB/general/event-details.html?sectorcode=J
  P&eventid=63031&seasoncode=2027
 LOCATION:Garmisch-Partenkirchen\, GER
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7831
+URL:https://live.fis-ski.com/jp-0330/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7833@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20261231T130000Z
 DTEND:20261231T150000Z
 SUMMARY:🎿 WC Damen: Garmisch-Partenkirchen – Einzel (Großschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Einzel (Gro
  ßschanze) (Damen)\nOrt: Garmisch-Partenkirchen (GER)\nSchanze: HS 142\nSt
  artzeit (Ortszeit): 14:00 (Europe/Berlin) [Quelle: FIS Event-Programm]\n\n
+ 🔴 FIS Live-Ticker: https://live.fis-ski.com/jp-0332/results-pda.htm\n\n
  Startliste & Ergebnisse: https://www.fis-ski.com/DB/general/results.html?s
  easoncode=2027&sectorcode=JP&raceid=7833\nFIS Event-Übersicht: https://ww
  w.fis-ski.com/DB/general/event-details.html?sectorcode=JP&eventid=63031&se
  asoncode=2027
 LOCATION:Garmisch-Partenkirchen\, GER
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7833
+URL:https://live.fis-ski.com/jp-0332/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7836@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20270102T123000Z
 DTEND:20270102T134500Z
 SUMMARY:🎿 WC Damen: Innsbruck – Qualifikation – Einzel (Großschanze
  )
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Qualifikati
  on – Einzel (Großschanze) (Damen)\nOrt: Innsbruck (AUT)\nStartzeit (Ort
- szeit): 13:30 (Europe/Vienna) [Quelle: FIS Event-Programm]\n\nStartliste &
+ szeit): 13:30 (Europe/Vienna) [Quelle: FIS Event-Programm]\n\n🔴 FIS Liv
+ e-Ticker: https://live.fis-ski.com/jp-0333/results-pda.htm\n\nStartliste &
   Ergebnisse: https://www.fis-ski.com/DB/general/results.html?seasoncode=20
  27&sectorcode=JP&raceid=7836\nFIS Event-Übersicht: https://www.fis-ski.co
  m/DB/general/event-details.html?sectorcode=JP&eventid=63032&seasoncode=202
  7
 LOCATION:Innsbruck\, AUT
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7836
+URL:https://live.fis-ski.com/jp-0333/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7838@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20270102T143000Z
 DTEND:20270102T163000Z
 SUMMARY:🎿 WC Damen: Innsbruck – Einzel (Großschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Einzel (Gro
  ßschanze) (Damen)\nOrt: Innsbruck (AUT)\nStartzeit (Ortszeit): 15:30 (Eur
- ope/Vienna) [Quelle: FIS Event-Programm]\n\nStartliste & Ergebnisse: https
+ ope/Vienna) [Quelle: FIS Event-Programm]\n\n🔴 FIS Live-Ticker: https://
+ live.fis-ski.com/jp-0335/results-pda.htm\n\nStartliste & Ergebnisse: https
  ://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorcode=JP&r
  aceid=7838\nFIS Event-Übersicht: https://www.fis-ski.com/DB/general/event
  -details.html?sectorcode=JP&eventid=63032&seasoncode=2027
 LOCATION:Innsbruck\, AUT
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7838
+URL:https://live.fis-ski.com/jp-0335/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7840@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20270105T111500Z
 DTEND:20270105T123000Z
 SUMMARY:🎿 WC Damen: Bischofshofen – Qualifikation – Einzel (Großsch
@@ -529,391 +667,391 @@ SUMMARY:🎿 WC Damen: Bischofshofen – Qualifikation – Einzel (Großsch
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Qualifikati
  on – Einzel (Großschanze) (Damen)\nOrt: Bischofshofen (AUT)\nSchanze: H
  S 142\nStartzeit (Ortszeit): 12:15 (Europe/Vienna) [Quelle: FIS Event-Prog
- ramm]\n\nStartliste & Ergebnisse: https://www.fis-ski.com/DB/general/resul
+ ramm]\n\n🔴 FIS Live-Ticker: https://live.fis-ski.com/jp-0336/results-pd
+ a.htm\n\nStartliste & Ergebnisse: https://www.fis-ski.com/DB/general/resul
  ts.html?seasoncode=2027&sectorcode=JP&raceid=7840\nFIS Event-Übersicht: h
  ttps://www.fis-ski.com/DB/general/event-details.html?sectorcode=JP&eventid
  =63033&seasoncode=2027
 LOCATION:Bischofshofen\, AUT
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7840
+URL:https://live.fis-ski.com/jp-0336/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7842@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20270105T131500Z
 DTEND:20270105T151500Z
 SUMMARY:🎿 WC Damen: Bischofshofen – Einzel (Großschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Einzel (Gro
  ßschanze) (Damen)\nOrt: Bischofshofen (AUT)\nSchanze: HS 142\nStartzeit (
- Ortszeit): 14:15 (Europe/Vienna) [Quelle: FIS Event-Programm]\n\nStartlist
+ Ortszeit): 14:15 (Europe/Vienna) [Quelle: FIS Event-Programm]\n\n🔴 FIS 
+ Live-Ticker: https://live.fis-ski.com/jp-0338/results-pda.htm\n\nStartlist
  e & Ergebnisse: https://www.fis-ski.com/DB/general/results.html?seasoncode
  =2027&sectorcode=JP&raceid=7842\nFIS Event-Übersicht: https://www.fis-ski
  .com/DB/general/event-details.html?sectorcode=JP&eventid=63033&seasoncode=
  2027
 LOCATION:Bischofshofen\, AUT
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7842
+URL:https://live.fis-ski.com/jp-0338/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7844@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20270109T120000Z
 DTEND:20270109T131500Z
 SUMMARY:🎿 WC Damen: Ljubno – Qualifikation – Einzel (Normalschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Qualifikati
  on – Einzel (Normalschanze) (Damen)\nOrt: Ljubno (SLO)\nStartzeit (Ortsz
- eit): 13:00 (Europe/Ljubljana) [Quelle: FIS Event-Programm]\n\nStartliste 
+ eit): 13:00 (Europe/Ljubljana) [Quelle: FIS Event-Programm]\n\n🔴 FIS Li
+ ve-Ticker: https://live.fis-ski.com/jp-0339/results-pda.htm\n\nStartliste 
  & Ergebnisse: https://www.fis-ski.com/DB/general/results.html?seasoncode=2
  027&sectorcode=JP&raceid=7844\nFIS Event-Übersicht: https://www.fis-ski.c
  om/DB/general/event-details.html?sectorcode=JP&eventid=63034&seasoncode=20
  27
 LOCATION:Ljubno\, SLO
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7844
+URL:https://live.fis-ski.com/jp-0339/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7845@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20270109T133000Z
 DTEND:20270109T153000Z
 SUMMARY:🎿 WC Damen: Ljubno – Einzel (Normalschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Einzel (Nor
  malschanze) (Damen)\nOrt: Ljubno (SLO)\nStartzeit (Ortszeit): 14:30 (Europ
- e/Ljubljana) [Quelle: FIS Event-Programm]\n\nStartliste & Ergebnisse: http
+ e/Ljubljana) [Quelle: FIS Event-Programm]\n\n🔴 FIS Live-Ticker: https:/
+ /live.fis-ski.com/jp-0340/results-pda.htm\n\nStartliste & Ergebnisse: http
  s://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorcode=JP&
  raceid=7845\nFIS Event-Übersicht: https://www.fis-ski.com/DB/general/even
  t-details.html?sectorcode=JP&eventid=63034&seasoncode=2027
 LOCATION:Ljubno\, SLO
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7845
+URL:https://live.fis-ski.com/jp-0340/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7846@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20270110T120000Z
 DTEND:20270110T131500Z
 SUMMARY:🎿 WC Damen: Ljubno – Qualifikation – Einzel (Normalschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Qualifikati
  on – Einzel (Normalschanze) (Damen)\nOrt: Ljubno (SLO)\nStartzeit (Ortsz
- eit): 13:00 (Europe/Ljubljana) [Quelle: FIS Event-Programm]\n\nStartliste 
+ eit): 13:00 (Europe/Ljubljana) [Quelle: FIS Event-Programm]\n\n🔴 FIS Li
+ ve-Ticker: https://live.fis-ski.com/jp-0027/results-pda.htm\n\nStartliste 
  & Ergebnisse: https://www.fis-ski.com/DB/general/results.html?seasoncode=2
  027&sectorcode=JP&raceid=7846\nFIS Event-Übersicht: https://www.fis-ski.c
  om/DB/general/event-details.html?sectorcode=JP&eventid=63034&seasoncode=20
  27
 LOCATION:Ljubno\, SLO
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7846
+URL:https://live.fis-ski.com/jp-0027/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7847@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20270110T133000Z
 DTEND:20270110T153000Z
 SUMMARY:🎿 WC Damen: Ljubno – Einzel (Normalschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Einzel (Nor
  malschanze) (Damen)\nOrt: Ljubno (SLO)\nStartzeit (Ortszeit): 14:30 (Europ
- e/Ljubljana) [Quelle: FIS Event-Programm]\n\nStartliste & Ergebnisse: http
+ e/Ljubljana) [Quelle: FIS Event-Programm]\n\n🔴 FIS Live-Ticker: https:/
+ /live.fis-ski.com/jp-0028/results-pda.htm\n\nStartliste & Ergebnisse: http
  s://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorcode=JP&
  raceid=7847\nFIS Event-Übersicht: https://www.fis-ski.com/DB/general/even
  t-details.html?sectorcode=JP&eventid=63034&seasoncode=2027
 LOCATION:Ljubno\, SLO
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7847
+URL:https://live.fis-ski.com/jp-0028/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7848@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20270114T100000Z
 DTEND:20270114T111500Z
 SUMMARY:🎿 WC Damen: Zhangjiakou – Qualifikation – Einzel (Großschan
  ze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Qualifikati
  on – Einzel (Großschanze) (Damen)\nOrt: Zhangjiakou (CHN)\nStartzeit (O
- rtszeit): 18:00 (Asia/Shanghai) [Quelle: FIS Event-Programm]\n\nStartliste
+ rtszeit): 18:00 (Asia/Shanghai) [Quelle: FIS Event-Programm]\n\n🔴 FIS L
+ ive-Ticker: https://live.fis-ski.com/jp-0341/results-pda.htm\n\nStartliste
   & Ergebnisse: https://www.fis-ski.com/DB/general/results.html?seasoncode=
  2027&sectorcode=JP&raceid=7848\nFIS Event-Übersicht: https://www.fis-ski.
  com/DB/general/event-details.html?sectorcode=JP&eventid=63035&seasoncode=2
  027
 LOCATION:Zhangjiakou\, CHN
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7848
+URL:https://live.fis-ski.com/jp-0341/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7849@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20270115T073000Z
 DTEND:20270115T093000Z
 SUMMARY:🎿 WC Damen: Zhangjiakou – Einzel (Großschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Einzel (Gro
  ßschanze) (Damen)\nOrt: Zhangjiakou (CHN)\nStartzeit (Ortszeit): 15:30 (A
- sia/Shanghai) [Quelle: FIS Event-Programm]\n\nStartliste & Ergebnisse: htt
+ sia/Shanghai) [Quelle: FIS Event-Programm]\n\n🔴 FIS Live-Ticker: https:
+ //live.fis-ski.com/jp-0342/results-pda.htm\n\nStartliste & Ergebnisse: htt
  ps://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorcode=JP
  &raceid=7849\nFIS Event-Übersicht: https://www.fis-ski.com/DB/general/eve
  nt-details.html?sectorcode=JP&eventid=63035&seasoncode=2027
 LOCATION:Zhangjiakou\, CHN
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7849
+URL:https://live.fis-ski.com/jp-0342/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7850@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20270116T060000Z
 DTEND:20270116T071500Z
 SUMMARY:🎿 WC Damen: Zhangjiakou – Qualifikation – Einzel (Großschan
  ze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Qualifikati
  on – Einzel (Großschanze) (Damen)\nOrt: Zhangjiakou (CHN)\nStartzeit (O
- rtszeit): 14:00 (Asia/Shanghai) [Quelle: FIS Event-Programm]\n\nStartliste
+ rtszeit): 14:00 (Asia/Shanghai) [Quelle: FIS Event-Programm]\n\n🔴 FIS L
+ ive-Ticker: https://live.fis-ski.com/jp-0029/results-pda.htm\n\nStartliste
   & Ergebnisse: https://www.fis-ski.com/DB/general/results.html?seasoncode=
  2027&sectorcode=JP&raceid=7850\nFIS Event-Übersicht: https://www.fis-ski.
  com/DB/general/event-details.html?sectorcode=JP&eventid=63035&seasoncode=2
  027
 LOCATION:Zhangjiakou\, CHN
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7850
+URL:https://live.fis-ski.com/jp-0029/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7851@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20270116T073000Z
 DTEND:20270116T093000Z
 SUMMARY:🎿 WC Damen: Zhangjiakou – Einzel (Großschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Einzel (Gro
  ßschanze) (Damen)\nOrt: Zhangjiakou (CHN)\nStartzeit (Ortszeit): 15:30 (A
- sia/Shanghai) [Quelle: FIS Event-Programm]\n\nStartliste & Ergebnisse: htt
+ sia/Shanghai) [Quelle: FIS Event-Programm]\n\n🔴 FIS Live-Ticker: https:
+ //live.fis-ski.com/jp-0030/results-pda.htm\n\nStartliste & Ergebnisse: htt
  ps://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorcode=JP
  &raceid=7851\nFIS Event-Übersicht: https://www.fis-ski.com/DB/general/eve
  nt-details.html?sectorcode=JP&eventid=63035&seasoncode=2027
 LOCATION:Zhangjiakou\, CHN
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7851
+URL:https://live.fis-ski.com/jp-0030/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7852@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20270119T060000Z
 DTEND:20270119T071500Z
 SUMMARY:🎿 WC Damen: Zao – Qualifikation – Einzel (Normalschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Qualifikati
  on – Einzel (Normalschanze) (Damen)\nOrt: Zao (JPN)\nStartzeit (Ortszeit
- ): 15:00 (Asia/Tokyo) [Quelle: FIS Event-Programm]\n\nStartliste & Ergebni
+ ): 15:00 (Asia/Tokyo) [Quelle: FIS Event-Programm]\n\n🔴 FIS Live-Ticker
+ : https://live.fis-ski.com/jp-0343/results-pda.htm\n\nStartliste & Ergebni
  sse: https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&secto
  rcode=JP&raceid=7852\nFIS Event-Übersicht: https://www.fis-ski.com/DB/gen
  eral/event-details.html?sectorcode=JP&eventid=63036&seasoncode=2027
 LOCATION:Zao\, JPN
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7852
+URL:https://live.fis-ski.com/jp-0343/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7853@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20270119T071500Z
 DTEND:20270119T091500Z
 SUMMARY:🎿 WC Damen: Zao – Einzel (Normalschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Einzel (Nor
  malschanze) (Damen)\nOrt: Zao (JPN)\nStartzeit (Ortszeit): 16:15 (Asia/Tok
- yo) [Quelle: FIS Event-Programm]\n\nStartliste & Ergebnisse: https://www.f
+ yo) [Quelle: FIS Event-Programm]\n\n🔴 FIS Live-Ticker: https://live.fis
+ -ski.com/jp-0344/results-pda.htm\n\nStartliste & Ergebnisse: https://www.f
  is-ski.com/DB/general/results.html?seasoncode=2027&sectorcode=JP&raceid=78
  53\nFIS Event-Übersicht: https://www.fis-ski.com/DB/general/event-details
  .html?sectorcode=JP&eventid=63036&seasoncode=2027
 LOCATION:Zao\, JPN
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7853
+URL:https://live.fis-ski.com/jp-0344/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7854@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20270120T071500Z
 DTEND:20270120T091500Z
 SUMMARY:🎿 WC Damen: Zao – Einzel (Normalschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Einzel (Nor
  malschanze) (Damen)\nOrt: Zao (JPN)\nStartzeit (Ortszeit): 16:15 (Asia/Tok
- yo) [Quelle: FIS Event-Programm]\n\nStartliste & Ergebnisse: https://www.f
+ yo) [Quelle: FIS Event-Programm]\n\n🔴 FIS Live-Ticker: https://live.fis
+ -ski.com/jp-0031/results-pda.htm\n\nStartliste & Ergebnisse: https://www.f
  is-ski.com/DB/general/results.html?seasoncode=2027&sectorcode=JP&raceid=78
  54\nFIS Event-Übersicht: https://www.fis-ski.com/DB/general/event-details
  .html?sectorcode=JP&eventid=63036&seasoncode=2027
 LOCATION:Zao\, JPN
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7854
+URL:https://live.fis-ski.com/jp-0031/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7859@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20270122T013000Z
 DTEND:20270122T024500Z
 SUMMARY:🎿 WC Damen: Sapporo – Qualifikation – Einzel (Großschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Qualifikati
  on – Einzel (Großschanze) (Damen)\nOrt: Sapporo (JPN)\nSchanze: HS 137\
  nStartzeit (Ortszeit): 10:30 (Asia/Tokyo) [Quelle: FIS Event-Programm]\n\n
+ 🔴 FIS Live-Ticker: https://live.fis-ski.com/jp-0034/results-pda.htm\n\n
  Startliste & Ergebnisse: https://www.fis-ski.com/DB/general/results.html?s
  easoncode=2027&sectorcode=JP&raceid=7859\nFIS Event-Übersicht: https://ww
  w.fis-ski.com/DB/general/event-details.html?sectorcode=JP&eventid=63038&se
  asoncode=2027
 LOCATION:Sapporo\, JPN
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7859
+URL:https://live.fis-ski.com/jp-0034/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7860@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20270122T073000Z
 DTEND:20270122T093000Z
 SUMMARY:🎿 WC Damen: Sapporo – Einzel (Großschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Einzel (Gro
  ßschanze) (Damen)\nOrt: Sapporo (JPN)\nSchanze: HS 137\nStartzeit (Ortsze
- it): 16:30 (Asia/Tokyo) [Quelle: FIS Event-Programm]\n\nStartliste & Ergeb
+ it): 16:30 (Asia/Tokyo) [Quelle: FIS Event-Programm]\n\n🔴 FIS Live-Tick
+ er: https://live.fis-ski.com/jp-0035/results-pda.htm\n\nStartliste & Ergeb
  nisse: https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sec
  torcode=JP&raceid=7860\nFIS Event-Übersicht: https://www.fis-ski.com/DB/g
  eneral/event-details.html?sectorcode=JP&eventid=63038&seasoncode=2027
 LOCATION:Sapporo\, JPN
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7860
+URL:https://live.fis-ski.com/jp-0035/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7858@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20270123T043000Z
 DTEND:20270123T064500Z
 SUMMARY:🎿 WC Mixed: Sapporo – Mixed-Team (Großschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Mixed-Team 
  (Großschanze) (Mixed)\nOrt: Sapporo (JPN)\nSchanze: HS 137\nStartzeit (Or
- tszeit): 13:30 (Asia/Tokyo) [Quelle: FIS Event-Programm]\n\nStartliste & E
+ tszeit): 13:30 (Asia/Tokyo) [Quelle: FIS Event-Programm]\n\n🔴 FIS Live-
+ Ticker: https://live.fis-ski.com/jp-0346/results-pda.htm\n\nStartliste & E
  rgebnisse: https://www.fis-ski.com/DB/general/results.html?seasoncode=2027
  &sectorcode=JP&raceid=7858\nFIS Event-Übersicht: https://www.fis-ski.com/
  DB/general/event-details.html?sectorcode=JP&eventid=63038&seasoncode=2027
 LOCATION:Sapporo\, JPN
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7858
+URL:https://live.fis-ski.com/jp-0346/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7864@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20270129T151000Z
 DTEND:20270129T172500Z
 SUMMARY:🎿 WC Mixed: Willingen – Mixed-Team (Großschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Mixed-Team 
  (Großschanze) (Mixed)\nOrt: Willingen (GER)\nStartzeit (Ortszeit): 16:10 
- (Europe/Berlin) [Quelle: FIS Event-Programm]\n\nStartliste & Ergebnisse: h
+ (Europe/Berlin) [Quelle: FIS Event-Programm]\n\n🔴 FIS Live-Ticker: http
+ s://live.fis-ski.com/jp-0347/results-pda.htm\n\nStartliste & Ergebnisse: h
  ttps://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorcode=
  JP&raceid=7864\nFIS Event-Übersicht: https://www.fis-ski.com/DB/general/e
  vent-details.html?sectorcode=JP&eventid=63039&seasoncode=2027
 LOCATION:Willingen\, GER
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7864
+URL:https://live.fis-ski.com/jp-0347/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7865@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20270130T104500Z
 DTEND:20270130T120000Z
 SUMMARY:🎿 WC Damen: Willingen – Qualifikation – Einzel (Großschanze
  )
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Qualifikati
  on – Einzel (Großschanze) (Damen)\nOrt: Willingen (GER)\nStartzeit (Ort
- szeit): 11:45 (Europe/Berlin) [Quelle: FIS Event-Programm]\n\nStartliste &
+ szeit): 11:45 (Europe/Berlin) [Quelle: FIS Event-Programm]\n\n🔴 FIS Liv
+ e-Ticker: https://live.fis-ski.com/jp-0039/results-pda.htm\n\nStartliste &
   Ergebnisse: https://www.fis-ski.com/DB/general/results.html?seasoncode=20
  27&sectorcode=JP&raceid=7865\nFIS Event-Übersicht: https://www.fis-ski.co
  m/DB/general/event-details.html?sectorcode=JP&eventid=63039&seasoncode=202
  7
 LOCATION:Willingen\, GER
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7865
+URL:https://live.fis-ski.com/jp-0039/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7867@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20270130T124500Z
 DTEND:20270130T144500Z
 SUMMARY:🎿 WC Damen: Willingen – Einzel (Großschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Einzel (Gro
  ßschanze) (Damen)\nOrt: Willingen (GER)\nStartzeit (Ortszeit): 13:45 (Eur
- ope/Berlin) [Quelle: FIS Event-Programm]\n\nStartliste & Ergebnisse: https
+ ope/Berlin) [Quelle: FIS Event-Programm]\n\n🔴 FIS Live-Ticker: https://
+ live.fis-ski.com/jp-0041/results-pda.htm\n\nStartliste & Ergebnisse: https
  ://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorcode=JP&r
  aceid=7867\nFIS Event-Übersicht: https://www.fis-ski.com/DB/general/event
  -details.html?sectorcode=JP&eventid=63039&seasoncode=2027
 LOCATION:Willingen\, GER
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7867
+URL:https://live.fis-ski.com/jp-0041/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7869@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20270131T121500Z
 DTEND:20270131T141500Z
 SUMMARY:🎿 WC Damen: Willingen – Einzel (Großschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Einzel (Gro
  ßschanze) (Damen)\nOrt: Willingen (GER)\nStartzeit (Ortszeit): 13:15 (Eur
- ope/Berlin) [Quelle: FIS Event-Programm]\n\nStartliste & Ergebnisse: https
+ ope/Berlin) [Quelle: FIS Event-Programm]\n\n🔴 FIS Live-Ticker: https://
+ live.fis-ski.com/jp-0043/results-pda.htm\n\nStartliste & Ergebnisse: https
  ://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorcode=JP&r
  aceid=7869\nFIS Event-Übersicht: https://www.fis-ski.com/DB/general/event
  -details.html?sectorcode=JP&eventid=63039&seasoncode=2027
 LOCATION:Willingen\, GER
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7869
+URL:https://live.fis-ski.com/jp-0043/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7871@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:🎿 WC Damen: Lake Placid – Qualifikation – Einzel (Großschan
@@ -921,402 +1059,402 @@ SUMMARY:🎿 WC Damen: Lake Placid – Qualifikation – Einzel (Großschan
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Qualifikati
  on – Einzel (Großschanze) (Damen)\nOrt: Lake Placid (USA)\nSchanze: HS 
  128\nStartzeit: noch nicht von der FIS veröffentlicht (wird automatisch n
- achgetragen)\n\nStartliste & Ergebnisse: https://www.fis-ski.com/DB/genera
+ achgetragen)\n\n🔴 FIS Live-Ticker: https://live.fis-ski.com/jp-0348/res
+ ults-pda.htm\n\nStartliste & Ergebnisse: https://www.fis-ski.com/DB/genera
  l/results.html?seasoncode=2027&sectorcode=JP&raceid=7871\nFIS Event-Übers
  icht: https://www.fis-ski.com/DB/general/event-details.html?sectorcode=JP&
  eventid=63040&seasoncode=2027
 LOCATION:Lake Placid\, USA
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7871
+URL:https://live.fis-ski.com/jp-0348/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7873@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:🎿 WC Damen: Lake Placid – Einzel (Großschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Einzel (Gro
  ßschanze) (Damen)\nOrt: Lake Placid (USA)\nSchanze: HS 128\nStartzeit: no
- ch nicht von der FIS veröffentlicht (wird automatisch nachgetragen)\n\nSt
- artliste & Ergebnisse: https://www.fis-ski.com/DB/general/results.html?sea
- soncode=2027&sectorcode=JP&raceid=7873\nFIS Event-Übersicht: https://www.
- fis-ski.com/DB/general/event-details.html?sectorcode=JP&eventid=63040&seas
- oncode=2027
+ ch nicht von der FIS veröffentlicht (wird automatisch nachgetragen)\n\n
+ 🔴 FIS Live-Ticker: https://live.fis-ski.com/jp-0350/results-pda.htm\n\n
+ Startliste & Ergebnisse: https://www.fis-ski.com/DB/general/results.html?s
+ easoncode=2027&sectorcode=JP&raceid=7873\nFIS Event-Übersicht: https://ww
+ w.fis-ski.com/DB/general/event-details.html?sectorcode=JP&eventid=63040&se
+ asoncode=2027
 LOCATION:Lake Placid\, USA
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7873
+URL:https://live.fis-ski.com/jp-0350/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7876@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART;VALUE=DATE:20270207
 DTEND;VALUE=DATE:20270208
 SUMMARY:🎿 WC Mixed: Lake Placid – Mixed-Team (Großschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Mixed-Team 
  (Großschanze) (Mixed)\nOrt: Lake Placid (USA)\nSchanze: HS 128\nStartzeit
  : noch nicht von der FIS veröffentlicht (wird automatisch nachgetragen)\n
+ \n🔴 FIS Live-Ticker: https://live.fis-ski.com/jp-0047/results-pda.htm\n
  \nStartliste & Ergebnisse: https://www.fis-ski.com/DB/general/results.html
  ?seasoncode=2027&sectorcode=JP&raceid=7876\nFIS Event-Übersicht: https://
  www.fis-ski.com/DB/general/event-details.html?sectorcode=JP&eventid=63040&
  seasoncode=2027
 LOCATION:Lake Placid\, USA
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7876
+URL:https://live.fis-ski.com/jp-0047/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7877@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20270211T124500Z
 DTEND:20270211T140000Z
 SUMMARY:🎿 WC Damen: Lahti – Qualifikation – Einzel (Großschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Qualifikati
  on – Einzel (Großschanze) (Damen)\nOrt: Lahti (FIN)\nSchanze: HS 130\nS
  tartzeit (Ortszeit): 14:45 (Europe/Helsinki) [Quelle: FIS Event-Programm]\
+ n\n🔴 FIS Live-Ticker: https://live.fis-ski.com/jp-0351/results-pda.htm\
  n\nStartliste & Ergebnisse: https://www.fis-ski.com/DB/general/results.htm
  l?seasoncode=2027&sectorcode=JP&raceid=7877\nFIS Event-Übersicht: https:/
  /www.fis-ski.com/DB/general/event-details.html?sectorcode=JP&eventid=63041
  &seasoncode=2027
 LOCATION:Lahti\, FIN
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7877
+URL:https://live.fis-ski.com/jp-0351/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7878@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20270211T141500Z
 DTEND:20270211T161500Z
 SUMMARY:🎿 WC Damen: Lahti – Einzel (Großschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Einzel (Gro
  ßschanze) (Damen)\nOrt: Lahti (FIN)\nSchanze: HS 130\nStartzeit (Ortszeit
- ): 16:15 (Europe/Helsinki) [Quelle: FIS Event-Programm]\n\nStartliste & Er
+ ): 16:15 (Europe/Helsinki) [Quelle: FIS Event-Programm]\n\n🔴 FIS Live-T
+ icker: https://live.fis-ski.com/jp-0352/results-pda.htm\n\nStartliste & Er
  gebnisse: https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&
  sectorcode=JP&raceid=7878\nFIS Event-Übersicht: https://www.fis-ski.com/D
  B/general/event-details.html?sectorcode=JP&eventid=63041&seasoncode=2027
 LOCATION:Lahti\, FIN
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7878
+URL:https://live.fis-ski.com/jp-0352/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-8046@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20270212T122000Z
 DTEND:20270212T133500Z
 SUMMARY:🎿 WC Damen: Lahti – Qualifikation – Einzel (Großschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Qualifikati
  on – Einzel (Großschanze) (Damen)\nOrt: Lahti (FIN)\nSchanze: HS 130\nS
  tartzeit (Ortszeit): 14:20 (Europe/Helsinki) [Quelle: FIS Event-Programm]\
+ n\n🔴 FIS Live-Ticker: https://live.fis-ski.com/jp-0085/results-pda.htm\
  n\nStartliste & Ergebnisse: https://www.fis-ski.com/DB/general/results.htm
  l?seasoncode=2027&sectorcode=JP&raceid=8046\nFIS Event-Übersicht: https:/
  /www.fis-ski.com/DB/general/event-details.html?sectorcode=JP&eventid=63041
  &seasoncode=2027
 LOCATION:Lahti\, FIN
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=8046
+URL:https://live.fis-ski.com/jp-0085/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7879@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20270212T135000Z
 DTEND:20270212T155000Z
 SUMMARY:🎿 WC Damen: Lahti – Einzel (Großschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Einzel (Gro
  ßschanze) (Damen)\nOrt: Lahti (FIN)\nSchanze: HS 130\nStartzeit (Ortszeit
- ): 15:50 (Europe/Helsinki) [Quelle: FIS Event-Programm]\n\nStartliste & Er
+ ): 15:50 (Europe/Helsinki) [Quelle: FIS Event-Programm]\n\n🔴 FIS Live-T
+ icker: https://live.fis-ski.com/jp-0048/results-pda.htm\n\nStartliste & Er
  gebnisse: https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&
  sectorcode=JP&raceid=7879\nFIS Event-Übersicht: https://www.fis-ski.com/D
  B/general/event-details.html?sectorcode=JP&eventid=63041&seasoncode=2027
 LOCATION:Lahti\, FIN
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7879
+URL:https://live.fis-ski.com/jp-0048/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7886@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20270218T143000Z
 DTEND:20270218T163000Z
 SUMMARY:🎿 WC Damen: Vikersund – Skifliegen Einzel
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Skifliegen 
  Einzel (Damen)\nOrt: Vikersund (NOR)\nStartzeit (Ortszeit): 15:30 (Europe/
- Oslo) [Quelle: FIS Event-Programm]\n\nStartliste & Ergebnisse: https://www
+ Oslo) [Quelle: FIS Event-Programm]\n\n🔴 FIS Live-Ticker: https://live.f
+ is-ski.com/jp-0355/results-pda.htm\n\nStartliste & Ergebnisse: https://www
  .fis-ski.com/DB/general/results.html?seasoncode=2027&sectorcode=JP&raceid=
  7886\nFIS Event-Übersicht: https://www.fis-ski.com/DB/general/event-detai
  ls.html?sectorcode=JP&eventid=63043&seasoncode=2027
 LOCATION:Vikersund\, NOR
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7886
+URL:https://live.fis-ski.com/jp-0355/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7883@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART;VALUE=DATE:20270220
 DTEND;VALUE=DATE:20270221
 SUMMARY:🎿 WC Damen: Villach – Qualifikation – Einzel (Normalschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Qualifikati
  on – Einzel (Normalschanze) (Damen)\nOrt: Villach (AUT)\nStartzeit: noch
-  nicht von der FIS veröffentlicht (wird automatisch nachgetragen)\n\nStar
+  nicht von der FIS veröffentlicht (wird automatisch nachgetragen)\n\n🔴
+  FIS Live-Ticker: https://live.fis-ski.com/jp-0353/results-pda.htm\n\nStar
  tliste & Ergebnisse: https://www.fis-ski.com/DB/general/results.html?seaso
  ncode=2027&sectorcode=JP&raceid=7883\nFIS Event-Übersicht: https://www.fi
  s-ski.com/DB/general/event-details.html?sectorcode=JP&eventid=63042&season
  code=2027
 LOCATION:Villach\, AUT
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7883
+URL:https://live.fis-ski.com/jp-0353/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7884@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART;VALUE=DATE:20270220
 DTEND;VALUE=DATE:20270221
 SUMMARY:🎿 WC Damen: Villach – Einzel (Normalschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Einzel (Nor
  malschanze) (Damen)\nOrt: Villach (AUT)\nStartzeit: noch nicht von der FIS
-  veröffentlicht (wird automatisch nachgetragen)\n\nStartliste & Ergebniss
+  veröffentlicht (wird automatisch nachgetragen)\n\n🔴 FIS Live-Ticker: 
+ https://live.fis-ski.com/jp-0354/results-pda.htm\n\nStartliste & Ergebniss
  e: https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
  ode=JP&raceid=7884\nFIS Event-Übersicht: https://www.fis-ski.com/DB/gener
  al/event-details.html?sectorcode=JP&eventid=63042&seasoncode=2027
 LOCATION:Villach\, AUT
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7884
+URL:https://live.fis-ski.com/jp-0354/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7885@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART;VALUE=DATE:20270221
 DTEND;VALUE=DATE:20270222
 SUMMARY:🎿 WC Damen: Villach – Einzel (Normalschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Einzel (Nor
  malschanze) (Damen)\nOrt: Villach (AUT)\nStartzeit: noch nicht von der FIS
-  veröffentlicht (wird automatisch nachgetragen)\n\nStartliste & Ergebniss
+  veröffentlicht (wird automatisch nachgetragen)\n\n🔴 FIS Live-Ticker: 
+ https://live.fis-ski.com/jp-0052/results-pda.htm\n\nStartliste & Ergebniss
  e: https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
  ode=JP&raceid=7885\nFIS Event-Übersicht: https://www.fis-ski.com/DB/gener
  al/event-details.html?sectorcode=JP&eventid=63042&seasoncode=2027
 LOCATION:Villach\, AUT
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7885
+URL:https://live.fis-ski.com/jp-0052/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-8038@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART;VALUE=DATE:20270225
 DTEND;VALUE=DATE:20270226
 SUMMARY:🏆 WM Damen: Falun – Team (Normalschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Nordische Ski-WM\nDisziplin: Te
  am (Normalschanze) (Damen)\nOrt: Falun (SWE)\nStartzeit: noch nicht von de
- r FIS veröffentlicht (wird automatisch nachgetragen)\n\nStartliste & Erge
+ r FIS veröffentlicht (wird automatisch nachgetragen)\n\n🔴 FIS Live-Tic
+ ker: https://live.fis-ski.com/jp-0081/results-pda.htm\n\nStartliste & Erge
  bnisse: https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&se
  ctorcode=JP&raceid=8038\nFIS Event-Übersicht: https://www.fis-ski.com/DB/
  general/event-details.html?sectorcode=JP&eventid=63108&seasoncode=2027
 LOCATION:Falun\, SWE
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=8038
+URL:https://live.fis-ski.com/jp-0081/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Nordische Ski-WM
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7920@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART;VALUE=DATE:20270226
 DTEND;VALUE=DATE:20270227
 SUMMARY:🏆 WM Damen: Falun – Einzel (Normalschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Nordische Ski-WM\nDisziplin: Ei
  nzel (Normalschanze) (Damen)\nOrt: Falun (SWE)\nStartzeit: noch nicht von 
- der FIS veröffentlicht (wird automatisch nachgetragen)\n\nStartliste & Er
+ der FIS veröffentlicht (wird automatisch nachgetragen)\n\n🔴 FIS Live-T
+ icker: https://live.fis-ski.com/jp-0064/results-pda.htm\n\nStartliste & Er
  gebnisse: https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&
  sectorcode=JP&raceid=7920\nFIS Event-Übersicht: https://www.fis-ski.com/D
  B/general/event-details.html?sectorcode=JP&eventid=63108&seasoncode=2027
 LOCATION:Falun\, SWE
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7920
+URL:https://live.fis-ski.com/jp-0064/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Nordische Ski-WM
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7921@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART;VALUE=DATE:20270226
 DTEND;VALUE=DATE:20270227
 SUMMARY:🏆 WM Damen: Falun – Qualifikation – Einzel (Normalschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Nordische Ski-WM\nDisziplin: Qu
  alifikation – Einzel (Normalschanze) (Damen)\nOrt: Falun (SWE)\nStartzei
  t: noch nicht von der FIS veröffentlicht (wird automatisch nachgetragen)\
+ n\n🔴 FIS Live-Ticker: https://live.fis-ski.com/jp-0065/results-pda.htm\
  n\nStartliste & Ergebnisse: https://www.fis-ski.com/DB/general/results.htm
  l?seasoncode=2027&sectorcode=JP&raceid=7921\nFIS Event-Übersicht: https:/
  /www.fis-ski.com/DB/general/event-details.html?sectorcode=JP&eventid=63108
  &seasoncode=2027
 LOCATION:Falun\, SWE
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7921
+URL:https://live.fis-ski.com/jp-0065/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Nordische Ski-WM
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7922@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART;VALUE=DATE:20270227
 DTEND;VALUE=DATE:20270228
 SUMMARY:🏆 WM Mixed: Falun – Mixed-Team (Normalschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Nordische Ski-WM\nDisziplin: Mi
  xed-Team (Normalschanze) (Mixed)\nOrt: Falun (SWE)\nStartzeit: noch nicht 
- von der FIS veröffentlicht (wird automatisch nachgetragen)\n\nStartliste 
+ von der FIS veröffentlicht (wird automatisch nachgetragen)\n\n🔴 FIS Li
+ ve-Ticker: https://live.fis-ski.com/jp-0066/results-pda.htm\n\nStartliste 
  & Ergebnisse: https://www.fis-ski.com/DB/general/results.html?seasoncode=2
  027&sectorcode=JP&raceid=7922\nFIS Event-Übersicht: https://www.fis-ski.c
  om/DB/general/event-details.html?sectorcode=JP&eventid=63108&seasoncode=20
  27
 LOCATION:Falun\, SWE
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7922
+URL:https://live.fis-ski.com/jp-0066/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Nordische Ski-WM
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7927@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270306
 SUMMARY:🏆 WM Damen: Falun – Qualifikation – Einzel (Großschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Nordische Ski-WM\nDisziplin: Qu
  alifikation – Einzel (Großschanze) (Damen)\nOrt: Falun (SWE)\nStartzeit
  : noch nicht von der FIS veröffentlicht (wird automatisch nachgetragen)\n
+ \n🔴 FIS Live-Ticker: https://live.fis-ski.com/jp-0071/results-pda.htm\n
  \nStartliste & Ergebnisse: https://www.fis-ski.com/DB/general/results.html
  ?seasoncode=2027&sectorcode=JP&raceid=7927\nFIS Event-Übersicht: https://
  www.fis-ski.com/DB/general/event-details.html?sectorcode=JP&eventid=63108&
  seasoncode=2027
 LOCATION:Falun\, SWE
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7927
+URL:https://live.fis-ski.com/jp-0071/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Nordische Ski-WM
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7928@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270306
 SUMMARY:🏆 WM Damen: Falun – Einzel (Großschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Nordische Ski-WM\nDisziplin: Ei
  nzel (Großschanze) (Damen)\nOrt: Falun (SWE)\nStartzeit: noch nicht von d
- er FIS veröffentlicht (wird automatisch nachgetragen)\n\nStartliste & Erg
+ er FIS veröffentlicht (wird automatisch nachgetragen)\n\n🔴 FIS Live-Ti
+ cker: https://live.fis-ski.com/jp-0072/results-pda.htm\n\nStartliste & Erg
  ebnisse: https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&s
  ectorcode=JP&raceid=7928\nFIS Event-Übersicht: https://www.fis-ski.com/DB
  /general/event-details.html?sectorcode=JP&eventid=63108&seasoncode=2027
 LOCATION:Falun\, SWE
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7928
+URL:https://live.fis-ski.com/jp-0072/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Nordische Ski-WM
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7890@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART;VALUE=DATE:20270313
 DTEND;VALUE=DATE:20270314
 SUMMARY:🎿 WC Damen: Oslo – Qualifikation – Einzel (Großschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Qualifikati
  on – Einzel (Großschanze) (Damen)\nOrt: Oslo (NOR)\nStartzeit: noch nic
- ht von der FIS veröffentlicht (wird automatisch nachgetragen)\n\nStartlis
+ ht von der FIS veröffentlicht (wird automatisch nachgetragen)\n\n🔴 FIS
+  Live-Ticker: https://live.fis-ski.com/jp-0356/results-pda.htm\n\nStartlis
  te & Ergebnisse: https://www.fis-ski.com/DB/general/results.html?seasoncod
  e=2027&sectorcode=JP&raceid=7890\nFIS Event-Übersicht: https://www.fis-sk
  i.com/DB/general/event-details.html?sectorcode=JP&eventid=63044&seasoncode
  =2027
 LOCATION:Oslo\, NOR
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7890
+URL:https://live.fis-ski.com/jp-0356/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7892@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART;VALUE=DATE:20270313
 DTEND;VALUE=DATE:20270314
 SUMMARY:🎿 WC Damen: Oslo – Einzel (Großschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Einzel (Gro
  ßschanze) (Damen)\nOrt: Oslo (NOR)\nStartzeit: noch nicht von der FIS ver
- öffentlicht (wird automatisch nachgetragen)\n\nStartliste & Ergebnisse: h
+ öffentlicht (wird automatisch nachgetragen)\n\n🔴 FIS Live-Ticker: http
+ s://live.fis-ski.com/jp-0358/results-pda.htm\n\nStartliste & Ergebnisse: h
  ttps://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorcode=
  JP&raceid=7892\nFIS Event-Übersicht: https://www.fis-ski.com/DB/general/e
  vent-details.html?sectorcode=JP&eventid=63044&seasoncode=2027
 LOCATION:Oslo\, NOR
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7892
+URL:https://live.fis-ski.com/jp-0358/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7894@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART;VALUE=DATE:20270314
 DTEND;VALUE=DATE:20270315
 SUMMARY:🎿 WC Damen: Oslo – Einzel (Großschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Einzel (Gro
  ßschanze) (Damen)\nOrt: Oslo (NOR)\nStartzeit: noch nicht von der FIS ver
- öffentlicht (wird automatisch nachgetragen)\n\nStartliste & Ergebnisse: h
+ öffentlicht (wird automatisch nachgetragen)\n\n🔴 FIS Live-Ticker: http
+ s://live.fis-ski.com/jp-0057/results-pda.htm\n\nStartliste & Ergebnisse: h
  ttps://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorcode=
  JP&raceid=7894\nFIS Event-Übersicht: https://www.fis-ski.com/DB/general/e
  vent-details.html?sectorcode=JP&eventid=63044&seasoncode=2027
 LOCATION:Oslo\, NOR
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7894
+URL:https://live.fis-ski.com/jp-0057/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7898@fis-skispringen-kalender
-DTSTAMP:20261209T171804Z
+DTSTAMP:20261209T172722Z
 DTSTART:20270320T143000Z
 DTEND:20270320T163000Z
 SUMMARY:🎿 WC Damen: Planica – Skifliegen Einzel
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Skifliegen 
  Einzel (Damen)\nOrt: Planica (SLO)\nStartzeit (Ortszeit): 15:30 (Europe/Lj
- ubljana) [Quelle: FIS Event-Programm]\n\nStartliste & Ergebnisse: https://
+ ubljana) [Quelle: FIS Event-Programm]\n\n🔴 FIS Live-Ticker: https://liv
+ e.fis-ski.com/jp-0059/results-pda.htm\n\nStartliste & Ergebnisse: https://
  www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorcode=JP&race
  id=7898\nFIS Event-Übersicht: https://www.fis-ski.com/DB/general/event-de
  tails.html?sectorcode=JP&eventid=63045&seasoncode=2027
 LOCATION:Planica\, SLO
-URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
- ode=JP&raceid=7898
+URL:https://live.fis-ski.com/jp-0059/results-pda.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup

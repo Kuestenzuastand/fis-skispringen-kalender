@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-09T17:18:04.245885+00:00",
+  "generated_utc": "2026-12-09T17:27:22.864517+00:00",
   "seasons": [
     2027,
     2028
@@ -7,5 +7,133 @@
   "total_events": 124,
   "timed_from_fis_db": 25,
   "timed_from_fis_pdf": 74,
-  "all_day_pending": 25
+  "all_day_pending": 25,
+  "events_with_results": 25,
+  "events_with_live_codex": 100,
+  "standings_overall_wc": {
+    "men": [
+      {
+        "rank": 1,
+        "name": "Stephan Embacher",
+        "nation": "AUT",
+        "points": 490
+      },
+      {
+        "rank": 2,
+        "name": "Jan Hoerl",
+        "nation": "AUT",
+        "points": 270
+      },
+      {
+        "rank": 3,
+        "name": "Maximilian Ortner",
+        "nation": "AUT",
+        "points": 257
+      },
+      {
+        "rank": 4,
+        "name": "Raffael Zimmermann",
+        "nation": "AUT",
+        "points": 240
+      },
+      {
+        "rank": 5,
+        "name": "Kristoffer Eriksen Sundal",
+        "nation": "NOR",
+        "points": 237
+      },
+      {
+        "rank": 6,
+        "name": "Anze Lanisek",
+        "nation": "SLO",
+        "points": 236
+      },
+      {
+        "rank": 7,
+        "name": "Isak Andreas Langmo",
+        "nation": "NOR",
+        "points": 232
+      },
+      {
+        "rank": 8,
+        "name": "Marius Lindvik",
+        "nation": "NOR",
+        "points": 223
+      },
+      {
+        "rank": 9,
+        "name": "Ren Nikaido",
+        "nation": "JPN",
+        "points": 198
+      },
+      {
+        "rank": 10,
+        "name": "Halvor Egner Granerud",
+        "nation": "NOR",
+        "points": 187
+      }
+    ],
+    "women": [
+      {
+        "rank": 1,
+        "name": "Nika Prevc",
+        "nation": "SLO",
+        "points": 380
+      },
+      {
+        "rank": 2,
+        "name": "Ingvild Synnoeve Midtskogen",
+        "nation": "NOR",
+        "points": 341
+      },
+      {
+        "rank": 3,
+        "name": "Anna Odine Stroem",
+        "nation": "NOR",
+        "points": 314
+      },
+      {
+        "rank": 4,
+        "name": "Eirin Maria Kvandal",
+        "nation": "NOR",
+        "points": 285
+      },
+      {
+        "rank": 5,
+        "name": "Lisa Fettner",
+        "nation": "AUT",
+        "points": 276
+      },
+      {
+        "rank": 6,
+        "name": "Gyda Westvold Hansen",
+        "nation": "NOR",
+        "points": 230
+      },
+      {
+        "rank": 7,
+        "name": "Nika Vodan",
+        "nation": "SLO",
+        "points": 212
+      },
+      {
+        "rank": 8,
+        "name": "Agnes Reisch",
+        "nation": "GER",
+        "points": 195
+      },
+      {
+        "rank": 9,
+        "name": "Frida Westman",
+        "nation": "SWE",
+        "points": 187
+      },
+      {
+        "rank": 10,
+        "name": "Heidi Dyhre Traaserud",
+        "nation": "NOR",
+        "points": 173
+      }
+    ]
+  }
 }

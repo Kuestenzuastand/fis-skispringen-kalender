@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>FIS Skispringen – Auto-Update Kalender</title>
+  <title>FIS Skispringen – Live-Kalender &amp; Gesamtweltcup</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -25,23 +25,30 @@
       line-height: 1.5;
       padding: 2rem 1rem;
     }
-    .wrap { max-width: 900px; margin: 0 auto; }
+    .wrap { max-width: 980px; margin: 0 auto; }
     h1 { margin: 0 0 .4rem; font-size: 1.9rem; }
-    .sub { color: var(--muted); margin: 0 0 1.8rem; }
+    h2 { margin: 2rem 0 .85rem; font-size: 1.3rem; }
+    .sub { color: var(--muted); margin: 0 0 1.6rem; }
+    .muted { color: var(--muted); }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 1rem;
-      margin-bottom: 2rem;
+      margin-bottom: 1.5rem;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.2rem;
     }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1.2rem;
+      padding: 1.15rem;
     }
-    .card h2 { margin: 0 0 .35rem; font-size: 1.1rem; }
-    .card p { margin: 0 0 1rem; color: var(--muted); font-size: .9rem; }
+    .card h3 { margin: 0 0 .35rem; font-size: 1.05rem; }
+    .card p { margin: 0 0 1rem; color: var(--muted); font-size: .88rem; }
     .btns { display: flex; flex-wrap: wrap; gap: .5rem; }
     a.btn, button.btn {
       display: inline-block;
@@ -51,8 +58,8 @@
       text-decoration: none;
       border: none;
       border-radius: 8px;
-      padding: .5rem .85rem;
-      font-size: .88rem;
+      padding: .48rem .85rem;
+      font-size: .86rem;
       cursor: pointer;
     }
     a.btn:hover, button.btn:hover { background: var(--accent-hover); color: #fff; }
@@ -66,7 +73,7 @@
       color: var(--accent);
     }
     .stats {
-      display: flex; flex-wrap: wrap; gap: 1.5rem;
+      display: flex; flex-wrap: wrap; gap: 1.3rem;
       font-size: .9rem; color: var(--muted);
       margin-bottom: 1.5rem;
     }
@@ -77,38 +84,66 @@
       border-radius: 12px; overflow: hidden;
     }
     th, td {
-      text-align: left; padding: .75rem .9rem;
-      border-bottom: 1px solid var(--border); font-size: .92rem;
+      text-align: left; padding: .65rem .8rem;
+      border-bottom: 1px solid var(--border); font-size: .9rem;
     }
-    th { color: var(--muted); font-weight: 600; font-size: .82rem; text-transform: uppercase; }
+    th { color: var(--muted); font-weight: 600; font-size: .78rem; text-transform: uppercase; }
     tr:last-child td { border-bottom: none; }
+    td.num, th.num { text-align: right; white-space: nowrap; }
     td a { color: var(--text); text-decoration: none; }
     td a:hover { color: var(--accent); text-decoration: underline; }
+    .nat {
+      display: inline-block; font-size: .76rem; color: var(--muted);
+      background: rgba(148,163,184,.14); padding: .08rem .42rem;
+      border-radius: 5px; font-weight: 600;
+    }
     .badge {
       display: inline-block; padding: .15rem .55rem; border-radius: 999px;
-      font-size: .78rem; font-weight: 600; white-space: nowrap;
+      font-size: .76rem; font-weight: 600; white-space: nowrap;
     }
     .badge.ok { background: rgba(34,197,94,.18); color: #86efac; }
     .badge.pending { background: rgba(245,158,11,.18); color: #fcd34d; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: .85rem; }
+    .mini-link {
+      color: var(--accent); font-weight: 600; font-size: .84rem;
+      text-decoration: none; white-space: nowrap;
+    }
+    .mini-link:hover { text-decoration: underline; }
+    details.res-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; margin-bottom: .7rem; overflow: hidden;
+    }
+    details.res-card summary {
+      list-style: none; cursor: pointer;
+      display: flex; flex-wrap: wrap; align-items: center; gap: .7rem;
+      padding: .85rem 1rem;
+    }
+    details.res-card summary::-webkit-details-marker { display: none; }
+    .res-date { color: var(--muted); font-size: .86rem; min-width: 82px; }
+    .res-title { font-weight: 600; flex: 1; }
+    .res-body { padding: 0 1rem 1rem; }
+    .res-body table { border-radius: 8px; }
+    .res-foot { margin: .6rem 0 0; font-size: .85rem; }
+    .res-foot a { color: var(--accent); text-decoration: none; }
+    footer { margin-top: 2.2rem; color: var(--muted); font-size: .85rem; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <h1>🎿 FIS Skispringen – Live-Kalender</h1>
-    <p class="sub">Weltcup, Nordische Ski-WM, Skiflug-WM &amp; Olympische Winterspiele – automatisch aktualisiert aus offiziellen FIS-Daten inkl. Event-Programmen.</p>
+    <h1>🎿 FIS Skispringen – Live-Kalender &amp; Ergebnisse</h1>
+    <p class="sub">Weltcup, Nordische Ski-WM, Skiflug-WM &amp; Olympia – mit automatischen Startzeiten, Live-Ticker-Links, spoilerfreien Top-10-Ergebnissen &amp; Gesamtweltcup.</p>
 
     <div class="stats">
-      <div><strong>124</strong> Termine gesamt</div>
-      <div><strong>99</strong> mit exakter Startzeit</div>
+      <div><strong>124</strong> Termine</div>
+      <div><strong>99</strong> mit Startzeit</div>
+      <div><strong>25</strong> mit Ergebnis</div>
       <div>Saisons: <strong>2026/27, 2027/28</strong></div>
-      <div>Stand: <strong>09.12.2026, 18:18 Uhr MEZ/MESZ</strong></div>
+      <div>Stand: <strong>09.12.2026, 18:27 Uhr MEZ/MESZ</strong></div>
     </div>
 
     <div class="grid">
       <div class="card">
-        <h2>Komplett-Kalender (Empfohlen)</h2>
-        <p>Alle Weltcups, WMs, Skiflug-WMs &amp; Olympia – Herren, Damen, Mixed inkl. Qualifikationen.</p>
+        <h3>Komplett-Kalender</h3>
+        <p>Alle Weltcups, WMs, Skiflug-WMs &amp; Olympia (Herren, Damen, Mixed + Quali).</p>
         <div class="btns">
           <a class="btn sub-link" data-file="skispringen.ics" href="skispringen.ics">Abonnieren</a>
           <button class="btn secondary copy-btn" data-file="skispringen.ics">URL kopieren</button>
@@ -116,8 +151,8 @@
       </div>
 
       <div class="card">
-        <h2>Ohne Qualifikationen</h2>
-        <p>Nur die Hauptwettkämpfe (Herren, Damen &amp; Mixed).</p>
+        <h3>Ohne Qualifikationen</h3>
+        <p>Nur Hauptwettkämpfe (Herren, Damen &amp; Mixed).</p>
         <div class="btns">
           <a class="btn sub-link" data-file="skispringen-ohne-quali.ics" href="skispringen-ohne-quali.ics">Abonnieren</a>
           <button class="btn secondary copy-btn" data-file="skispringen-ohne-quali.ics">URL kopieren</button>
@@ -125,7 +160,7 @@
       </div>
 
       <div class="card">
-        <h2>Nur Herren (+ Mixed)</h2>
+        <h3>Nur Herren (+ Mixed)</h3>
         <p>Herren-Wettkämpfe &amp; Qualifikationen inkl. Mixed-Team.</p>
         <div class="btns">
           <a class="btn sub-link" data-file="skispringen-herren.ics" href="skispringen-herren.ics">Abonnieren</a>
@@ -134,7 +169,7 @@
       </div>
 
       <div class="card">
-        <h2>Nur Damen (+ Mixed)</h2>
+        <h3>Nur Damen (+ Mixed)</h3>
         <p>Damen-Wettkämpfe &amp; Qualifikationen inkl. Mixed-Team.</p>
         <div class="btns">
           <a class="btn sub-link" data-file="skispringen-damen.ics" href="skispringen-damen.ics">Abonnieren</a>
@@ -143,32 +178,182 @@
       </div>
     </div>
 
-    <h2>Nächste Termine (MEZ/MESZ)</h2>
+    <h2>🏆 Gesamtweltcup – Top 10</h2>
+    <div class="two-col">
+      <div>
+        <h3 style="margin:0 0 .5rem;font-size:1rem;color:var(--muted)">Herren</h3>
+        <table>
+          <thead><tr><th class="num">#</th><th>Athlet</th><th>Nation</th><th class="num">Punkte</th></tr></thead>
+          <tbody><tr><td class="num">🥇</td><td><strong>Stephan Embacher</strong></td><td><span class="nat">AUT</span></td><td class="num"><strong>490</strong></td></tr>
+<tr><td class="num">🥈</td><td><strong>Jan Hoerl</strong></td><td><span class="nat">AUT</span></td><td class="num"><strong>270</strong></td></tr>
+<tr><td class="num">🥉</td><td><strong>Maximilian Ortner</strong></td><td><span class="nat">AUT</span></td><td class="num"><strong>257</strong></td></tr>
+<tr><td class="num">4.</td><td><strong>Raffael Zimmermann</strong></td><td><span class="nat">AUT</span></td><td class="num"><strong>240</strong></td></tr>
+<tr><td class="num">5.</td><td><strong>Kristoffer Eriksen Sundal</strong></td><td><span class="nat">NOR</span></td><td class="num"><strong>237</strong></td></tr>
+<tr><td class="num">6.</td><td><strong>Anze Lanisek</strong></td><td><span class="nat">SLO</span></td><td class="num"><strong>236</strong></td></tr>
+<tr><td class="num">7.</td><td><strong>Isak Andreas Langmo</strong></td><td><span class="nat">NOR</span></td><td class="num"><strong>232</strong></td></tr>
+<tr><td class="num">8.</td><td><strong>Marius Lindvik</strong></td><td><span class="nat">NOR</span></td><td class="num"><strong>223</strong></td></tr>
+<tr><td class="num">9.</td><td><strong>Ren Nikaido</strong></td><td><span class="nat">JPN</span></td><td class="num"><strong>198</strong></td></tr>
+<tr><td class="num">10.</td><td><strong>Halvor Egner Granerud</strong></td><td><span class="nat">NOR</span></td><td class="num"><strong>187</strong></td></tr></tbody>
+        </table>
+      </div>
+      <div>
+        <h3 style="margin:0 0 .5rem;font-size:1rem;color:var(--muted)">Damen</h3>
+        <table>
+          <thead><tr><th class="num">#</th><th>Athletin</th><th>Nation</th><th class="num">Punkte</th></tr></thead>
+          <tbody><tr><td class="num">🥇</td><td><strong>Nika Prevc</strong></td><td><span class="nat">SLO</span></td><td class="num"><strong>380</strong></td></tr>
+<tr><td class="num">🥈</td><td><strong>Ingvild Synnoeve Midtskogen</strong></td><td><span class="nat">NOR</span></td><td class="num"><strong>341</strong></td></tr>
+<tr><td class="num">🥉</td><td><strong>Anna Odine Stroem</strong></td><td><span class="nat">NOR</span></td><td class="num"><strong>314</strong></td></tr>
+<tr><td class="num">4.</td><td><strong>Eirin Maria Kvandal</strong></td><td><span class="nat">NOR</span></td><td class="num"><strong>285</strong></td></tr>
+<tr><td class="num">5.</td><td><strong>Lisa Fettner</strong></td><td><span class="nat">AUT</span></td><td class="num"><strong>276</strong></td></tr>
+<tr><td class="num">6.</td><td><strong>Gyda Westvold Hansen</strong></td><td><span class="nat">NOR</span></td><td class="num"><strong>230</strong></td></tr>
+<tr><td class="num">7.</td><td><strong>Nika Vodan</strong></td><td><span class="nat">SLO</span></td><td class="num"><strong>212</strong></td></tr>
+<tr><td class="num">8.</td><td><strong>Agnes Reisch</strong></td><td><span class="nat">GER</span></td><td class="num"><strong>195</strong></td></tr>
+<tr><td class="num">9.</td><td><strong>Frida Westman</strong></td><td><span class="nat">SWE</span></td><td class="num"><strong>187</strong></td></tr>
+<tr><td class="num">10.</td><td><strong>Heidi Dyhre Traaserud</strong></td><td><span class="nat">NOR</span></td><td class="num"><strong>173</strong></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <h2>📅 Nächste Termine (MEZ/MESZ)</h2>
     <table>
       <thead>
-        <tr><th>Zeit (DE)</th><th>Wettbewerb</th><th>Status</th></tr>
+        <tr><th>Zeit (DE)</th><th>Wettbewerb</th><th>Status</th><th>Ticker</th></tr>
       </thead>
       <tbody>
-        <tr><td>11.12.2026 · 11:45 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7824" target="_blank" rel="noopener">🎿 WC Damen: Titisee-Neustadt – Qualifikation – Einzel (Großschanze)</a></td><td><span class="badge ok">Uhrzeit bestätigt</span></td></tr>
-<tr><td>11.12.2026 · 16:10 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7808" target="_blank" rel="noopener">🎿 WC Herren: Titisee-Neustadt – Team (Großschanze)</a></td><td><span class="badge ok">Uhrzeit bestätigt</span></td></tr>
-<tr><td>12.12.2026 · 10:00 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7809" target="_blank" rel="noopener">🎿 WC Herren: Titisee-Neustadt – Qualifikation – Einzel (Großschanze)</a></td><td><span class="badge ok">Uhrzeit bestätigt</span></td></tr>
-<tr><td>12.12.2026 · 13:00 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7825" target="_blank" rel="noopener">🎿 WC Damen: Titisee-Neustadt – Einzel (Großschanze)</a></td><td><span class="badge ok">Uhrzeit bestätigt</span></td></tr>
-<tr><td>12.12.2026 · 15:40 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7810" target="_blank" rel="noopener">🎿 WC Herren: Titisee-Neustadt – Einzel (Großschanze)</a></td><td><span class="badge ok">Uhrzeit bestätigt</span></td></tr>
-<tr><td>13.12.2026 · 13:00 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7826" target="_blank" rel="noopener">🎿 WC Damen: Titisee-Neustadt – Einzel (Großschanze)</a></td><td><span class="badge ok">Uhrzeit bestätigt</span></td></tr>
-<tr><td>13.12.2026 · 15:30 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7811" target="_blank" rel="noopener">🎿 WC Herren: Titisee-Neustadt – Einzel (Großschanze)</a></td><td><span class="badge ok">Uhrzeit bestätigt</span></td></tr>
-<tr><td>18.12.2026 · 12:15 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7812" target="_blank" rel="noopener">🎿 WC Damen: Engelberg – Qualifikation – Einzel (Großschanze)</a></td><td><span class="badge ok">Uhrzeit bestätigt</span></td></tr>
-<tr><td>18.12.2026 · 17:00 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7813" target="_blank" rel="noopener">🎿 WC Herren: Engelberg – Qualifikation – Einzel (Großschanze)</a></td><td><span class="badge ok">Uhrzeit bestätigt</span></td></tr>
-<tr><td>19.12.2026 · 13:15 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7814" target="_blank" rel="noopener">🎿 WC Damen: Engelberg – Einzel (Großschanze)</a></td><td><span class="badge ok">Uhrzeit bestätigt</span></td></tr>
-<tr><td>19.12.2026 · 16:00 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7815" target="_blank" rel="noopener">🎿 WC Herren: Engelberg – Einzel (Großschanze)</a></td><td><span class="badge ok">Uhrzeit bestätigt</span></td></tr>
-<tr><td>20.12.2026 · 12:00 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=8047" target="_blank" rel="noopener">🎿 WC Damen: Engelberg – Qualifikation – Einzel (Großschanze)</a></td><td><span class="badge ok">Uhrzeit bestätigt</span></td></tr>
-<tr><td>20.12.2026 · 13:30 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7817" target="_blank" rel="noopener">🎿 WC Damen: Engelberg – Einzel (Großschanze)</a></td><td><span class="badge ok">Uhrzeit bestätigt</span></td></tr>
-<tr><td>20.12.2026 · 16:00 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7816" target="_blank" rel="noopener">🎿 WC Herren: Engelberg – Einzel (Großschanze)</a></td><td><span class="badge ok">Uhrzeit bestätigt</span></td></tr>
-<tr><td>28.12.2026 · 13:30 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7827" target="_blank" rel="noopener">🎿 WC Damen: Oberstdorf – Qualifikation – Einzel (Großschanze)</a></td><td><span class="badge ok">Uhrzeit bestätigt</span></td></tr>
+        <tr><td>11.12.2026 · 11:45 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7824" target="_blank" rel="noopener">🎿 WC Damen: Titisee-Neustadt – Qualifikation – Einzel (Großschanze)</a></td><td><span class="badge ok">Bestätigt</span></td><td><a class="mini-link" href="https://live.fis-ski.com/jp-0019/results-pda.htm" target="_blank" rel="noopener">🔴 Live</a></td></tr>
+<tr><td>11.12.2026 · 16:10 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7808" target="_blank" rel="noopener">🎿 WC Herren: Titisee-Neustadt – Team (Großschanze)</a></td><td><span class="badge ok">Bestätigt</span></td><td><a class="mini-link" href="https://live.fis-ski.com/jp-0321/results-pda.htm" target="_blank" rel="noopener">🔴 Live</a></td></tr>
+<tr><td>12.12.2026 · 10:00 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7809" target="_blank" rel="noopener">🎿 WC Herren: Titisee-Neustadt – Qualifikation – Einzel (Großschanze)</a></td><td><span class="badge ok">Bestätigt</span></td><td><a class="mini-link" href="https://live.fis-ski.com/jp-0009/results-pda.htm" target="_blank" rel="noopener">🔴 Live</a></td></tr>
+<tr><td>12.12.2026 · 13:00 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7825" target="_blank" rel="noopener">🎿 WC Damen: Titisee-Neustadt – Einzel (Großschanze)</a></td><td><span class="badge ok">Bestätigt</span></td><td><a class="mini-link" href="https://live.fis-ski.com/jp-0020/results-pda.htm" target="_blank" rel="noopener">🔴 Live</a></td></tr>
+<tr><td>12.12.2026 · 15:40 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7810" target="_blank" rel="noopener">🎿 WC Herren: Titisee-Neustadt – Einzel (Großschanze)</a></td><td><span class="badge ok">Bestätigt</span></td><td><a class="mini-link" href="https://live.fis-ski.com/jp-0010/results-pda.htm" target="_blank" rel="noopener">🔴 Live</a></td></tr>
+<tr><td>13.12.2026 · 13:00 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7826" target="_blank" rel="noopener">🎿 WC Damen: Titisee-Neustadt – Einzel (Großschanze)</a></td><td><span class="badge ok">Bestätigt</span></td><td><a class="mini-link" href="https://live.fis-ski.com/jp-0021/results-pda.htm" target="_blank" rel="noopener">🔴 Live</a></td></tr>
+<tr><td>13.12.2026 · 15:30 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7811" target="_blank" rel="noopener">🎿 WC Herren: Titisee-Neustadt – Einzel (Großschanze)</a></td><td><span class="badge ok">Bestätigt</span></td><td><a class="mini-link" href="https://live.fis-ski.com/jp-0011/results-pda.htm" target="_blank" rel="noopener">🔴 Live</a></td></tr>
+<tr><td>18.12.2026 · 12:15 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7812" target="_blank" rel="noopener">🎿 WC Damen: Engelberg – Qualifikation – Einzel (Großschanze)</a></td><td><span class="badge ok">Bestätigt</span></td><td><a class="mini-link" href="https://live.fis-ski.com/jp-0322/results-pda.htm" target="_blank" rel="noopener">🔴 Live</a></td></tr>
+<tr><td>18.12.2026 · 17:00 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7813" target="_blank" rel="noopener">🎿 WC Herren: Engelberg – Qualifikation – Einzel (Großschanze)</a></td><td><span class="badge ok">Bestätigt</span></td><td><a class="mini-link" href="https://live.fis-ski.com/jp-0323/results-pda.htm" target="_blank" rel="noopener">🔴 Live</a></td></tr>
+<tr><td>19.12.2026 · 13:15 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7814" target="_blank" rel="noopener">🎿 WC Damen: Engelberg – Einzel (Großschanze)</a></td><td><span class="badge ok">Bestätigt</span></td><td><a class="mini-link" href="https://live.fis-ski.com/jp-0324/results-pda.htm" target="_blank" rel="noopener">🔴 Live</a></td></tr>
+<tr><td>19.12.2026 · 16:00 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7815" target="_blank" rel="noopener">🎿 WC Herren: Engelberg – Einzel (Großschanze)</a></td><td><span class="badge ok">Bestätigt</span></td><td><a class="mini-link" href="https://live.fis-ski.com/jp-0012/results-pda.htm" target="_blank" rel="noopener">🔴 Live</a></td></tr>
+<tr><td>20.12.2026 · 12:00 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=8047" target="_blank" rel="noopener">🎿 WC Damen: Engelberg – Qualifikation – Einzel (Großschanze)</a></td><td><span class="badge ok">Bestätigt</span></td><td><a class="mini-link" href="https://live.fis-ski.com/jp-0086/results-pda.htm" target="_blank" rel="noopener">🔴 Live</a></td></tr>
+<tr><td>20.12.2026 · 13:30 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7817" target="_blank" rel="noopener">🎿 WC Damen: Engelberg – Einzel (Großschanze)</a></td><td><span class="badge ok">Bestätigt</span></td><td><a class="mini-link" href="https://live.fis-ski.com/jp-0014/results-pda.htm" target="_blank" rel="noopener">🔴 Live</a></td></tr>
+<tr><td>20.12.2026 · 16:00 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7816" target="_blank" rel="noopener">🎿 WC Herren: Engelberg – Einzel (Großschanze)</a></td><td><span class="badge ok">Bestätigt</span></td><td><a class="mini-link" href="https://live.fis-ski.com/jp-0013/results-pda.htm" target="_blank" rel="noopener">🔴 Live</a></td></tr>
+<tr><td>28.12.2026 · 13:30 Uhr</td><td><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7827" target="_blank" rel="noopener">🎿 WC Damen: Oberstdorf – Qualifikation – Einzel (Großschanze)</a></td><td><span class="badge ok">Bestätigt</span></td><td><a class="mini-link" href="https://live.fis-ski.com/jp-0327/results-pda.htm" target="_blank" rel="noopener">🔴 Live</a></td></tr>
       </tbody>
     </table>
 
+    <h2>🏁 Letzte Wettkampf-Ergebnisse (Klick zum Aufklappen – Spoiler-Schutz)</h2>
+    <details class="res-card">
+  <summary>
+    <span class="res-date">06.12.2026</span>
+    <span class="res-title">🎿 WC Herren: Wisla – Einzel (Großschanze)</span>
+    <span class="badge ok">Top 10 anzeigen</span>
+  </summary>
+  <div class="res-body">
+    <table>
+      <thead><tr><th>#</th><th>Athlet / Team</th><th>Weiten</th><th class="num">Punkte</th></tr></thead>
+      <tbody><tr><td class="num">🥇</td><td>Stephan Embacher <span class="nat">AUT</span></td><td class="muted">132.0m / 135.0m</td><td class="num"><strong>309.4</strong></td></tr><tr><td class="num">🥈</td><td>Ren Nikaido <span class="nat">JPN</span></td><td class="muted">134.5m / 130.0m</td><td class="num"><strong>301.2</strong></td></tr><tr><td class="num">🥉</td><td>Anze Lanisek <span class="nat">SLO</span></td><td class="muted">131.0m / 132.0m</td><td class="num"><strong>297.4</strong></td></tr><tr><td class="num">4.</td><td>Jan Hoerl <span class="nat">AUT</span></td><td class="muted">130.0m / 134.0m</td><td class="num"><strong>296.2</strong></td></tr><tr><td class="num">5.</td><td>Kacper Tomasiak <span class="nat">POL</span></td><td class="muted">133.0m / 129.5m</td><td class="num"><strong>293.3</strong></td></tr><tr><td class="num">6.</td><td>Isak Andreas Langmo <span class="nat">NOR</span></td><td class="muted">131.0m / 131.0m</td><td class="num"><strong>290.4</strong></td></tr><tr><td class="num">7.</td><td>Maximilian Ortner <span class="nat">AUT</span></td><td class="muted">127.0m / 130.0m</td><td class="num"><strong>285.6</strong></td></tr><tr><td class="num">8.</td><td>Raffael Zimmermann <span class="nat">AUT</span></td><td class="muted">130.0m / 131.0m</td><td class="num"><strong>284.7</strong></td></tr><tr><td class="num">9.</td><td>Artti Aigro <span class="nat">EST</span></td><td class="muted">131.5m / 131.5m</td><td class="num"><strong>283.9</strong></td></tr><tr><td class="num">10.</td><td>Clemens Aigner <span class="nat">AUT</span></td><td class="muted">132.0m / 130.0m</td><td class="num"><strong>283.0</strong></td></tr></tbody>
+    </table>
+    <p class="res-foot"><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7806" target="_blank" rel="noopener">Komplettes Ergebnis auf fis-ski.com →</a></p>
+  </div>
+</details>
+<details class="res-card">
+  <summary>
+    <span class="res-date">05.12.2026</span>
+    <span class="res-title">🎿 WC Herren: Wisla – Einzel (Großschanze)</span>
+    <span class="badge ok">Top 10 anzeigen</span>
+  </summary>
+  <div class="res-body">
+    <table>
+      <thead><tr><th>#</th><th>Athlet / Team</th><th>Weiten</th><th class="num">Punkte</th></tr></thead>
+      <tbody><tr><td class="num">🥇</td><td>Anze Lanisek <span class="nat">SLO</span></td><td class="muted">138.0m / 132.5m</td><td class="num"><strong>299.6</strong></td></tr><tr><td class="num">🥈</td><td>Maximilian Ortner <span class="nat">AUT</span></td><td class="muted">135.0m / 131.0m</td><td class="num"><strong>297.8</strong></td></tr><tr><td class="num">🥉</td><td>Jan Hoerl <span class="nat">AUT</span></td><td class="muted">136.0m / 132.5m</td><td class="num"><strong>296.2</strong></td></tr><tr><td class="num">4.</td><td>Marius Lindvik <span class="nat">NOR</span></td><td class="muted">132.5m / 135.0m</td><td class="num"><strong>291.2</strong></td></tr><tr><td class="num">5.</td><td>Stephan Embacher <span class="nat">AUT</span></td><td class="muted">134.0m / 129.0m</td><td class="num"><strong>291.1</strong></td></tr><tr><td class="num">6.</td><td>Ren Nikaido <span class="nat">JPN</span></td><td class="muted">131.5m / 131.0m</td><td class="num"><strong>288.0</strong></td></tr><tr><td class="num">7.</td><td>Raffael Zimmermann <span class="nat">AUT</span></td><td class="muted">131.0m / 132.5m</td><td class="num"><strong>285.9</strong></td></tr><tr><td class="num">8.</td><td>Ryoyu Kobayashi <span class="nat">JPN</span></td><td class="muted">134.5m / 135.0m</td><td class="num"><strong>284.9</strong></td></tr><tr><td class="num">9.</td><td>Domen Prevc <span class="nat">SLO</span></td><td class="muted">134.0m / 128.0m</td><td class="num"><strong>284.0</strong></td></tr><tr><td class="num">10.</td><td>Kacper Tomasiak <span class="nat">POL</span></td><td class="muted">131.0m / 131.5m</td><td class="num"><strong>283.4</strong></td></tr></tbody>
+    </table>
+    <p class="res-foot"><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7805" target="_blank" rel="noopener">Komplettes Ergebnis auf fis-ski.com →</a></p>
+  </div>
+</details>
+<details class="res-card">
+  <summary>
+    <span class="res-date">05.12.2026</span>
+    <span class="res-title">🎿 WC Damen: Wisla – Einzel (Großschanze)</span>
+    <span class="badge ok">Top 10 anzeigen</span>
+  </summary>
+  <div class="res-body">
+    <table>
+      <thead><tr><th>#</th><th>Athlet / Team</th><th>Weiten</th><th class="num">Punkte</th></tr></thead>
+      <tbody><tr><td class="num">🥇</td><td>Ingvild Synnoeve Midtskogen <span class="nat">NOR</span></td><td class="muted">127.5m / 133.0m</td><td class="num"><strong>263.2</strong></td></tr><tr><td class="num">🥈</td><td>Nika Prevc <span class="nat">SLO</span></td><td class="muted">130.5m / 132.0m</td><td class="num"><strong>259.7</strong></td></tr><tr><td class="num">🥉</td><td>Eirin Maria Kvandal <span class="nat">NOR</span></td><td class="muted">127.0m / 132.0m</td><td class="num"><strong>255.4</strong></td></tr><tr><td class="num">4.</td><td>Gyda Westvold Hansen <span class="nat">NOR</span></td><td class="muted">130.5m / 127.0m</td><td class="num"><strong>254.3</strong></td></tr><tr><td class="num">5.</td><td>Abigail Strate <span class="nat">CAN</span></td><td class="muted">129.5m / 129.0m</td><td class="num"><strong>250.5</strong></td></tr><tr><td class="num">6.</td><td>Lisa Fettner <span class="nat">AUT</span></td><td class="muted">128.0m / 126.0m</td><td class="num"><strong>250.3</strong></td></tr><tr><td class="num">7.</td><td>Heidi Dyhre Traaserud <span class="nat">NOR</span></td><td class="muted">124.5m / 129.0m</td><td class="num"><strong>250.1</strong></td></tr><tr><td class="num">8.</td><td>Frida Westman <span class="nat">SWE</span></td><td class="muted">122.0m / 127.0m</td><td class="num"><strong>248.8</strong></td></tr><tr><td class="num">9.</td><td>Agnes Reisch <span class="nat">GER</span></td><td class="muted">124.5m / 129.0m</td><td class="num"><strong>247.6</strong></td></tr><tr><td class="num">9.</td><td>Yuki Ito <span class="nat">JPN</span></td><td class="muted">123.5m / 127.0m</td><td class="num"><strong>247.6</strong></td></tr></tbody>
+    </table>
+    <p class="res-foot"><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7823" target="_blank" rel="noopener">Komplettes Ergebnis auf fis-ski.com →</a></p>
+  </div>
+</details>
+<details class="res-card">
+  <summary>
+    <span class="res-date">04.12.2026</span>
+    <span class="res-title">🎿 WC Damen: Wisla – Einzel (Großschanze)</span>
+    <span class="badge ok">Top 10 anzeigen</span>
+  </summary>
+  <div class="res-body">
+    <table>
+      <thead><tr><th>#</th><th>Athlet / Team</th><th>Weiten</th><th class="num">Punkte</th></tr></thead>
+      <tbody><tr><td class="num">🥇</td><td>Frida Westman <span class="nat">SWE</span></td><td class="muted">127.5m / 129.5m</td><td class="num"><strong>259.4</strong></td></tr><tr><td class="num">🥈</td><td>Nika Prevc <span class="nat">SLO</span></td><td class="muted">129.5m / 124.5m</td><td class="num"><strong>256.5</strong></td></tr><tr><td class="num">🥉</td><td>Gyda Westvold Hansen <span class="nat">NOR</span></td><td class="muted">127.0m / 121.0m</td><td class="num"><strong>256.4</strong></td></tr><tr><td class="num">4.</td><td>Anna Odine Stroem <span class="nat">NOR</span></td><td class="muted">122.5m / 128.5m</td><td class="num"><strong>248.8</strong></td></tr><tr><td class="num">5.</td><td>Eirin Maria Kvandal <span class="nat">NOR</span></td><td class="muted">125.0m / 129.5m</td><td class="num"><strong>248.1</strong></td></tr><tr><td class="num">6.</td><td>Ingvild Synnoeve Midtskogen <span class="nat">NOR</span></td><td class="muted">127.0m / 123.0m</td><td class="num"><strong>246.1</strong></td></tr><tr><td class="num">7.</td><td>Yuki Ito <span class="nat">JPN</span></td><td class="muted">126.5m / 120.5m</td><td class="num"><strong>243.5</strong></td></tr><tr><td class="num">8.</td><td>Agnes Reisch <span class="nat">GER</span></td><td class="muted">125.5m / 122.0m</td><td class="num"><strong>242.3</strong></td></tr><tr><td class="num">9.</td><td>Nozomi Maruyama <span class="nat">JPN</span></td><td class="muted">124.0m / 127.0m</td><td class="num"><strong>241.4</strong></td></tr><tr><td class="num">10.</td><td>Ping Zeng <span class="nat">CHN</span></td><td class="muted">126.0m / 127.5m</td><td class="num"><strong>240.6</strong></td></tr></tbody>
+    </table>
+    <p class="res-foot"><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7822" target="_blank" rel="noopener">Komplettes Ergebnis auf fis-ski.com →</a></p>
+  </div>
+</details>
+<details class="res-card">
+  <summary>
+    <span class="res-date">29.11.2026</span>
+    <span class="res-title">🎿 WC Herren: Ruka – Einzel (Großschanze)</span>
+    <span class="badge ok">Top 10 anzeigen</span>
+  </summary>
+  <div class="res-body">
+    <table>
+      <thead><tr><th>#</th><th>Athlet / Team</th><th>Weiten</th><th class="num">Punkte</th></tr></thead>
+      <tbody><tr><td class="num">🥇</td><td>Stephan Embacher <span class="nat">AUT</span></td><td class="muted">138.5m / 138.0m</td><td class="num"><strong>269.4</strong></td></tr><tr><td class="num">🥈</td><td>Isak Andreas Langmo <span class="nat">NOR</span></td><td class="muted">146.0m / 132.0m</td><td class="num"><strong>266.4</strong></td></tr><tr><td class="num">🥉</td><td>Jan Hoerl <span class="nat">AUT</span></td><td class="muted">137.0m / 138.0m</td><td class="num"><strong>262.4</strong></td></tr><tr><td class="num">4.</td><td>Kristoffer Eriksen Sundal <span class="nat">NOR</span></td><td class="muted">134.0m / 144.0m</td><td class="num"><strong>257.7</strong></td></tr><tr><td class="num">5.</td><td>Pius Paschke <span class="nat">GER</span></td><td class="muted">142.5m / 135.5m</td><td class="num"><strong>257.2</strong></td></tr><tr><td class="num">6.</td><td>Maximilian Ortner <span class="nat">AUT</span></td><td class="muted">131.0m / 142.0m</td><td class="num"><strong>256.9</strong></td></tr><tr><td class="num">6.</td><td>Marius Lindvik <span class="nat">NOR</span></td><td class="muted">129.5m / 140.5m</td><td class="num"><strong>256.9</strong></td></tr><tr><td class="num">8.</td><td>Clemens Aigner <span class="nat">AUT</span></td><td class="muted">131.0m / 137.5m</td><td class="num"><strong>254.3</strong></td></tr><tr><td class="num">9.</td><td>Domen Prevc <span class="nat">SLO</span></td><td class="muted">140.0m / 131.0m</td><td class="num"><strong>253.6</strong></td></tr><tr><td class="num">10.</td><td>Ren Nikaido <span class="nat">JPN</span></td><td class="muted">127.0m / 136.0m</td><td class="num"><strong>248.5</strong></td></tr></tbody>
+    </table>
+    <p class="res-foot"><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7803" target="_blank" rel="noopener">Komplettes Ergebnis auf fis-ski.com →</a></p>
+  </div>
+</details>
+<details class="res-card">
+  <summary>
+    <span class="res-date">29.11.2026</span>
+    <span class="res-title">🎿 WC Damen: Hinzenbach – Einzel (Normalschanze)</span>
+    <span class="badge ok">Top 10 anzeigen</span>
+  </summary>
+  <div class="res-body">
+    <table>
+      <thead><tr><th>#</th><th>Athlet / Team</th><th>Weiten</th><th class="num">Punkte</th></tr></thead>
+      <tbody><tr><td class="num">🥇</td><td>Nika Prevc <span class="nat">SLO</span></td><td class="muted">89.5m / 88.0m</td><td class="num"><strong>235.7</strong></td></tr><tr><td class="num">🥈</td><td>Lisa Fettner <span class="nat">AUT</span></td><td class="muted">87.5m / 88.0m</td><td class="num"><strong>233.5</strong></td></tr><tr><td class="num">🥉</td><td>Agnes Reisch <span class="nat">GER</span></td><td class="muted">91.0m / 87.0m</td><td class="num"><strong>230.5</strong></td></tr><tr><td class="num">4.</td><td>Nika Vodan <span class="nat">SLO</span></td><td class="muted">88.5m / 89.5m</td><td class="num"><strong>222.9</strong></td></tr><tr><td class="num">5.</td><td>Ingvild Synnoeve Midtskogen <span class="nat">NOR</span></td><td class="muted">88.0m / 90.0m</td><td class="num"><strong>220.9</strong></td></tr><tr><td class="num">6.</td><td>Heidi Dyhre Traaserud <span class="nat">NOR</span></td><td class="muted">87.5m / 88.5m</td><td class="num"><strong>216.6</strong></td></tr><tr><td class="num">6.</td><td>Luisa Goerlich <span class="nat">GER</span></td><td class="muted">84.5m / 88.0m</td><td class="num"><strong>216.6</strong></td></tr><tr><td class="num">8.</td><td>Anna Odine Stroem <span class="nat">NOR</span></td><td class="muted">83.5m / 88.5m</td><td class="num"><strong>215.5</strong></td></tr><tr><td class="num">9.</td><td>Jessica Malsiner <span class="nat">ITA</span></td><td class="muted">84.5m / 87.0m</td><td class="num"><strong>213.1</strong></td></tr><tr><td class="num">10.</td><td>Sara Takanashi <span class="nat">JPN</span></td><td class="muted">86.0m / 85.0m</td><td class="num"><strong>207.5</strong></td></tr></tbody>
+    </table>
+    <p class="res-foot"><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7820" target="_blank" rel="noopener">Komplettes Ergebnis auf fis-ski.com →</a></p>
+  </div>
+</details>
+<details class="res-card">
+  <summary>
+    <span class="res-date">28.11.2026</span>
+    <span class="res-title">🎿 WC Herren: Ruka – Einzel (Großschanze)</span>
+    <span class="badge ok">Top 10 anzeigen</span>
+  </summary>
+  <div class="res-body">
+    <table>
+      <thead><tr><th>#</th><th>Athlet / Team</th><th>Weiten</th><th class="num">Punkte</th></tr></thead>
+      <tbody><tr><td class="num">🥇</td><td>Stephan Embacher <span class="nat">AUT</span></td><td class="muted">145.0m / 143.0m</td><td class="num"><strong>304.8</strong></td></tr><tr><td class="num">🥈</td><td>Sandro Hauswirth <span class="nat">SUI</span></td><td class="muted">139.5m / 142.5m</td><td class="num"><strong>297.9</strong></td></tr><tr><td class="num">🥉</td><td>Marius Lindvik <span class="nat">NOR</span></td><td class="muted">143.0m / 140.5m</td><td class="num"><strong>295.0</strong></td></tr><tr><td class="num">4.</td><td>Maximilian Ortner <span class="nat">AUT</span></td><td class="muted">142.0m / 135.5m</td><td class="num"><strong>290.8</strong></td></tr><tr><td class="num">5.</td><td>Clemens Aigner <span class="nat">AUT</span></td><td class="muted">141.5m / 140.0m</td><td class="num"><strong>290.0</strong></td></tr><tr><td class="num">6.</td><td>Ren Nikaido <span class="nat">JPN</span></td><td class="muted">139.5m / 147.0m</td><td class="num"><strong>289.7</strong></td></tr><tr><td class="num">7.</td><td>Gregor Deschwanden <span class="nat">SUI</span></td><td class="muted">140.0m / 138.5m</td><td class="num"><strong>277.7</strong></td></tr><tr><td class="num">8.</td><td>Raffael Zimmermann <span class="nat">AUT</span></td><td class="muted">143.0m / 133.5m</td><td class="num"><strong>273.9</strong></td></tr><tr><td class="num">9.</td><td>Halvor Egner Granerud <span class="nat">NOR</span></td><td class="muted">143.5m / 131.5m</td><td class="num"><strong>271.7</strong></td></tr><tr><td class="num">9.</td><td>Daniel Tschofenig <span class="nat">AUT</span></td><td class="muted">135.5m / 130.0m</td><td class="num"><strong>271.7</strong></td></tr></tbody>
+    </table>
+    <p class="res-foot"><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7802" target="_blank" rel="noopener">Komplettes Ergebnis auf fis-ski.com →</a></p>
+  </div>
+</details>
+<details class="res-card">
+  <summary>
+    <span class="res-date">28.11.2026</span>
+    <span class="res-title">🎿 WC Damen: Hinzenbach – Einzel (Normalschanze)</span>
+    <span class="badge ok">Top 10 anzeigen</span>
+  </summary>
+  <div class="res-body">
+    <table>
+      <thead><tr><th>#</th><th>Athlet / Team</th><th>Weiten</th><th class="num">Punkte</th></tr></thead>
+      <tbody><tr><td class="num">🥇</td><td>Lisa Fettner <span class="nat">AUT</span></td><td class="muted">90.5m / 90.0m</td><td class="num"><strong>239.7</strong></td></tr><tr><td class="num">🥈</td><td>Nika Prevc <span class="nat">SLO</span></td><td class="muted">90.0m / 90.0m</td><td class="num"><strong>239.0</strong></td></tr><tr><td class="num">🥉</td><td>Anna Odine Stroem <span class="nat">NOR</span></td><td class="muted">87.5m / 89.0m</td><td class="num"><strong>232.1</strong></td></tr><tr><td class="num">4.</td><td>Nika Vodan <span class="nat">SLO</span></td><td class="muted">86.5m / 88.0m</td><td class="num"><strong>230.6</strong></td></tr><tr><td class="num">5.</td><td>Anna Twardosz <span class="nat">POL</span></td><td class="muted">88.0m / 86.0m</td><td class="num"><strong>225.6</strong></td></tr><tr><td class="num">6.</td><td>Luisa Goerlich <span class="nat">GER</span></td><td class="muted">88.0m / 85.5m</td><td class="num"><strong>224.7</strong></td></tr><tr><td class="num">7.</td><td>Ingvild Synnoeve Midtskogen <span class="nat">NOR</span></td><td class="muted">85.5m / 86.0m</td><td class="num"><strong>221.3</strong></td></tr><tr><td class="num">8.</td><td>Agnes Reisch <span class="nat">GER</span></td><td class="muted">84.5m / 87.5m</td><td class="num"><strong>219.8</strong></td></tr><tr><td class="num">9.</td><td>Josephine Pagnier <span class="nat">FRA</span></td><td class="muted">86.0m / 85.5m</td><td class="num"><strong>219.0</strong></td></tr><tr><td class="num">10.</td><td>Abigail Strate <span class="nat">CAN</span></td><td class="muted">85.5m / 89.5m</td><td class="num"><strong>214.6</strong></td></tr></tbody>
+    </table>
+    <p class="res-foot"><a href="https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&amp;sectorcode=JP&amp;raceid=7819" target="_blank" rel="noopener">Komplettes Ergebnis auf fis-ski.com →</a></p>
+  </div>
+</details>
+
     <footer>
-      Tipp für Google Kalender: „URL kopieren“ klicken → Google Kalender im Browser öffnen → links neben „Weitere Kalender“ auf <strong>+</strong> → <strong>Per URL</strong> → Link einfügen.<br />
+      Tipp für Google Kalender: „URL kopieren“ → Google Kalender im Browser öffnen → links neben „Weitere Kalender“ auf <strong>+</strong> → <strong>Per URL</strong> → Link einfügen.<br />
       Datenquelle: <a href="https://www.fis-ski.com/DB/ski-jumping/calendar-results.html" style="color:var(--accent)">fis-ski.com</a>
     </footer>
   </div>

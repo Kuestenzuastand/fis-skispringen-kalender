@@ -7,7 +7,12 @@ Dieser Generator erstellt automatisch aktualisierte `.ics`-Kalender für **FIS S
 - **Skiflug-WM (`SFWC`)**
 - **Olympische Winterspiele (`OWG`)**
 
-Alle **Herren-, Damen- und Mixed-Team-Wettbewerbe** inklusive **Qualifikationen** werden über die aktuelle und kommende Saison automatisch zusammengeführt. Fehlende Startzeiten in der FIS-Datenbank werden direkt aus den offiziellen **FIS Event-Program-PDFs** ausgelesen und über die jeweilige Schanzen-Zeitzone exakt in UTC umgerechnet – deine Kalender-App zeigt jedes Springen automatisch in deiner lokalen Uhrzeit an (auch in Sapporo, Zao, Zhangjiakou oder Lake Placid).
+Alle **Herren-, Damen- und Mixed-Team-Wettbewerbe** inklusive **Qualifikationen** werden über die aktuelle und kommende Saison automatisch zusammengeführt:
+
+- **Exakte Startzeiten:** Fehlende Uhrzeiten in der FIS-Datenbank werden direkt aus den offiziellen **FIS Event-Program-PDFs** ausgelesen und über die Schanzen-Zeitzone exakt in UTC umgerechnet (deine Kalender-App zeigt jedes Springen automatisch in deiner lokalen Uhrzeit an).
+- **1-Klick-Live-Ticker:** Jeder anstehende Termin enthält den direkten Link zum offiziellen FIS-Live-Ticker (`live.fis-ski.com`).
+- **Spoilerfreie Top-10-Ergebnisse:** Abgeschlossene Springen erhalten automatisch die Top 10 (inkl. Weiten & Punkten) in der Termin-Beschreibung – der Titel bleibt spoilerfrei.
+- **Gesamtweltcup (Top 10):** Aktueller Stand für Herren und Damen direkt auf der Übersichtsseite und beim jeweils letzten abgeschlossenen sowie nächsten anstehenden Weltcup im Kalender.
 
 ---
 

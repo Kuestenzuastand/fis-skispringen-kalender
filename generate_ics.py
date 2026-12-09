@@ -3,13 +3,18 @@
 Automatischer ICS-Kalender-Generator für FIS Skispringen
 (Weltcup, Nordische Ski-WM, Skiflug-WM & Olympische Winterspiele).
 
-Bezieht offizielle Wettkampfdaten direkt von fis-ski.com und reichert
-fehlende Startzeiten aus den offiziellen FIS Event-Program-PDFs an.
-Unterstützt automatischen Saisonwechsel über zukünftige Jahre hinweg.
+Features:
+- Zieht offizielle Wettkampfdaten für aktuelle & kommende Saison von fis-ski.com
+- Reicht fehlende Startzeiten aus den offiziellen FIS Event-Program-PDFs nach
+- Ergänzt bei anstehenden Springen den direkten FIS-Live-Ticker-Link (über Codex)
+- Trägt bei abgeschlossenen Springen die offiziellen Top-10-Ergebnisse (spoilerfrei
+  in der Beschreibung, inkl. Weiten & Punkten) ein
+- Lädt die aktuellen Top 10 im Gesamtweltcup (Herren & Damen) für Kalender & Übersicht
 """
 
 from __future__ import annotations
 
+import concurrent.futures
 import datetime as dt
 import html
 import io
@@ -35,10 +40,11 @@ logging.basicConfig(
 log = logging.getLogger("fis-ics")
 
 BASE_URL = "https://www.fis-ski.com"
-USER_AGENT = "Mozilla/5.0 (compatible; FIS-Skispringen-Kalender/1.0)"
+LIVE_BASE_URL = "https://live.fis-ski.com"
+USER_AGENT = "Mozilla/5.0 (compatible; FIS-Skispringen-Kalender/1.1)"
 HTTP_TIMEOUT = 25
+MAX_WORKERS = 5
 
-# FIS-Kategorien, die abgefragt werden
 TARGET_CATEGORIES = ["WC", "WSC", "SFWC", "OWG"]
 
 CATEGORY_META = {
@@ -60,7 +66,6 @@ MONTH_MAP = {
     "jul": 7, "aug": 8, "sep": 9, "oct": 10, "nov": 11, "dec": 12,
 }
 
-# Fallback-Zeitzonen nach FIS-Ländercode, falls data-timezone fehlt
 COUNTRY_TZ_FALLBACK = {
     "GER": "Europe/Berlin",
     "AUT": "Europe/Vienna",
@@ -82,18 +87,63 @@ COUNTRY_TZ_FALLBACK = {
     "CAN": "America/Toronto",
 }
 
+TEAM_NAME_DE = {
+    "AUSTRIA": "Österreich",
+    "GERMANY": "Deutschland",
+    "NORWAY": "Norwegen",
+    "SLOVENIA": "Slowenien",
+    "JAPAN": "Japan",
+    "POLAND": "Polen",
+    "SWITZERLAND": "Schweiz",
+    "FINLAND": "Finnland",
+    "ITALY": "Italien",
+    "FRANCE": "Frankreich",
+    "UNITED STATES OF AMERICA": "USA",
+    "USA": "USA",
+    "CANADA": "Kanada",
+    "CZECHIA": "Tschechien",
+    "CZECH REPUBLIC": "Tschechien",
+    "CHINA": "China",
+    "PEOPLES REPUBLIC OF CHINA": "China",
+    "KAZAKHSTAN": "Kasachstan",
+    "ESTONIA": "Estland",
+    "SWEDEN": "Schweden",
+    "ROMANIA": "Rumänien",
+    "UKRAINE": "Ukraine",
+    "BULGARIA": "Bulgarien",
+    "KOREA": "Südkorea",
+    "TURKIYE": "Türkei",
+}
+
 
 @dataclass
 class PdfScheduleItem:
     event_date: dt.date
-    time_str: str  # HH:MM (local time)
+    time_str: str
     kind: str  # "qua" or "comp"
     raw_line: str
     ref_date: Optional[dt.date] = None
-    gender: Optional[str] = None  # "m", "l", "a"
+    gender: Optional[str] = None
     is_team: Optional[bool] = None
     is_qua_tag: Optional[bool] = None
     used: bool = False
+
+
+@dataclass
+class ResultEntry:
+    rank: int
+    name: str
+    nation: str
+    points: str
+    distances: list[str] = field(default_factory=list)
+
+
+@dataclass
+class StandingEntry:
+    rank: int
+    name: str
+    nation: str
+    points: int
 
 
 @dataclass
@@ -101,11 +151,11 @@ class RaceEvent:
     race_id: str
     event_id: str
     season: int
-    category: str  # WC, WSC, SFWC, OWG
+    category: str
     place: str
     country: str
     race_date: dt.date
-    start_time_local: Optional[str]  # HH:MM
+    start_time_local: Optional[str]
     timezone: str
     gender: str  # m, l, a
     discipline_en: str
@@ -114,8 +164,17 @@ class RaceEvent:
     cancelled: bool
     result_url: str
     event_url: str
-    time_source: str = "none"  # "fis-db", "fis-pdf", "none"
+    codex: Optional[str] = None
+    time_source: str = "none"
     hill_info: Optional[str] = None
+    results_top10: list[ResultEntry] = field(default_factory=list)
+    include_standings_gender: Optional[str] = None  # "m" oder "l" für GWC-Block im Kalender
+
+    @property
+    def live_url(self) -> str:
+        if self.codex:
+            return f"{LIVE_BASE_URL}/jp-{self.codex}/results-pda.htm"
+        return f"{BASE_URL}/DB/ski-jumping/live.html"
 
     @property
     def start_utc(self) -> Optional[dt.datetime]:
@@ -134,8 +193,10 @@ class RaceEvent:
             )
             return local_dt.astimezone(dt.timezone.utc)
         except Exception as exc:
-            log.warning("Zeitzonenfehler für Race %s (%s %s %s): %s",
-                        self.race_id, self.race_date, self.start_time_local, self.timezone, exc)
+            log.warning(
+                "Zeitzonenfehler für Race %s (%s %s %s): %s",
+                self.race_id, self.race_date, self.start_time_local, self.timezone, exc,
+            )
             return None
 
     @property
@@ -161,11 +222,38 @@ def get_target_seasons(today: Optional[dt.date] = None) -> list[int]:
     """
     Bestimmt automatisch die relevanten FIS-Saisons.
     FIS-Saison YYYY deckt den Winter (YYYY-1)/YYYY ab (z. B. 2027 = 2026/27).
-    Es werden immer aktuelle + kommende Saison abgefragt.
     """
     today = today or dt.date.today()
     current_season = today.year + 1 if today.month >= 5 else today.year
     return [current_season, current_season + 1]
+
+
+def format_person_or_team_name(raw_name: str, is_team: bool = False) -> str:
+    clean = " ".join(raw_name.split())
+    if not clean:
+        return clean
+
+    upper = clean.upper()
+    if is_team or upper in TEAM_NAME_DE:
+        return TEAM_NAME_DE.get(upper, clean.title())
+
+    # FIS-Format: "NACHNAME Vorname" (z. B. "LANISEK Anze", "SUNDAL Kristoffer Eriksen")
+    tokens = clean.split()
+    surname_parts: list[str] = []
+    given_parts: list[str] = []
+    in_surname = True
+    for tok in tokens:
+        # Ein Nachnamen-Token besteht aus Großbuchstaben (ggf. mit Bindestrich)
+        letters = re.sub(r"[^A-Za-zÀ-ÖØ-öø-ÿ]", "", tok)
+        if in_surname and letters and letters.isupper():
+            surname_parts.append(tok.title())
+        else:
+            in_surname = False
+            given_parts.append(tok)
+
+    if given_parts and surname_parts:
+        return " ".join(given_parts + surname_parts)
+    return clean.title() if clean.isupper() else clean
 
 
 def discover_event_ids(season: int, category: str) -> list[str]:
@@ -192,14 +280,9 @@ def parse_venue_heading(h1_text: str) -> tuple[str, str]:
 
 
 def parse_pdf_schedule(pdf_bytes: bytes, default_year: int) -> tuple[list[PdfScheduleItem], Optional[str]]:
-    """
-    Extrahiert Startzeiten (Qualifikation & Wettkampf) aus einem offiziellen
-    FIS Event-Program-PDF (über alle Seiten).
-    """
     reader = PdfReader(io.BytesIO(pdf_bytes))
     full_text = "\n".join((p.extract_text() or "") for p in reader.pages)
 
-    # Optional Schanzen-Info (z. B. HS-134 / HS 137) aus dem PDF ziehen
     hill_match = re.search(r"\bHS[\s-]?(\d{2,3})\b", full_text)
     hill_info = f"HS {hill_match.group(1)}" if hill_match else None
 
@@ -226,19 +309,17 @@ def parse_pdf_schedule(pdf_bytes: bytes, default_year: int) -> tuple[list[PdfSch
         if current_date is None:
             continue
 
-        # Ignoriere Zeilen nach dem Ende der Schedule-Sektion, falls sie keine echten Einträge sind
         tm = time_row_re.match(line)
         if not tm:
             continue
 
         time_str = tm.group(1)
-        if len(time_str) == 4:  # z.B. 9:30 -> 09:30
+        if len(time_str) == 4:
             time_str = "0" + time_str
         rest = tm.group(2)
         rest_low = rest.lower()
 
-        # Nur echte Qualifikationen und Wettkampfstarts übernehmen.
-        # Wichtig: Zuerst explizit auf "Competition start" / "Start Qualification" prüfen,
+        # Zuerst explizit auf "Competition start" / "Start Qualification" prüfen,
         # da im Orts-Feld manchmal Hinweise wie "After the Competition Victory Ceremony" stehen.
         kind: Optional[str] = None
         if re.match(r"^(?:start\s+)?qualif", rest_low):
@@ -258,8 +339,6 @@ def parse_pdf_schedule(pdf_bytes: bytes, default_year: int) -> tuple[list[PdfSch
         else:
             continue
 
-        # Strukturiertes FIS-Race-Tag auslesen, z. B.:
-        # "4 Dec - QUA Women's IND", "20 Nov - WC Team TE", "20 Mar - WC Men's TE"
         ref_date: Optional[dt.date] = None
         gender: Optional[str] = None
         is_team: Optional[bool] = None
@@ -274,7 +353,6 @@ def parse_pdf_schedule(pdf_bytes: bytes, default_year: int) -> tuple[list[PdfSch
         if tag_m:
             r_day = int(tag_m.group(1))
             r_mon = MONTH_MAP[tag_m.group(2).lower()]
-            # Jahr bestimmen (Jahreswechsel Dez/Jan beachten)
             r_year = current_date.year
             if current_date.month == 12 and r_mon == 1:
                 r_year += 1
@@ -302,7 +380,6 @@ def parse_pdf_schedule(pdf_bytes: bytes, default_year: int) -> tuple[list[PdfSch
             elif tag_disc in ("IND", "IN", "LH", "NH", "FH"):
                 is_team = False
         else:
-            # Freitext-Fallback (z. B. "11:45 Start Qualification woman" in Titisee-Neustadt)
             if re.search(r"\b(women|woman|ladies|female|damen)\b", rest_low):
                 gender = "l"
             elif re.search(r"\b(mixed)\b", rest_low):
@@ -330,21 +407,13 @@ def parse_pdf_schedule(pdf_bytes: bytes, default_year: int) -> tuple[list[PdfSch
 
 
 def match_pdf_times_to_races(races: list[RaceEvent], pdf_items: list[PdfScheduleItem]) -> None:
-    """
-    Ordnet extrahierte PDF-Startzeiten den passenden FIS-Rennen zu.
-    Unterstützt auch den Fall, dass eine Qualifikation am Vortag stattfindet
-    (wie z. B. Zhangjiakou: Event-Datum 14.01., Referenz-Tag "15 Jan - QUA Women's IND").
-    """
     if not pdf_items:
         return
 
     def gender_matches(race: RaceEvent, item: PdfScheduleItem) -> bool:
         if item.gender is None:
             return True
-        if race.gender == item.gender:
-            return True
-        # Mixed Team steht im PDF manchmal als "Team TE" (gender="a"), im HTML auch "a"
-        return False
+        return race.gender == item.gender
 
     def team_matches(race: RaceEvent, item: PdfScheduleItem) -> bool:
         if item.is_team is None:
@@ -354,7 +423,6 @@ def match_pdf_times_to_races(races: list[RaceEvent], pdf_items: list[PdfSchedule
     def kind_matches(race: RaceEvent, item: PdfScheduleItem) -> bool:
         return (item.kind == "qua") == race.is_qualification
 
-    # Mehrstufiges Matching (von präzise nach locker)
     def try_match(race: RaceEvent, predicate) -> Optional[PdfScheduleItem]:
         for item in pdf_items:
             if not item.used and predicate(race, item):
@@ -366,7 +434,6 @@ def match_pdf_times_to_races(races: list[RaceEvent], pdf_items: list[PdfSchedule
         if race.start_time_local:
             continue
 
-        # Stufe 1: Exakter Match über ref_date + kind + gender + team
         hit = try_match(
             race,
             lambda r, it: (
@@ -377,8 +444,6 @@ def match_pdf_times_to_races(races: list[RaceEvent], pdf_items: list[PdfSchedule
                 and team_matches(r, it)
             ),
         )
-
-        # Stufe 2: Exakter Match über event_date + kind + gender + team
         if not hit:
             hit = try_match(
                 race,
@@ -390,8 +455,6 @@ def match_pdf_times_to_races(races: list[RaceEvent], pdf_items: list[PdfSchedule
                     and team_matches(r, it)
                 ),
             )
-
-        # Stufe 3: Match über event_date + kind + gender (falls is_team nicht eindeutig)
         if not hit:
             hit = try_match(
                 race,
@@ -401,8 +464,6 @@ def match_pdf_times_to_races(races: list[RaceEvent], pdf_items: list[PdfSchedule
                     and gender_matches(r, it)
                 ),
             )
-
-        # Stufe 4: Qualifikation am Vortag ohne exaktes ref_date (±1 Tag)
         if not hit and race.is_qualification:
             hit = try_match(
                 race,
@@ -416,7 +477,6 @@ def match_pdf_times_to_races(races: list[RaceEvent], pdf_items: list[PdfSchedule
 
         if hit:
             race.start_time_local = hit.time_str
-            # Falls das PDF ein genaueres lokales Datum angibt (z. B. Quali am Vorabend)
             if hit.event_date != race.race_date and abs((hit.event_date - race.race_date).days) == 1:
                 race.race_date = hit.event_date
             race.time_source = "fis-pdf"
@@ -430,7 +490,6 @@ def parse_event_page(event_id: str, season: int, default_category: str) -> list[
     h1 = soup.find("h1")
     place, country = parse_venue_heading(h1.get_text(" ", strip=True) if h1 else f"Event {event_id}")
 
-    # Pseudo-Events wie "FIS Four Hills Tournament (FIS)" (Gesamtwertung) ignorieren
     if country == "FIS":
         return []
 
@@ -461,11 +520,17 @@ def parse_event_page(event_id: str, season: int, default_category: str) -> list[
         time_str = (tz_el.get("data-time") or "").strip()
         tz_name = (tz_el.get("data-timezone") or "").strip() or COUNTRY_TZ_FALLBACK.get(country, "Europe/Zurich")
 
-        # Disziplin
+        # 4-stelliger FIS-Codex für den direkten Live-Ticker-Link (z. B. 0010 -> jp-0010)
+        codex: Optional[str] = None
+        for a in row.select('a[href*="raceid="]'):
+            txt = a.get_text(" ", strip=True)
+            if re.fullmatch(r"\d{4}", txt):
+                codex = txt
+                break
+
         clip = row.select_one(".clip")
         discipline_en = clip.get_text(" ", strip=True) if clip else "Competition"
 
-        # Geschlecht
         gender = "m"
         gender_el = row.select_one('[class*="gender__item_"]')
         if gender_el:
@@ -475,12 +540,9 @@ def parse_event_page(event_id: str, season: int, default_category: str) -> list[
                     if g in ("m", "l", "w", "a"):
                         gender = "l" if g == "w" else g
 
-        # Status (abgesagt?)
         row_text_low = row.get_text(" ", strip=True).lower()
         cancelled = bool(row.select_one(".status__item_cancelled")) or "cancelled" in row_text_low
 
-        # Kategorie der Zeile bestimmen (z. B. WC, WSC, SFWC, OWG, QUA)
-        # Manche Events haben WC + COC auf derselben Seite – nur Zielkategorien & deren QUA behalten
         row_cat = default_category
         cat_tokens = [
             el.get_text(" ", strip=True).upper()
@@ -498,7 +560,6 @@ def parse_event_page(event_id: str, season: int, default_category: str) -> list[
 
         is_qua = "qualification" in discipline_en.lower() or ("QUA" in cat_tokens and default_category in TARGET_CATEGORIES)
         is_team = "team" in discipline_en.lower()
-
         result_url = f"{BASE_URL}/DB/general/results.html?seasoncode={season}&sectorcode=JP&raceid={race_id}"
 
         races.append(
@@ -519,6 +580,7 @@ def parse_event_page(event_id: str, season: int, default_category: str) -> list[
                 cancelled=cancelled,
                 result_url=result_url,
                 event_url=url,
+                codex=codex,
                 time_source="fis-db" if re.match(r"^\d{1,2}:\d{2}$", time_str) else "none",
             )
         )
@@ -526,8 +588,6 @@ def parse_event_page(event_id: str, season: int, default_category: str) -> list[
     if not races:
         return []
 
-    # Falls mindestens ein Rennen noch keine Startzeit aus der FIS-DB hat,
-    # die angehängten Event-Program-PDFs laden und parsen
     needs_pdf = any(r.start_time_local is None for r in races)
     pdf_urls: list[str] = []
     for item_div in soup.select(".drop-btn__item"):
@@ -558,6 +618,120 @@ def parse_event_page(event_id: str, season: int, default_category: str) -> list[
         match_pdf_times_to_races(races, all_pdf_items)
 
     return races
+
+
+def fetch_race_results_top10(race: RaceEvent) -> list[ResultEntry]:
+    """Liest die offiziellen Top-10-Ergebnisse eines abgeschlossenen Springens."""
+    try:
+        page = fetch_text(race.result_url)
+    except Exception as exc:
+        log.warning("Ergebnisse für Race %s nicht abrufbar: %s", race.race_id, exc)
+        return []
+
+    soup = BeautifulSoup(page, "html.parser")
+    rows = soup.select("#events-info-results a.table-row")
+    if not rows:
+        return []
+
+    entries: list[ResultEntry] = []
+    for row in rows:
+        classes = row.get("class") or []
+        if "table-row_theme_additional" in classes:
+            continue
+
+        rank_el = row.select_one("div.g-lg-1.bold")
+        if not rank_el:
+            continue
+        rank_txt = rank_el.get_text(" ", strip=True)
+        if not rank_txt.isdigit():
+            continue
+        rank = int(rank_txt)
+        if rank > 10:
+            break
+
+        name_el = row.select_one("div.g-lg.justify-left.bold")
+        raw_name = name_el.get_text(" ", strip=True) if name_el else ""
+        if not raw_name:
+            continue
+
+        nation_el = row.select_one(".country__name-short")
+        nation = nation_el.get_text(" ", strip=True) if nation_el else ""
+
+        pts_el = row.select_one("div.blue.bold")
+        points = pts_el.get_text(" ", strip=True) if pts_el else ""
+
+        # Sprungweiten (1. & ggf. 2. Durchgang) aus .split-row__item auslesen
+        distances: list[str] = []
+        if not race.is_team:
+            for split_item in row.select(".split-row__item"):
+                cols = split_item.select("div.g-lg.g-md.g-sm.justify-right")
+                if cols:
+                    dist_txt = cols[0].get_text(" ", strip=True)
+                    if re.match(r"^\d{2,3}(?:\.\d)?$", dist_txt):
+                        distances.append(dist_txt)
+
+        entries.append(
+            ResultEntry(
+                rank=rank,
+                name=format_person_or_team_name(raw_name, is_team=race.is_team),
+                nation=nation,
+                points=points,
+                distances=distances,
+            )
+        )
+        if len(entries) >= 10:
+            break
+
+    return entries
+
+
+def fetch_overall_wc_standings(season: int, gender_code: str) -> list[StandingEntry]:
+    """Liest die aktuellen Top 10 im Gesamtweltcup (gender_code: 'M' oder 'W')."""
+    url = (
+        f"{BASE_URL}/DB/ski-jumping/cup-standings.html"
+        f"?sectorcode=JP&seasoncode={season}&cupcode=WC&disciplinecode=ALL&gendercode={gender_code}"
+    )
+    try:
+        page = fetch_text(url)
+    except Exception as exc:
+        log.warning("Gesamtweltcup (%s, Saison %d) nicht abrufbar: %s", gender_code, season, exc)
+        return []
+
+    soup = BeautifulSoup(page, "html.parser")
+    rows = soup.select("a.table-row")
+    entries: list[StandingEntry] = []
+
+    for row in rows:
+        name_el = row.select_one("div.g-lg-4.justify-left.bold")
+        if not name_el:
+            continue
+        raw_name = name_el.get_text(" ", strip=True)
+        nation_el = row.select_one(".country__name-short")
+        nation = nation_el.get_text(" ", strip=True) if nation_el else ""
+
+        # In jeder Standings-Zeile stehen Rang und Punkte in zwei div.g-lg-8.justify-right.bold
+        num_els = row.select("div.g-lg-8.justify-right.bold")
+        if len(num_els) < 2:
+            continue
+        rank_txt = num_els[0].get_text(" ", strip=True)
+        pts_txt = num_els[1].get_text(" ", strip=True)
+        if not (rank_txt.isdigit() and pts_txt.isdigit()):
+            continue
+
+        rank = int(rank_txt)
+        points = int(pts_txt)
+        entries.append(
+            StandingEntry(
+                rank=rank,
+                name=format_person_or_team_name(raw_name, is_team=False),
+                nation=nation,
+                points=points,
+            )
+        )
+        if len(entries) >= 10:
+            break
+
+    return entries
 
 
 def translate_discipline(discipline_en: str, gender: str) -> str:
@@ -597,6 +771,7 @@ def translate_discipline(discipline_en: str, gender: str) -> str:
 
 
 def format_summary(race: RaceEvent) -> str:
+    """Spoilerfreier Termin-Titel (Ergebnisse stehen nur in der Beschreibung)."""
     meta = CATEGORY_META.get(race.category, {"short": race.category, "emoji": "🎿"})
     gender_de = GENDER_LABEL.get(race.gender, "")
     disc_de = translate_discipline(race.discipline_en, race.gender)
@@ -604,7 +779,7 @@ def format_summary(race: RaceEvent) -> str:
     return f"{prefix}{meta['emoji']} {meta['short']} {gender_de}: {race.place} – {disc_de}"
 
 
-def format_description(race: RaceEvent) -> str:
+def format_description(race: RaceEvent, standings: dict[str, list[StandingEntry]]) -> str:
     meta = CATEGORY_META.get(race.category, {"name": race.category})
     gender_de = GENDER_LABEL.get(race.gender, race.gender)
     disc_de = translate_discipline(race.discipline_en, race.gender)
@@ -626,6 +801,28 @@ def format_description(race: RaceEvent) -> str:
     if race.cancelled:
         lines.append("Status: ABGESAGT")
 
+    # Offizielles Endergebnis (Top 10) – spoilerfrei erst beim Öffnen sichtbar
+    if race.results_top10:
+        lines.append("")
+        lines.append("🏁 Offizielles Ergebnis (Top 10):")
+        for e in race.results_top10:
+            medal = {1: "🥇 ", 2: "🥈 ", 3: "🥉 "}.get(e.rank, f"{e.rank}. ")
+            dist_part = f" · {' / '.join(d + 'm' for d in e.distances)}" if e.distances else ""
+            pts_part = f" · {e.points} Pkt." if e.points else ""
+            nat_part = f" ({e.nation})" if e.nation and not race.is_team else ""
+            lines.append(f"{medal}{e.name}{nat_part}{dist_part}{pts_part}")
+    elif not race.cancelled:
+        lines.append("")
+        lines.append(f"🔴 FIS Live-Ticker: {race.live_url}")
+
+    # Aktueller Gesamtweltcup (Top 10) beim jeweils neuesten abgeschlossenen & nächsten anstehenden WC
+    if race.include_standings_gender and standings.get(race.include_standings_gender):
+        g_label = GENDER_LABEL.get(race.include_standings_gender, "")
+        lines.append("")
+        lines.append(f"🏆 Aktueller Gesamtweltcup {g_label} (Top 10):")
+        for s in standings[race.include_standings_gender]:
+            lines.append(f"{s.rank}. {s.name} ({s.nation}) – {s.points} Pkt.")
+
     lines.extend([
         "",
         f"Startliste & Ergebnisse: {race.result_url}",
@@ -645,21 +842,18 @@ def ics_escape(value: str) -> str:
 
 
 def fold_ics_line(line: str) -> str:
-    """RFC 5545 Line Folding: max. 75 UTF-8 Bytes pro Zeile."""
     encoded = line.encode("utf-8")
     if len(encoded) <= 75:
         return line
     out: list[str] = []
     cur = ""
     cur_bytes = 0
-    limit = 75
     for ch in line:
         ch_len = len(ch.encode("utf-8"))
-        if cur_bytes + ch_len > limit:
+        if cur_bytes + ch_len > 75:
             out.append(cur)
             cur = " " + ch
             cur_bytes = 1 + ch_len
-            limit = 75
         else:
             cur += ch
             cur_bytes += ch_len
@@ -668,7 +862,13 @@ def fold_ics_line(line: str) -> str:
     return "\r\n".join(out)
 
 
-def build_ics(races: list[RaceEvent], cal_name: str, cal_desc: str, generated_utc: dt.datetime) -> str:
+def build_ics(
+    races: list[RaceEvent],
+    standings: dict[str, list[StandingEntry]],
+    cal_name: str,
+    cal_desc: str,
+    generated_utc: dt.datetime,
+) -> str:
     dtstamp = generated_utc.strftime("%Y%m%dT%H%M%SZ")
     lines = [
         "BEGIN:VCALENDAR",
@@ -682,7 +882,6 @@ def build_ics(races: list[RaceEvent], cal_name: str, cal_desc: str, generated_ut
         "X-PUBLISHED-TTL:PT12H",
     ]
 
-    # Sortiert nach Datum und Uhrzeit
     sorted_races = sorted(
         races,
         key=lambda r: (
@@ -695,7 +894,7 @@ def build_ics(races: list[RaceEvent], cal_name: str, cal_desc: str, generated_ut
     for race in sorted_races:
         uid = f"fis-jp-race-{race.race_id}@fis-skispringen-kalender"
         summary = format_summary(race)
-        description = format_description(race)
+        description = format_description(race, standings)
         location = f"{race.place}, {race.country}" if race.country else race.place
         status = "CANCELLED" if race.cancelled else "CONFIRMED"
 
@@ -716,7 +915,7 @@ def build_ics(races: list[RaceEvent], cal_name: str, cal_desc: str, generated_ut
         lines.append(f"SUMMARY:{ics_escape(summary)}")
         lines.append(f"DESCRIPTION:{ics_escape(description)}")
         lines.append(f"LOCATION:{ics_escape(location)}")
-        lines.append(f"URL:{race.result_url}")
+        lines.append(f"URL:{race.result_url if race.results_top10 else race.live_url}")
         lines.append(f"STATUS:{status}")
         lines.append("TRANSP:TRANSPARENT")
         lines.append(f"CATEGORIES:Skispringen,{CATEGORY_META.get(race.category, {}).get('name', race.category)}")
@@ -726,8 +925,26 @@ def build_ics(races: list[RaceEvent], cal_name: str, cal_desc: str, generated_ut
     return "\r\n".join(fold_ics_line(l) for l in lines) + "\r\n"
 
 
+def render_standings_table(entries: list[StandingEntry], empty_msg: str) -> str:
+    if not entries:
+        return f'<tr><td colspan="4">{html.escape(empty_msg)}</td></tr>'
+    rows = []
+    for s in entries:
+        medal = {1: "🥇", 2: "🥈", 3: "🥉"}.get(s.rank, f"{s.rank}.")
+        rows.append(
+            f"<tr>"
+            f"<td class=\"num\">{medal}</td>"
+            f"<td><strong>{html.escape(s.name)}</strong></td>"
+            f"<td><span class=\"nat\">{html.escape(s.nation)}</span></td>"
+            f"<td class=\"num\"><strong>{s.points}</strong></td>"
+            f"</tr>"
+        )
+    return "\n".join(rows)
+
+
 def build_landing_page(
     races: list[RaceEvent],
+    standings: dict[str, list[StandingEntry]],
     generated_utc: dt.datetime,
     seasons: list[int],
 ) -> str:
@@ -735,37 +952,81 @@ def build_landing_page(
     gen_local = generated_utc.astimezone(berlin_tz).strftime("%d.%m.%Y, %H:%M Uhr MEZ/MESZ")
     today_local = generated_utc.astimezone(berlin_tz).date()
 
-    upcoming = [
-        r for r in sorted(
-            races,
-            key=lambda x: (x.race_date, x.start_time_local or "99:99"),
-        )
-        if r.race_date >= today_local and not r.cancelled
-    ]
+    sorted_all = sorted(races, key=lambda x: (x.race_date, x.start_time_local or "99:99"))
+    upcoming = [r for r in sorted_all if r.race_date >= today_local and not r.cancelled and not r.results_top10]
+    finished = [r for r in reversed(sorted_all) if r.results_top10 and not r.is_qualification]
 
     with_times = sum(1 for r in races if r.start_time_local)
-    rows_html = []
+    with_results = sum(1 for r in races if r.results_top10)
+
+    # Nächste Termine inkl. Live-Ticker-Link
+    upcoming_rows = []
     for r in upcoming[:15]:
         if r.start_utc:
             dt_de = r.start_utc.astimezone(berlin_tz)
             when = dt_de.strftime("%d.%m.%Y · %H:%M Uhr")
-            badge = '<span class="badge ok">Uhrzeit bestätigt</span>'
+            badge = '<span class="badge ok">Bestätigt</span>'
         else:
             when = r.race_date.strftime("%d.%m.%Y · Ganztägig")
             badge = '<span class="badge pending">Uhrzeit folgt</span>'
 
-        rows_html.append(
+        live_btn = (
+            f'<a class="mini-link" href="{html.escape(r.live_url)}" target="_blank" rel="noopener">🔴 Live</a>'
+            if r.codex
+            else f'<a class="mini-link" href="{html.escape(r.event_url)}" target="_blank" rel="noopener">Info</a>'
+        )
+        upcoming_rows.append(
             f"<tr>"
             f"<td>{html.escape(when)}</td>"
             f"<td><a href=\"{html.escape(r.result_url)}\" target=\"_blank\" rel=\"noopener\">"
             f"{html.escape(format_summary(r))}</a></td>"
             f"<td>{badge}</td>"
+            f"<td>{live_btn}</td>"
             f"</tr>"
         )
-
-    upcoming_table = "\n".join(rows_html) if rows_html else (
-        '<tr><td colspan="3">Aktuell stehen keine weiteren Springen an – die nächste Saison wird automatisch geladen.</td></tr>'
+    upcoming_table = "\n".join(upcoming_rows) if upcoming_rows else (
+        '<tr><td colspan="4">Aktuell stehen keine weiteren Springen an – die nächste Saison wird automatisch geladen.</td></tr>'
     )
+
+    # Letzte Ergebnisse (einklappbare Top 10 gegen Spoiler!)
+    result_cards = []
+    for r in finished[:8]:
+        date_str = r.race_date.strftime("%d.%m.%Y")
+        podium_rows = []
+        for e in r.results_top10:
+            medal = {1: "🥇", 2: "🥈", 3: "🥉"}.get(e.rank, f"{e.rank}.")
+            dist_str = " / ".join(d + "m" for d in e.distances) if e.distances else "–"
+            nat_html = f' <span class="nat">{html.escape(e.nation)}</span>' if e.nation and not r.is_team else ""
+            podium_rows.append(
+                f"<tr>"
+                f"<td class=\"num\">{medal}</td>"
+                f"<td>{html.escape(e.name)}{nat_html}</td>"
+                f"<td class=\"muted\">{html.escape(dist_str)}</td>"
+                f"<td class=\"num\"><strong>{html.escape(e.points)}</strong></td>"
+                f"</tr>"
+            )
+        result_cards.append(
+            f"""<details class="res-card">
+  <summary>
+    <span class="res-date">{html.escape(date_str)}</span>
+    <span class="res-title">{html.escape(format_summary(r))}</span>
+    <span class="badge ok">Top 10 anzeigen</span>
+  </summary>
+  <div class="res-body">
+    <table>
+      <thead><tr><th>#</th><th>Athlet / Team</th><th>Weiten</th><th class="num">Punkte</th></tr></thead>
+      <tbody>{''.join(podium_rows)}</tbody>
+    </table>
+    <p class="res-foot"><a href="{html.escape(r.result_url)}" target="_blank" rel="noopener">Komplettes Ergebnis auf fis-ski.com →</a></p>
+  </div>
+</details>"""
+        )
+    results_section = "\n".join(result_cards) if result_cards else (
+        '<p class="muted">Noch keine abgeschlossenen Wettkämpfe in der aktuellen Saison.</p>'
+    )
+
+    men_gwc_html = render_standings_table(standings.get("m", []), "Noch kein Gesamtweltcup-Stand verfügbar.")
+    women_gwc_html = render_standings_table(standings.get("l", []), "Noch kein Gesamtweltcup-Stand verfügbar.")
 
     seasons_str = ", ".join(f"{s - 1}/{str(s)[-2:]}" for s in seasons)
 
@@ -774,7 +1035,7 @@ def build_landing_page(
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>FIS Skispringen – Auto-Update Kalender</title>
+  <title>FIS Skispringen – Live-Kalender &amp; Gesamtweltcup</title>
   <style>
     :root {{
       --bg: #0f172a;
@@ -796,23 +1057,30 @@ def build_landing_page(
       line-height: 1.5;
       padding: 2rem 1rem;
     }}
-    .wrap {{ max-width: 900px; margin: 0 auto; }}
+    .wrap {{ max-width: 980px; margin: 0 auto; }}
     h1 {{ margin: 0 0 .4rem; font-size: 1.9rem; }}
-    .sub {{ color: var(--muted); margin: 0 0 1.8rem; }}
+    h2 {{ margin: 2rem 0 .85rem; font-size: 1.3rem; }}
+    .sub {{ color: var(--muted); margin: 0 0 1.6rem; }}
+    .muted {{ color: var(--muted); }}
     .grid {{
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 1rem;
-      margin-bottom: 2rem;
+      margin-bottom: 1.5rem;
+    }}
+    .two-col {{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.2rem;
     }}
     .card {{
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1.2rem;
+      padding: 1.15rem;
     }}
-    .card h2 {{ margin: 0 0 .35rem; font-size: 1.1rem; }}
-    .card p {{ margin: 0 0 1rem; color: var(--muted); font-size: .9rem; }}
+    .card h3 {{ margin: 0 0 .35rem; font-size: 1.05rem; }}
+    .card p {{ margin: 0 0 1rem; color: var(--muted); font-size: .88rem; }}
     .btns {{ display: flex; flex-wrap: wrap; gap: .5rem; }}
     a.btn, button.btn {{
       display: inline-block;
@@ -822,8 +1090,8 @@ def build_landing_page(
       text-decoration: none;
       border: none;
       border-radius: 8px;
-      padding: .5rem .85rem;
-      font-size: .88rem;
+      padding: .48rem .85rem;
+      font-size: .86rem;
       cursor: pointer;
     }}
     a.btn:hover, button.btn:hover {{ background: var(--accent-hover); color: #fff; }}
@@ -837,7 +1105,7 @@ def build_landing_page(
       color: var(--accent);
     }}
     .stats {{
-      display: flex; flex-wrap: wrap; gap: 1.5rem;
+      display: flex; flex-wrap: wrap; gap: 1.3rem;
       font-size: .9rem; color: var(--muted);
       margin-bottom: 1.5rem;
     }}
@@ -848,38 +1116,66 @@ def build_landing_page(
       border-radius: 12px; overflow: hidden;
     }}
     th, td {{
-      text-align: left; padding: .75rem .9rem;
-      border-bottom: 1px solid var(--border); font-size: .92rem;
+      text-align: left; padding: .65rem .8rem;
+      border-bottom: 1px solid var(--border); font-size: .9rem;
     }}
-    th {{ color: var(--muted); font-weight: 600; font-size: .82rem; text-transform: uppercase; }}
+    th {{ color: var(--muted); font-weight: 600; font-size: .78rem; text-transform: uppercase; }}
     tr:last-child td {{ border-bottom: none; }}
+    td.num, th.num {{ text-align: right; white-space: nowrap; }}
     td a {{ color: var(--text); text-decoration: none; }}
     td a:hover {{ color: var(--accent); text-decoration: underline; }}
+    .nat {{
+      display: inline-block; font-size: .76rem; color: var(--muted);
+      background: rgba(148,163,184,.14); padding: .08rem .42rem;
+      border-radius: 5px; font-weight: 600;
+    }}
     .badge {{
       display: inline-block; padding: .15rem .55rem; border-radius: 999px;
-      font-size: .78rem; font-weight: 600; white-space: nowrap;
+      font-size: .76rem; font-weight: 600; white-space: nowrap;
     }}
     .badge.ok {{ background: rgba(34,197,94,.18); color: #86efac; }}
     .badge.pending {{ background: rgba(245,158,11,.18); color: #fcd34d; }}
-    footer {{ margin-top: 2rem; color: var(--muted); font-size: .85rem; }}
+    .mini-link {{
+      color: var(--accent); font-weight: 600; font-size: .84rem;
+      text-decoration: none; white-space: nowrap;
+    }}
+    .mini-link:hover {{ text-decoration: underline; }}
+    details.res-card {{
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; margin-bottom: .7rem; overflow: hidden;
+    }}
+    details.res-card summary {{
+      list-style: none; cursor: pointer;
+      display: flex; flex-wrap: wrap; align-items: center; gap: .7rem;
+      padding: .85rem 1rem;
+    }}
+    details.res-card summary::-webkit-details-marker {{ display: none; }}
+    .res-date {{ color: var(--muted); font-size: .86rem; min-width: 82px; }}
+    .res-title {{ font-weight: 600; flex: 1; }}
+    .res-body {{ padding: 0 1rem 1rem; }}
+    .res-body table {{ border-radius: 8px; }}
+    .res-foot {{ margin: .6rem 0 0; font-size: .85rem; }}
+    .res-foot a {{ color: var(--accent); text-decoration: none; }}
+    footer {{ margin-top: 2.2rem; color: var(--muted); font-size: .85rem; }}
   </style>
 </head>
 <body>
   <div class="wrap">
-    <h1>🎿 FIS Skispringen – Live-Kalender</h1>
-    <p class="sub">Weltcup, Nordische Ski-WM, Skiflug-WM &amp; Olympische Winterspiele – automatisch aktualisiert aus offiziellen FIS-Daten inkl. Event-Programmen.</p>
+    <h1>🎿 FIS Skispringen – Live-Kalender &amp; Ergebnisse</h1>
+    <p class="sub">Weltcup, Nordische Ski-WM, Skiflug-WM &amp; Olympia – mit automatischen Startzeiten, Live-Ticker-Links, spoilerfreien Top-10-Ergebnissen &amp; Gesamtweltcup.</p>
 
     <div class="stats">
-      <div><strong>{len(races)}</strong> Termine gesamt</div>
-      <div><strong>{with_times}</strong> mit exakter Startzeit</div>
+      <div><strong>{len(races)}</strong> Termine</div>
+      <div><strong>{with_times}</strong> mit Startzeit</div>
+      <div><strong>{with_results}</strong> mit Ergebnis</div>
       <div>Saisons: <strong>{html.escape(seasons_str)}</strong></div>
       <div>Stand: <strong>{html.escape(gen_local)}</strong></div>
     </div>
 
     <div class="grid">
       <div class="card">
-        <h2>Komplett-Kalender (Empfohlen)</h2>
-        <p>Alle Weltcups, WMs, Skiflug-WMs &amp; Olympia – Herren, Damen, Mixed inkl. Qualifikationen.</p>
+        <h3>Komplett-Kalender</h3>
+        <p>Alle Weltcups, WMs, Skiflug-WMs &amp; Olympia (Herren, Damen, Mixed + Quali).</p>
         <div class="btns">
           <a class="btn sub-link" data-file="skispringen.ics" href="skispringen.ics">Abonnieren</a>
           <button class="btn secondary copy-btn" data-file="skispringen.ics">URL kopieren</button>
@@ -887,8 +1183,8 @@ def build_landing_page(
       </div>
 
       <div class="card">
-        <h2>Ohne Qualifikationen</h2>
-        <p>Nur die Hauptwettkämpfe (Herren, Damen &amp; Mixed).</p>
+        <h3>Ohne Qualifikationen</h3>
+        <p>Nur Hauptwettkämpfe (Herren, Damen &amp; Mixed).</p>
         <div class="btns">
           <a class="btn sub-link" data-file="skispringen-ohne-quali.ics" href="skispringen-ohne-quali.ics">Abonnieren</a>
           <button class="btn secondary copy-btn" data-file="skispringen-ohne-quali.ics">URL kopieren</button>
@@ -896,7 +1192,7 @@ def build_landing_page(
       </div>
 
       <div class="card">
-        <h2>Nur Herren (+ Mixed)</h2>
+        <h3>Nur Herren (+ Mixed)</h3>
         <p>Herren-Wettkämpfe &amp; Qualifikationen inkl. Mixed-Team.</p>
         <div class="btns">
           <a class="btn sub-link" data-file="skispringen-herren.ics" href="skispringen-herren.ics">Abonnieren</a>
@@ -905,7 +1201,7 @@ def build_landing_page(
       </div>
 
       <div class="card">
-        <h2>Nur Damen (+ Mixed)</h2>
+        <h3>Nur Damen (+ Mixed)</h3>
         <p>Damen-Wettkämpfe &amp; Qualifikationen inkl. Mixed-Team.</p>
         <div class="btns">
           <a class="btn sub-link" data-file="skispringen-damen.ics" href="skispringen-damen.ics">Abonnieren</a>
@@ -914,18 +1210,39 @@ def build_landing_page(
       </div>
     </div>
 
-    <h2>Nächste Termine (MEZ/MESZ)</h2>
+    <h2>🏆 Gesamtweltcup – Top 10</h2>
+    <div class="two-col">
+      <div>
+        <h3 style="margin:0 0 .5rem;font-size:1rem;color:var(--muted)">Herren</h3>
+        <table>
+          <thead><tr><th class="num">#</th><th>Athlet</th><th>Nation</th><th class="num">Punkte</th></tr></thead>
+          <tbody>{men_gwc_html}</tbody>
+        </table>
+      </div>
+      <div>
+        <h3 style="margin:0 0 .5rem;font-size:1rem;color:var(--muted)">Damen</h3>
+        <table>
+          <thead><tr><th class="num">#</th><th>Athletin</th><th>Nation</th><th class="num">Punkte</th></tr></thead>
+          <tbody>{women_gwc_html}</tbody>
+        </table>
+      </div>
+    </div>
+
+    <h2>📅 Nächste Termine (MEZ/MESZ)</h2>
     <table>
       <thead>
-        <tr><th>Zeit (DE)</th><th>Wettbewerb</th><th>Status</th></tr>
+        <tr><th>Zeit (DE)</th><th>Wettbewerb</th><th>Status</th><th>Ticker</th></tr>
       </thead>
       <tbody>
         {upcoming_table}
       </tbody>
     </table>
 
+    <h2>🏁 Letzte Wettkampf-Ergebnisse (Klick zum Aufklappen – Spoiler-Schutz)</h2>
+    {results_section}
+
     <footer>
-      Tipp für Google Kalender: „URL kopieren“ klicken → Google Kalender im Browser öffnen → links neben „Weitere Kalender“ auf <strong>+</strong> → <strong>Per URL</strong> → Link einfügen.<br />
+      Tipp für Google Kalender: „URL kopieren“ → Google Kalender im Browser öffnen → links neben „Weitere Kalender“ auf <strong>+</strong> → <strong>Per URL</strong> → Link einfügen.<br />
       Datenquelle: <a href="https://www.fis-ski.com/DB/ski-jumping/calendar-results.html" style="color:var(--accent)">fis-ski.com</a>
     </footer>
   </div>
@@ -964,23 +1281,72 @@ def collect_all_races(seasons: list[int]) -> list[RaceEvent]:
             eids = discover_event_ids(season, category)
             log.info("Saison %d | Kategorie %-4s -> %d Stationen gefunden", season, category, len(eids))
             for eid in eids:
-                # Höherwertige Kategorie (OWG/WSC/SFWC) priorisieren, falls doppelt gelistet
                 if eid not in seen_event_ids or seen_event_ids[eid] == "WC":
                     seen_event_ids[eid] = category
 
-        for eid, category in sorted(seen_event_ids.items()):
-            try:
-                races = parse_event_page(eid, season, category)
-            except Exception as exc:
-                log.warning("Fehler bei Event %s (Saison %d): %s", eid, season, exc)
-                continue
-
-            for r in races:
-                # Deduplizieren über race_id
-                if r.race_id not in all_races:
-                    all_races[r.race_id] = r
+        with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+            futures = {
+                pool.submit(parse_event_page, eid, season, cat): eid
+                for eid, cat in sorted(seen_event_ids.items())
+            }
+            for fut in concurrent.futures.as_completed(futures):
+                eid = futures[fut]
+                try:
+                    races = fut.result()
+                except Exception as exc:
+                    log.warning("Fehler bei Event %s (Saison %d): %s", eid, season, exc)
+                    continue
+                for r in races:
+                    if r.race_id not in all_races:
+                        all_races[r.race_id] = r
 
     return list(all_races.values())
+
+
+def enrich_results_and_standings(
+    races: list[RaceEvent],
+    current_season: int,
+    today_utc: dt.date,
+) -> dict[str, list[StandingEntry]]:
+    # 1. Endergebnisse (Top 10) für alle bereits vergangenen/heutigen nicht-abgesagten Rennen laden
+    candidates = [r for r in races if r.race_date <= today_utc and not r.cancelled]
+    log.info("Lade offizielle Top-10-Ergebnisse für %d vergangene/heutige Termine...", len(candidates))
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+        fut_map = {pool.submit(fetch_race_results_top10, r): r for r in candidates}
+        for fut in concurrent.futures.as_completed(fut_map):
+            race = fut_map[fut]
+            try:
+                race.results_top10 = fut.result()
+            except Exception as exc:
+                log.warning("Fehler beim Laden der Ergebnisse für Race %s: %s", race.race_id, exc)
+
+    # 2. Gesamtweltcup Top 10 (Herren & Damen) laden
+    standings: dict[str, list[StandingEntry]] = {
+        "m": fetch_overall_wc_standings(current_season, "M"),
+        "l": fetch_overall_wc_standings(current_season, "W"),
+    }
+    log.info(
+        "Gesamtweltcup Saison %d geladen: %d Herren, %d Damen",
+        current_season, len(standings["m"]), len(standings["l"]),
+    )
+
+    # 3. Gesamtweltcup-Block im Kalender beim jeweils letzten abgeschlossenen und
+    #    nächsten anstehenden WC-Wettkampf (Herren & Damen) anhängen
+    sorted_races = sorted(races, key=lambda r: (r.race_date, r.start_time_local or "99:99"))
+    for g in ("m", "l"):
+        wc_races = [
+            r for r in sorted_races
+            if r.category == "WC" and not r.is_qualification and not r.is_team and r.gender == g and not r.cancelled
+        ]
+        finished_wc = [r for r in wc_races if r.results_top10]
+        upcoming_wc = [r for r in wc_races if not r.results_top10 and r.race_date >= today_utc]
+        if finished_wc:
+            finished_wc[-1].include_standings_gender = g
+        if upcoming_wc:
+            upcoming_wc[0].include_standings_gender = g
+
+    return standings
 
 
 def main() -> int:
@@ -996,48 +1362,51 @@ def main() -> int:
         log.error("Keine Termine von fis-ski.com geladen – breche ab, um bestehende ICS-Dateien nicht zu leeren.")
         return 1
 
+    standings = enrich_results_and_standings(races, seasons[0], now_utc.date())
+
     with_db = sum(1 for r in races if r.time_source == "fis-db")
     with_pdf = sum(1 for r in races if r.time_source == "fis-pdf")
     all_day = sum(1 for r in races if r.time_source == "none")
+    with_res = sum(1 for r in races if r.results_top10)
+    with_codex = sum(1 for r in races if r.codex)
     log.info(
-        "Gesamt: %d Termine | %d mit FIS-DB-Zeit | %d mit PDF-Programm-Zeit | %d ganztägig (Zeit folgt)",
-        len(races), with_db, with_pdf, all_day,
+        "Gesamt: %d Termine | %d FIS-DB-Zeit | %d PDF-Zeit | %d ganztägig | %d mit Top-10-Ergebnis | %d mit Live-Codex",
+        len(races), with_db, with_pdf, all_day, with_res, with_codex,
     )
 
     feeds = [
         (
             "skispringen.ics",
             "FIS Skispringen (WC, WM & Olympia)",
-            "Weltcup, Nordische Ski-WM, Skiflug-WM & Olympische Winterspiele – Herren, Damen & Mixed inkl. Qualifikationen.",
+            "Weltcup, Nordische Ski-WM, Skiflug-WM & Olympische Winterspiele – Herren, Damen & Mixed inkl. Qualifikationen, Top-10-Ergebnissen & Gesamtweltcup.",
             races,
         ),
         (
             "skispringen-ohne-quali.ics",
             "FIS Skispringen – Nur Wettkämpfe",
-            "Weltcup, WM, Skiflug-WM & Olympia – Herren, Damen & Mixed ohne Qualifikationen.",
+            "Weltcup, WM, Skiflug-WM & Olympia – Herren, Damen & Mixed ohne Qualifikationen, inkl. Top-10-Ergebnissen & Gesamtweltcup.",
             [r for r in races if not r.is_qualification],
         ),
         (
             "skispringen-herren.ics",
             "FIS Skispringen – Herren & Mixed",
-            "Weltcup, WM, Skiflug-WM & Olympia – Herren inkl. Mixed-Team & Qualifikationen.",
+            "Weltcup, WM, Skiflug-WM & Olympia – Herren inkl. Mixed-Team, Qualifikationen, Ergebnissen & Gesamtweltcup.",
             [r for r in races if r.gender in ("m", "a")],
         ),
         (
             "skispringen-damen.ics",
             "FIS Skispringen – Damen & Mixed",
-            "Weltcup, WM, Skiflug-WM & Olympia – Damen inkl. Mixed-Team & Qualifikationen.",
+            "Weltcup, WM, Skiflug-WM & Olympia – Damen inkl. Mixed-Team, Qualifikationen, Ergebnissen & Gesamtweltcup.",
             [r for r in races if r.gender in ("l", "a")],
         ),
     ]
 
     for filename, name, desc, subset in feeds:
-        ics_content = build_ics(subset, name, desc, now_utc)
+        ics_content = build_ics(subset, standings, name, desc, now_utc)
         (out_dir / filename).write_text(ics_content, encoding="utf-8", newline="")
         log.info("Geschrieben: %s (%d Termine)", out_dir / filename, len(subset))
 
-    # Landing Page + JSON-Status schreiben
-    landing = build_landing_page(races, now_utc, seasons)
+    landing = build_landing_page(races, standings, now_utc, seasons)
     (out_dir / "index.html").write_text(landing, encoding="utf-8")
 
     summary_json = {
@@ -1047,8 +1416,20 @@ def main() -> int:
         "timed_from_fis_db": with_db,
         "timed_from_fis_pdf": with_pdf,
         "all_day_pending": all_day,
+        "events_with_results": with_res,
+        "events_with_live_codex": with_codex,
+        "standings_overall_wc": {
+            "men": [
+                {"rank": s.rank, "name": s.name, "nation": s.nation, "points": s.points}
+                for s in standings.get("m", [])
+            ],
+            "women": [
+                {"rank": s.rank, "name": s.name, "nation": s.nation, "points": s.points}
+                for s in standings.get("l", [])
+            ],
+        },
     }
-    (out_dir / "status.json").write_text(json.dumps(summary_json, indent=2), encoding="utf-8")
+    (out_dir / "status.json").write_text(json.dumps(summary_json, indent=2, ensure_ascii=False), encoding="utf-8")
     log.info("Fertig! Landing-Page: %s", out_dir / "index.html")
     return 0
 
