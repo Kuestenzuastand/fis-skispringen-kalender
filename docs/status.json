@@ -1,15 +1,15 @@
 {
-  "generated_utc": "2026-12-09T19:00:41.938878+00:00",
+  "generated_utc": "2026-12-11T05:21:58.195065+00:00",
   "seasons": [
     2027,
     2028
   ],
   "total_events": 124,
-  "timed_from_fis_db": 25,
-  "timed_from_fis_pdf": 74,
+  "timed_from_fis_db": 32,
+  "timed_from_fis_pdf": 67,
   "all_day_pending": 25,
-  "events_with_results": 25,
-  "events_with_live_codex": 100,
+  "events_with_results": 26,
+  "events_with_live_codex": 98,
   "standings_overall_wc": {
     "men": [
       {
@@ -539,7 +539,7 @@
     },
     {
       "race_id": "7824",
-      "codex": "0019",
+      "codex": null,
       "category": "WC",
       "place": "Titisee-Neustadt",
       "country": "GER",
@@ -551,11 +551,11 @@
       "is_team": false,
       "cancelled": false,
       "hill_info": null,
-      "has_results": false
+      "has_results": true
     },
     {
       "race_id": "7808",
-      "codex": "0321",
+      "codex": null,
       "category": "WC",
       "place": "Titisee-Neustadt",
       "country": "GER",
