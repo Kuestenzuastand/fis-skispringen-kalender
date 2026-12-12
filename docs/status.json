@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-12T05:20:22.149294+00:00",
+  "generated_utc": "2026-12-12T17:17:09.437860+00:00",
   "seasons": [
     2027,
     2028
@@ -8,7 +8,7 @@
   "timed_from_fis_db": 32,
   "timed_from_fis_pdf": 67,
   "all_day_pending": 25,
-  "events_with_results": 29,
+  "events_with_results": 30,
   "events_with_live_codex": 95,
   "standings_overall_wc": {
     "men": [
@@ -16,61 +16,61 @@
         "rank": 1,
         "name": "Stephan Embacher",
         "nation": "AUT",
-        "points": 490
+        "points": 550
       },
       {
         "rank": 2,
-        "name": "Jan Hoerl",
-        "nation": "AUT",
-        "points": 270
+        "name": "Marius Lindvik",
+        "nation": "NOR",
+        "points": 323
       },
       {
         "rank": 3,
         "name": "Maximilian Ortner",
         "nation": "AUT",
-        "points": 257
+        "points": 289
       },
       {
         "rank": 4,
         "name": "Raffael Zimmermann",
         "nation": "AUT",
-        "points": 240
+        "points": 285
       },
       {
         "rank": 5,
-        "name": "Kristoffer Eriksen Sundal",
-        "nation": "NOR",
-        "points": 237
+        "name": "Anze Lanisek",
+        "nation": "SLO",
+        "points": 272
       },
       {
         "rank": 6,
-        "name": "Anze Lanisek",
-        "nation": "SLO",
-        "points": 236
+        "name": "Jan Hoerl",
+        "nation": "AUT",
+        "points": 270
       },
       {
         "rank": 7,
-        "name": "Isak Andreas Langmo",
+        "name": "Kristoffer Eriksen Sundal",
         "nation": "NOR",
-        "points": 232
+        "points": 251
       },
       {
         "rank": 8,
-        "name": "Marius Lindvik",
+        "name": "Isak Andreas Langmo",
         "nation": "NOR",
-        "points": 223
+        "points": 250
       },
       {
         "rank": 9,
         "name": "Ren Nikaido",
         "nation": "JPN",
-        "points": 198
+        "points": 238
       },
       {
         "rank": 10,
-        "name": "Halvor Egner Granerud",
-        "nation": "NOR",
-        "points": 187
+        "name": "Sandro Hauswirth",
+        "nation": "SUI",
+        "points": 202
       }
     ],
     "women": [
@@ -78,61 +78,61 @@
         "rank": 1,
         "name": "Nika Prevc",
         "nation": "SLO",
-        "points": 380
+        "points": 480
       },
       {
         "rank": 2,
         "name": "Ingvild Synnoeve Midtskogen",
         "nation": "NOR",
-        "points": 341
+        "points": 421
       },
       {
         "rank": 3,
         "name": "Anna Odine Stroem",
         "nation": "NOR",
-        "points": 314
+        "points": 340
       },
       {
         "rank": 4,
         "name": "Eirin Maria Kvandal",
         "nation": "NOR",
-        "points": 285
+        "points": 301
       },
       {
         "rank": 5,
         "name": "Lisa Fettner",
         "nation": "AUT",
-        "points": 276
+        "points": 298
       },
       {
         "rank": 6,
         "name": "Gyda Westvold Hansen",
         "nation": "NOR",
-        "points": 230
+        "points": 266
       },
       {
         "rank": 7,
-        "name": "Nika Vodan",
-        "nation": "SLO",
-        "points": 212
+        "name": "Agnes Reisch",
+        "nation": "GER",
+        "points": 235
       },
       {
         "rank": 8,
-        "name": "Agnes Reisch",
-        "nation": "GER",
-        "points": 195
+        "name": "Nika Vodan",
+        "nation": "SLO",
+        "points": 226
       },
       {
         "rank": 9,
-        "name": "Frida Westman",
-        "nation": "SWE",
-        "points": 187
+        "name": "Nozomi Maruyama",
+        "nation": "JPN",
+        "points": 211
       },
       {
         "rank": 10,
-        "name": "Heidi Dyhre Traaserud",
-        "nation": "NOR",
-        "points": 173
+        "name": "Yuki Ito",
+        "nation": "JPN",
+        "points": 199
       }
     ]
   },
@@ -615,7 +615,7 @@
       "is_team": false,
       "cancelled": false,
       "hill_info": null,
-      "has_results": false
+      "has_results": true
     },
     {
       "race_id": "7826",
