@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-13T05:20:00.258469+00:00",
+  "generated_utc": "2026-12-13T17:18:07.051248+00:00",
   "seasons": [
     2027,
     2028
@@ -16,61 +16,61 @@
         "rank": 1,
         "name": "Stephan Embacher",
         "nation": "AUT",
-        "points": 550
+        "points": 554
       },
       {
         "rank": 2,
+        "name": "Maximilian Ortner",
+        "nation": "AUT",
+        "points": 369
+      },
+      {
+        "rank": 3,
+        "name": "Raffael Zimmermann",
+        "nation": "AUT",
+        "points": 345
+      },
+      {
+        "rank": 4,
         "name": "Marius Lindvik",
         "nation": "NOR",
         "points": 323
       },
       {
-        "rank": 3,
-        "name": "Maximilian Ortner",
-        "nation": "AUT",
-        "points": 289
-      },
-      {
-        "rank": 4,
-        "name": "Raffael Zimmermann",
-        "nation": "AUT",
-        "points": 285
-      },
-      {
         "rank": 5,
-        "name": "Anze Lanisek",
-        "nation": "SLO",
-        "points": 272
+        "name": "Isak Andreas Langmo",
+        "nation": "NOR",
+        "points": 295
       },
       {
         "rank": 6,
-        "name": "Jan Hoerl",
-        "nation": "AUT",
-        "points": 270
+        "name": "Ryoyu Kobayashi",
+        "nation": "JPN",
+        "points": 294
       },
       {
         "rank": 7,
-        "name": "Kristoffer Eriksen Sundal",
-        "nation": "NOR",
-        "points": 251
+        "name": "Anze Lanisek",
+        "nation": "SLO",
+        "points": 290
       },
       {
         "rank": 8,
-        "name": "Isak Andreas Langmo",
-        "nation": "NOR",
-        "points": 250
+        "name": "Ren Nikaido",
+        "nation": "JPN",
+        "points": 288
       },
       {
         "rank": 9,
-        "name": "Ren Nikaido",
-        "nation": "JPN",
-        "points": 238
+        "name": "Jan Hoerl",
+        "nation": "AUT",
+        "points": 284
       },
       {
         "rank": 10,
-        "name": "Sandro Hauswirth",
-        "nation": "SUI",
-        "points": 202
+        "name": "Kristoffer Eriksen Sundal",
+        "nation": "NOR",
+        "points": 251
       }
     ],
     "women": [
@@ -78,61 +78,61 @@
         "rank": 1,
         "name": "Nika Prevc",
         "nation": "SLO",
-        "points": 480
+        "points": 580
       },
       {
         "rank": 2,
         "name": "Ingvild Synnoeve Midtskogen",
         "nation": "NOR",
-        "points": 421
+        "points": 457
       },
       {
         "rank": 3,
         "name": "Anna Odine Stroem",
         "nation": "NOR",
-        "points": 340
+        "points": 356
       },
       {
         "rank": 4,
         "name": "Eirin Maria Kvandal",
         "nation": "NOR",
-        "points": 301
+        "points": 346
       },
       {
         "rank": 5,
         "name": "Lisa Fettner",
         "nation": "AUT",
-        "points": 298
+        "points": 313
       },
       {
         "rank": 6,
         "name": "Gyda Westvold Hansen",
         "nation": "NOR",
-        "points": 266
+        "points": 288
       },
       {
         "rank": 7,
-        "name": "Agnes Reisch",
-        "nation": "GER",
-        "points": 235
+        "name": "Yuki Ito",
+        "nation": "JPN",
+        "points": 279
       },
       {
         "rank": 8,
-        "name": "Nika Vodan",
-        "nation": "SLO",
-        "points": 226
+        "name": "Agnes Reisch",
+        "nation": "GER",
+        "points": 261
       },
       {
-        "rank": 9,
+        "rank": 8,
         "name": "Nozomi Maruyama",
         "nation": "JPN",
-        "points": 211
+        "points": 261
       },
       {
         "rank": 10,
-        "name": "Yuki Ito",
-        "nation": "JPN",
-        "points": 199
+        "name": "Nika Vodan",
+        "nation": "SLO",
+        "points": 255
       }
     ]
   },
