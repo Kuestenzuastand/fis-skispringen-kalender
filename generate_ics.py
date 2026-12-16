@@ -686,22 +686,20 @@ def fetch_race_results_top10(race: RaceEvent) -> list[ResultEntry]:
     return entries
 
 
-def fetch_overall_wc_standings(season: int, gender_code: str) -> list[StandingEntry]:
-    """Liest die vollständige FIS-Gesamtweltcup-Liste (gender_code: 'M' oder 'W') inkl. competitor_id."""
-    url = (
-        f"{BASE_URL}/DB/ski-jumping/cup-standings.html"
-        f"?sectorcode=JP&seasoncode={season}&cupcode=WC&disciplinecode=ALL&gendercode={gender_code}"
-    )
+def _parse_fis_points_int(raw: str) -> Optional[int]:
+    cleaned = re.sub(r"['\u2019,\s]", "", raw.strip())
+    if not cleaned:
+        return None
     try:
-        page = fetch_text(url)
-    except Exception as exc:
-        log.warning("Gesamtweltcup (%s, Saison %d) nicht abrufbar: %s", gender_code, season, exc)
-        return []
+        return int(round(float(cleaned)))
+    except ValueError:
+        return None
 
-    soup = BeautifulSoup(page, "html.parser")
+
+def _parse_cup_standings_rows(soup: BeautifulSoup, is_nations: bool = False) -> list[StandingEntry]:
     rows = soup.select("a.table-row")
     entries: list[StandingEntry] = []
-    seen_ids: set[str] = set()
+    seen_keys: set[str] = set()
 
     for row in rows:
         name_el = row.select_one("div.g-lg-4.justify-left.bold")
@@ -713,34 +711,153 @@ def fetch_overall_wc_standings(season: int, gender_code: str) -> list[StandingEn
 
         href = str(row.get("href", ""))
         cid_match = re.search(r"competitorid=(\d+)", href)
-        competitor_id = cid_match.group(1) if cid_match else None
-        if competitor_id and competitor_id in seen_ids:
+        competitor_id = None if is_nations else (cid_match.group(1) if cid_match else None)
+        dedup_key = competitor_id or f"{raw_name.lower()}|{nation}"
+        if dedup_key in seen_keys:
             continue
 
-        # In jeder Standings-Zeile stehen Rang und Punkte in zwei div.g-lg-8.justify-right.bold
         num_els = row.select("div.g-lg-8.justify-right.bold")
         if len(num_els) < 2:
             continue
-        rank_txt = num_els[0].get_text(" ", strip=True)
-        pts_txt = num_els[1].get_text(" ", strip=True)
-        if not (rank_txt.isdigit() and pts_txt.isdigit()):
+        rank_val = _parse_fis_points_int(num_els[0].get_text(" ", strip=True))
+        pts_val = _parse_fis_points_int(num_els[1].get_text(" ", strip=True))
+        if rank_val is None or pts_val is None:
             continue
 
-        rank = int(rank_txt)
-        points = int(pts_txt)
-        if competitor_id:
-            seen_ids.add(competitor_id)
+        seen_keys.add(dedup_key)
+        display_name = format_person_or_team_name(raw_name, is_team=is_nations)
         entries.append(
             StandingEntry(
-                rank=rank,
-                name=format_person_or_team_name(raw_name, is_team=False),
+                rank=rank_val,
+                name=display_name,
                 nation=nation,
-                points=points,
+                points=pts_val,
                 competitor_id=competitor_id,
             )
         )
-
     return entries
+
+
+def fetch_cup_standings(
+    season: int,
+    cup_code: str,
+    discipline_code: str,
+    gender_code: str,
+) -> tuple[list[StandingEntry], set[str]]:
+    """Liest eine FIS-Cup-Wertung inkl. verfügbarer disciplinecode-Optionen."""
+    url = (
+        f"{BASE_URL}/DB/ski-jumping/cup-standings.html"
+        f"?sectorcode=JP&seasoncode={season}&cupcode={cup_code}&disciplinecode={discipline_code}&gendercode={gender_code}"
+    )
+    try:
+        page = fetch_text(url)
+    except Exception as exc:
+        log.warning("Cup-Standings (%s/%s/%s, Saison %d) nicht abrufbar: %s", cup_code, discipline_code, gender_code, season, exc)
+        return [], set()
+
+    soup = BeautifulSoup(page, "html.parser")
+    disc_select = soup.find("select", attrs={"name": "disciplinecode"})
+    avail_discs: set[str] = set()
+    if disc_select:
+        for opt in disc_select.find_all("option"):
+            val = str(opt.get("value", "")).strip()
+            if val:
+                avail_discs.add(val)
+
+    is_nations = cup_code.startswith("NC-")
+    return _parse_cup_standings_rows(soup, is_nations=is_nations), avail_discs
+
+
+def fetch_overall_wc_standings(season: int, gender_code: str) -> list[StandingEntry]:
+    """Liest die vollständige FIS-Gesamtweltcup-Liste (gender_code: 'M' oder 'W') inkl. competitor_id."""
+    entries, _ = fetch_cup_standings(season, "WC", "ALL", gender_code)
+    return entries
+
+
+def _serialize_standings(entries: list[StandingEntry]) -> list[dict]:
+    return [
+        {
+            "rank": s.rank,
+            "name": s.name,
+            "nation": s.nation,
+            "points": s.points,
+            "competitorId": s.competitor_id,
+        }
+        for s in entries
+    ]
+
+
+def fetch_season_all_cups(season: int, now_utc: dt.datetime) -> dict:
+    """Lädt alle offiziellen FIS-Wertungen einer Saison (WC, 4H, SF, RAW, NC, GP, COC) für Herren & Damen."""
+    cups_out: dict[str, dict[str, list[dict]]] = {"m": {}, "l": {}}
+    for g_key, g_code in (("m", "M"), ("l", "W")):
+        wc_entries, avail_discs = fetch_cup_standings(season, "WC", "ALL", g_code)
+        if wc_entries:
+            cups_out[g_key]["WC"] = _serialize_standings(wc_entries)
+
+        # Sub-Cups (Vierschanzentournee 4H, Skiflug-WC SF, RAW AIR) nur laden, wenn für Saison/Geschlecht vorhanden!
+        for sub_code in ("4H", "SF", "RAW"):
+            if sub_code in avail_discs:
+                sub_entries, _ = fetch_cup_standings(season, "WC", sub_code, g_code)
+                if sub_entries:
+                    cups_out[g_key][sub_code] = _serialize_standings(sub_entries)
+
+        # Nationencup, Sommer Grand Prix & Continental Cup
+        for out_key, fis_cup in (("NC", "NC-WC"), ("GP", "GP"), ("COC", "COC")):
+            extra_entries, _ = fetch_cup_standings(season, fis_cup, "ALL", g_code)
+            if extra_entries:
+                cups_out[g_key][out_key] = _serialize_standings(extra_entries)
+
+    return {
+        "seasonCode": season,
+        "seasonLabel": f"{season - 1}/{str(season)[-2:]}",
+        "cups": cups_out,
+        "fetchedAt": now_utc.isoformat(),
+    }
+
+
+def sync_multi_season_standings(
+    current_season: int,
+    standings_dir: Path,
+    now_utc: dt.datetime,
+    history_years: int = 10,
+) -> list[int]:
+    """Synchronisiert aktuelle Saison immer frisch + historische Saisons einmalig (werden danach gecacht)."""
+    standings_dir.mkdir(parents=True, exist_ok=True)
+    target_seasons = [current_season - i for i in range(history_years)]
+    to_fetch: list[int] = []
+    for s in target_seasons:
+        out_path = standings_dir / f"{s}.json"
+        if s >= current_season or not out_path.exists():
+            to_fetch.append(s)
+
+    if to_fetch:
+        log.info("Synchronisiere FIS-Cup-Wertungen (WC/4H/SF/RAW/NC/GP/COC) für Saisons: %s", to_fetch)
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+            fut_map = {pool.submit(fetch_season_all_cups, s, now_utc): s for s in to_fetch}
+            for fut in concurrent.futures.as_completed(fut_map):
+                s = fut_map[fut]
+                try:
+                    payload = fut.result()
+                except Exception as exc:
+                    log.warning("Fehler bei Saison-Standings %d: %s", s, exc)
+                    continue
+                if payload["cups"]["m"] or payload["cups"]["l"]:
+                    (standings_dir / f"{s}.json").write_text(
+                        json.dumps(payload, ensure_ascii=False, separators=(",", ":")),
+                        encoding="utf-8",
+                    )
+
+    available = sorted(
+        [int(p.stem) for p in standings_dir.glob("*.json") if p.stem.isdigit()],
+        reverse=True,
+    )
+    (standings_dir / "index.json").write_text(
+        json.dumps({"seasons": available, "updatedAt": now_utc.isoformat()}, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    log.info("Multi-Saison-Standings bereit: %d Saisons (%s)", len(available), available)
+    return available
 
 
 def _detect_four_hills(cat_code: str, place: str, month: int, day: int) -> bool:
@@ -1556,6 +1673,7 @@ def main() -> int:
         return 1
 
     standings = enrich_results_and_standings(races, seasons[0], now_utc.date())
+    sync_multi_season_standings(seasons[0], out_dir / "standings", now_utc, history_years=10)
     sync_athlete_careers(standings, out_dir / "athletes", now_utc)
 
     with_db = sum(1 for r in races if r.time_source == "fis-db")
