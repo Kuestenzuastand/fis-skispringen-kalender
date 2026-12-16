@@ -787,20 +787,25 @@ def _serialize_standings(entries: list[StandingEntry]) -> list[dict]:
     ]
 
 
+def _standings_signature(entries: list[StandingEntry]) -> list[tuple[str, int]]:
+    return [(e.name, e.points) for e in entries[:5]]
+
+
 def fetch_season_all_cups(season: int, now_utc: dt.datetime) -> dict:
     """Lädt alle offiziellen FIS-Wertungen einer Saison (WC, 4H, SF, RAW, NC, GP, COC) für Herren & Damen."""
     cups_out: dict[str, dict[str, list[dict]]] = {"m": {}, "l": {}}
     for g_key, g_code in (("m", "M"), ("l", "W")):
-        wc_entries, avail_discs = fetch_cup_standings(season, "WC", "ALL", g_code)
+        wc_entries, _ = fetch_cup_standings(season, "WC", "ALL", g_code)
+        wc_sig = _standings_signature(wc_entries)
         if wc_entries:
             cups_out[g_key]["WC"] = _serialize_standings(wc_entries)
 
-        # Sub-Cups (Vierschanzentournee 4H, Skiflug-WC SF, RAW AIR) nur laden, wenn für Saison/Geschlecht vorhanden!
+        # Sub-Cups (Vierschanzentournee 4H, Skiflug-WC SF, RAW AIR) direkt abrufen;
+        # falls FIS bei fehlendem Sub-Cup still auf Overall (WC) zurückfällt, anhand der Signatur filtern!
         for sub_code in ("4H", "SF", "RAW"):
-            if sub_code in avail_discs:
-                sub_entries, _ = fetch_cup_standings(season, "WC", sub_code, g_code)
-                if sub_entries:
-                    cups_out[g_key][sub_code] = _serialize_standings(sub_entries)
+            sub_entries, _ = fetch_cup_standings(season, "WC", sub_code, g_code)
+            if sub_entries and _standings_signature(sub_entries) != wc_sig:
+                cups_out[g_key][sub_code] = _serialize_standings(sub_entries)
 
         # Nationencup, Sommer Grand Prix & Continental Cup
         for out_key, fis_cup in (("NC", "NC-WC"), ("GP", "GP"), ("COC", "COC")):
