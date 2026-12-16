@@ -144,6 +144,7 @@ class StandingEntry:
     name: str
     nation: str
     points: int
+    competitor_id: Optional[str] = None
 
 
 @dataclass
@@ -686,7 +687,7 @@ def fetch_race_results_top10(race: RaceEvent) -> list[ResultEntry]:
 
 
 def fetch_overall_wc_standings(season: int, gender_code: str) -> list[StandingEntry]:
-    """Liest die aktuellen Top 10 im Gesamtweltcup (gender_code: 'M' oder 'W')."""
+    """Liest die vollständige FIS-Gesamtweltcup-Liste (gender_code: 'M' oder 'W') inkl. competitor_id."""
     url = (
         f"{BASE_URL}/DB/ski-jumping/cup-standings.html"
         f"?sectorcode=JP&seasoncode={season}&cupcode=WC&disciplinecode=ALL&gendercode={gender_code}"
@@ -700,6 +701,7 @@ def fetch_overall_wc_standings(season: int, gender_code: str) -> list[StandingEn
     soup = BeautifulSoup(page, "html.parser")
     rows = soup.select("a.table-row")
     entries: list[StandingEntry] = []
+    seen_ids: set[str] = set()
 
     for row in rows:
         name_el = row.select_one("div.g-lg-4.justify-left.bold")
@@ -708,6 +710,12 @@ def fetch_overall_wc_standings(season: int, gender_code: str) -> list[StandingEn
         raw_name = name_el.get_text(" ", strip=True)
         nation_el = row.select_one(".country__name-short")
         nation = nation_el.get_text(" ", strip=True) if nation_el else ""
+
+        href = str(row.get("href", ""))
+        cid_match = re.search(r"competitorid=(\d+)", href)
+        competitor_id = cid_match.group(1) if cid_match else None
+        if competitor_id and competitor_id in seen_ids:
+            continue
 
         # In jeder Standings-Zeile stehen Rang und Punkte in zwei div.g-lg-8.justify-right.bold
         num_els = row.select("div.g-lg-8.justify-right.bold")
@@ -720,18 +728,203 @@ def fetch_overall_wc_standings(season: int, gender_code: str) -> list[StandingEn
 
         rank = int(rank_txt)
         points = int(pts_txt)
+        if competitor_id:
+            seen_ids.add(competitor_id)
         entries.append(
             StandingEntry(
                 rank=rank,
                 name=format_person_or_team_name(raw_name, is_team=False),
                 nation=nation,
                 points=points,
+                competitor_id=competitor_id,
             )
         )
-        if len(entries) >= 10:
-            break
 
     return entries
+
+
+def _detect_four_hills(cat_code: str, place: str, month: int, day: int) -> bool:
+    if cat_code != "WC":
+        return False
+    if not re.search(r"oberstdorf|garmisch|innsbruck|bischofshofen", place, re.I):
+        return False
+    return (month == 12 and day >= 26) or (month == 1 and day <= 8)
+
+
+def _detect_ski_flying(cat_code: str, place: str, discipline: str) -> bool:
+    if cat_code == "SFWC":
+        return True
+    if re.search(r"flying|skiflug", discipline, re.I):
+        return True
+    if cat_code == "WC" and re.search(r"planica|vikersund|kulm|mitterndorf|tauplitz|harrachov", place, re.I):
+        return True
+    return False
+
+
+def fetch_athlete_career_profile(competitor_id: str, now_utc: dt.datetime) -> Optional[dict]:
+    """Lädt das vollständige saisonübergreifende FIS-Karriereprofil eines Athleten."""
+    url = (
+        f"{BASE_URL}/DB/general/athlete-biography.html"
+        f"?sectorcode=JP&competitorid={competitor_id}&type=result&limit=1000"
+    )
+    try:
+        page = fetch_text(url)
+    except Exception as exc:
+        log.warning("Karriereprofil %s nicht abrufbar: %s", competitor_id, exc)
+        return None
+
+    soup = BeautifulSoup(page, "html.parser")
+    h1 = soup.select_one("h1.athlete-profile__name")
+    if h1:
+        for tag in h1.select("button, audio"):
+            tag.decompose()
+        raw_name = " ".join(h1.get_text(" ", strip=True).split())
+        # Nachname am Ende (GROSSBUCHSTABEN) in Title Case umwandeln
+        parts = raw_name.split()
+        name = " ".join(p.title() if len(p) >= 2 and p.isupper() else p for p in parts)
+    else:
+        name = f"Athlet #{competitor_id}"
+
+    club_el = soup.select_one(".athlete-profile__team")
+    club = club_el.get_text(" ", strip=True) if club_el else None
+
+    country_wrap = soup.select_one(".athlete-profile__country")
+    nat_short_el = country_wrap.select_one(".country__name-short") if country_wrap else None
+    nat_full_el = country_wrap.select_one(".country__name") if country_wrap else None
+    nation = nat_short_el.get_text(" ", strip=True).upper() if nat_short_el else ""
+    country_name = nat_full_el.get_text(" ", strip=True) if nat_full_el else None
+
+    def profile_field(field_id: str) -> Optional[str]:
+        li = soup.find("li", id=field_id)
+        if not li:
+            return None
+        val_el = li.select_one(".profile-info__value")
+        val = val_el.get_text(" ", strip=True) if val_el else ""
+        return val or None
+
+    fis_code = profile_field("FIS Code")
+    birthdate = profile_field("Birthdate")
+    age_txt = profile_field("Age")
+    age = int(age_txt) if age_txt and age_txt.isdigit() else None
+    status = profile_field("Status")
+    skis = profile_field("Skis")
+
+    results_body = soup.find(id="results-body")
+    rows = results_body.select("a.table-row") if results_body else []
+    results: list[dict] = []
+    seasons_set: set[str] = set()
+
+    for row in rows:
+        href = str(row.get("href", ""))
+        rid_m = re.search(r"raceid=(\d+)", href)
+        if not rid_m:
+            continue
+        race_id = rid_m.group(1)
+
+        date_el = row.select_one("div.g-xs-4.justify-left")
+        date_txt = date_el.get_text(" ", strip=True) if date_el else ""
+        dm = re.match(r"^(\d{2})-(\d{2})-(\d{4})$", date_txt)
+        if not dm:
+            continue
+        day, month, year = int(dm.group(1)), int(dm.group(2)), int(dm.group(3))
+        iso_date = f"{year:04d}-{month:02d}-{day:02d}"
+        season_code = year + 1 if month >= 7 else year
+        season_str = f"{season_code - 1}/{str(season_code)[-2:]}"
+
+        place_el = row.select_one("div.g-md.g-lg.justify-left.hidden-sm-down")
+        place = place_el.get_text(" ", strip=True) if place_el else ""
+
+        ctry_el = row.select_one(".country__name-short")
+        country = ctry_el.get_text(" ", strip=True).upper() if ctry_el else ""
+
+        cat_code_el = row.select_one("div.hidden-sm-up")
+        cat_name_el = row.select_one("div.g-md-5.g-lg-5.justify-left.hidden-sm-down")
+        disc_el = row.select_one("div.g-md-3.g-lg-3.justify-left.hidden-sm-down")
+        pos_el = row.select_one("div.g-xs-24.g-sm.g-md.g-lg.justify-right")
+
+        cat_code = cat_code_el.get_text(" ", strip=True).upper() if cat_code_el else "OTHER"
+        cat_name = cat_name_el.get_text(" ", strip=True) if cat_name_el else cat_code
+        discipline = disc_el.get_text(" ", strip=True) if disc_el else "Individual"
+        pos_text = pos_el.get_text(" ", strip=True) if pos_el else "—"
+        pos_num = int(pos_text) if pos_text.isdigit() else None
+
+        seasons_set.add(season_str)
+        results.append(
+            {
+                "raceId": race_id,
+                "date": iso_date,
+                "season": season_str,
+                "seasonCode": season_code,
+                "place": place,
+                "country": country,
+                "categoryCode": cat_code,
+                "categoryName": cat_name,
+                "discipline": discipline,
+                "position": pos_num,
+                "positionText": pos_text or "—",
+                "isFourHills": _detect_four_hills(cat_code, place, month, day),
+                "isSkiFlying": _detect_ski_flying(cat_code, place, discipline),
+                "isTeam": bool(re.search(r"team|mixed", discipline, re.I)),
+                "isQualification": bool(re.search(r"qual", discipline, re.I)),
+                "fisUrl": href if href.startswith("http") else f"{BASE_URL}{href}",
+            }
+        )
+
+    return {
+        "competitorId": competitor_id,
+        "fisCode": fis_code,
+        "name": name,
+        "nation": nation,
+        "countryName": country_name,
+        "club": club,
+        "birthdate": birthdate,
+        "age": age,
+        "status": status,
+        "skis": skis,
+        "fisProfileUrl": f"{BASE_URL}/DB/general/athlete-biography.html?sectorcode=JP&competitorid={competitor_id}&type=result",
+        "seasons": sorted(seasons_set, reverse=True),
+        "results": results,
+        "fetchedAt": now_utc.isoformat(),
+    }
+
+
+def sync_athlete_careers(
+    standings: dict[str, list[StandingEntry]],
+    athletes_dir: Path,
+    now_utc: dt.datetime,
+) -> int:
+    athletes_dir.mkdir(parents=True, exist_ok=True)
+    comp_ids: list[str] = []
+    seen: set[str] = set()
+    for g in ("m", "l"):
+        for s in standings.get(g, []):
+            if s.competitor_id and s.competitor_id not in seen:
+                seen.add(s.competitor_id)
+                comp_ids.append(s.competitor_id)
+
+    if not comp_ids:
+        return 0
+
+    log.info("Lade saisonübergreifende FIS-Karriereprofile für %d Weltcup-Athleten...", len(comp_ids))
+    written = 0
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+        fut_map = {pool.submit(fetch_athlete_career_profile, cid, now_utc): cid for cid in comp_ids}
+        for fut in concurrent.futures.as_completed(fut_map):
+            cid = fut_map[fut]
+            try:
+                prof = fut.result()
+            except Exception as exc:
+                log.warning("Fehler bei Karriereprofil %s: %s", cid, exc)
+                continue
+            if prof and prof.get("results"):
+                (athletes_dir / f"{cid}.json").write_text(
+                    json.dumps(prof, ensure_ascii=False, separators=(",", ":")),
+                    encoding="utf-8",
+                )
+                written += 1
+
+    log.info("Karriereprofile gespeichert: %d / %d in %s", written, len(comp_ids), athletes_dir)
+    return written
 
 
 def translate_discipline(discipline_en: str, gender: str) -> str:
@@ -820,7 +1013,7 @@ def format_description(race: RaceEvent, standings: dict[str, list[StandingEntry]
         g_label = GENDER_LABEL.get(race.include_standings_gender, "")
         lines.append("")
         lines.append(f"🏆 Aktueller Gesamtweltcup {g_label} (Top 10):")
-        for s in standings[race.include_standings_gender]:
+        for s in standings[race.include_standings_gender][:10]:
             lines.append(f"{s.rank}. {s.name} ({s.nation}) – {s.points} Pkt.")
 
     lines.extend([
@@ -1025,8 +1218,8 @@ def build_landing_page(
         '<p class="muted">Noch keine abgeschlossenen Wettkämpfe in der aktuellen Saison.</p>'
     )
 
-    men_gwc_html = render_standings_table(standings.get("m", []), "Noch kein Gesamtweltcup-Stand verfügbar.")
-    women_gwc_html = render_standings_table(standings.get("l", []), "Noch kein Gesamtweltcup-Stand verfügbar.")
+    men_gwc_html = render_standings_table(standings.get("m", [])[:10], "Noch kein Gesamtweltcup-Stand verfügbar.")
+    women_gwc_html = render_standings_table(standings.get("l", [])[:10], "Noch kein Gesamtweltcup-Stand verfügbar.")
 
     seasons_str = ", ".join(f"{s - 1}/{str(s)[-2:]}" for s in seasons)
 
@@ -1363,6 +1556,7 @@ def main() -> int:
         return 1
 
     standings = enrich_results_and_standings(races, seasons[0], now_utc.date())
+    sync_athlete_careers(standings, out_dir / "athletes", now_utc)
 
     with_db = sum(1 for r in races if r.time_source == "fis-db")
     with_pdf = sum(1 for r in races if r.time_source == "fis-pdf")
@@ -1425,11 +1619,23 @@ def main() -> int:
         "events_with_live_codex": with_codex,
         "standings_overall_wc": {
             "men": [
-                {"rank": s.rank, "name": s.name, "nation": s.nation, "points": s.points}
+                {
+                    "rank": s.rank,
+                    "name": s.name,
+                    "nation": s.nation,
+                    "points": s.points,
+                    "competitorId": s.competitor_id,
+                }
                 for s in standings.get("m", [])
             ],
             "women": [
-                {"rank": s.rank, "name": s.name, "nation": s.nation, "points": s.points}
+                {
+                    "rank": s.rank,
+                    "name": s.name,
+                    "nation": s.nation,
+                    "points": s.points,
+                    "competitorId": s.competitor_id,
+                }
                 for s in standings.get("l", [])
             ],
         },

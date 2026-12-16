@@ -1,76 +1,373 @@
 {
-  "generated_utc": "2026-12-09T19:00:41.938878+00:00",
+  "generated_utc": "2026-12-16T16:08:26.399458+00:00",
   "seasons": [
     2027,
     2028
   ],
   "total_events": 124,
-  "timed_from_fis_db": 25,
-  "timed_from_fis_pdf": 74,
+  "timed_from_fis_db": 32,
+  "timed_from_fis_pdf": 67,
   "all_day_pending": 25,
-  "events_with_results": 25,
-  "events_with_live_codex": 100,
+  "events_with_results": 32,
+  "events_with_live_codex": 93,
   "standings_overall_wc": {
     "men": [
       {
         "rank": 1,
         "name": "Stephan Embacher",
         "nation": "AUT",
-        "points": 490
+        "points": 554,
+        "competitorId": "229566"
       },
       {
         "rank": 2,
-        "name": "Jan Hoerl",
+        "name": "Maximilian Ortner",
         "nation": "AUT",
-        "points": 270
+        "points": 369,
+        "competitorId": "209633"
       },
       {
         "rank": 3,
-        "name": "Maximilian Ortner",
+        "name": "Raffael Zimmermann",
         "nation": "AUT",
-        "points": 257
+        "points": 345,
+        "competitorId": "204073"
       },
       {
         "rank": 4,
-        "name": "Raffael Zimmermann",
-        "nation": "AUT",
-        "points": 240
+        "name": "Marius Lindvik",
+        "nation": "NOR",
+        "points": 323,
+        "competitorId": "174872"
       },
       {
         "rank": 5,
-        "name": "Kristoffer Eriksen Sundal",
+        "name": "Isak Andreas Langmo",
         "nation": "NOR",
-        "points": 237
+        "points": 295,
+        "competitorId": "253455"
       },
       {
         "rank": 6,
-        "name": "Anze Lanisek",
-        "nation": "SLO",
-        "points": 236
+        "name": "Ryoyu Kobayashi",
+        "nation": "JPN",
+        "points": 294,
+        "competitorId": "155620"
       },
       {
         "rank": 7,
-        "name": "Isak Andreas Langmo",
-        "nation": "NOR",
-        "points": 232
+        "name": "Anze Lanisek",
+        "nation": "SLO",
+        "points": 290,
+        "competitorId": "162711"
       },
       {
         "rank": 8,
-        "name": "Marius Lindvik",
-        "nation": "NOR",
-        "points": 223
+        "name": "Ren Nikaido",
+        "nation": "JPN",
+        "points": 288,
+        "competitorId": "194909"
       },
       {
         "rank": 9,
-        "name": "Ren Nikaido",
-        "nation": "JPN",
-        "points": 198
+        "name": "Jan Hoerl",
+        "nation": "AUT",
+        "points": 284,
+        "competitorId": "197640"
       },
       {
         "rank": 10,
+        "name": "Kristoffer Eriksen Sundal",
+        "nation": "NOR",
+        "points": 251,
+        "competitorId": "219184"
+      },
+      {
+        "rank": 11,
+        "name": "Sandro Hauswirth",
+        "nation": "SUI",
+        "points": 207,
+        "competitorId": "182595"
+      },
+      {
+        "rank": 12,
+        "name": "Clemens Aigner",
+        "nation": "AUT",
+        "points": 202,
+        "competitorId": "128447"
+      },
+      {
+        "rank": 13,
+        "name": "Daniel Tschofenig",
+        "nation": "AUT",
+        "points": 201,
+        "competitorId": "196759"
+      },
+      {
+        "rank": 14,
         "name": "Halvor Egner Granerud",
         "nation": "NOR",
-        "points": 187
+        "points": 193,
+        "competitorId": "180709"
+      },
+      {
+        "rank": 15,
+        "name": "Naoki Nakamura",
+        "nation": "JPN",
+        "points": 155,
+        "competitorId": "160506"
+      },
+      {
+        "rank": 16,
+        "name": "Gregor Deschwanden",
+        "nation": "SUI",
+        "points": 128,
+        "competitorId": "124118"
+      },
+      {
+        "rank": 17,
+        "name": "Kacper Tomasiak",
+        "nation": "POL",
+        "points": 120,
+        "competitorId": "239625"
+      },
+      {
+        "rank": 18,
+        "name": "Artti Aigro",
+        "nation": "EST",
+        "points": 115,
+        "competitorId": "181027"
+      },
+      {
+        "rank": 19,
+        "name": "Remo Imhof",
+        "nation": "SUI",
+        "points": 107,
+        "competitorId": "204197"
+      },
+      {
+        "rank": 20,
+        "name": "Domen Prevc",
+        "nation": "SLO",
+        "points": 103,
+        "competitorId": "186516"
+      },
+      {
+        "rank": 21,
+        "name": "Philipp Raimund",
+        "nation": "GER",
+        "points": 92,
+        "competitorId": "196090"
+      },
+      {
+        "rank": 22,
+        "name": "Pius Paschke",
+        "nation": "GER",
+        "points": 91,
+        "competitorId": "99976"
+      },
+      {
+        "rank": 23,
+        "name": "Antti Aalto",
+        "nation": "FIN",
+        "points": 70,
+        "competitorId": "182547"
+      },
+      {
+        "rank": 24,
+        "name": "Valentin Foubert",
+        "nation": "FRA",
+        "points": 58,
+        "competitorId": "212387"
+      },
+      {
+        "rank": 25,
+        "name": "Jason Colby",
+        "nation": "USA",
+        "points": 57,
+        "competitorId": "261496"
+      },
+      {
+        "rank": 26,
+        "name": "Kevin Bickner",
+        "nation": "USA",
+        "points": 46,
+        "competitorId": "173399"
+      },
+      {
+        "rank": 26,
+        "name": "Stefan Kraft",
+        "nation": "AUT",
+        "points": 46,
+        "competitorId": "128286"
+      },
+      {
+        "rank": 28,
+        "name": "Andreas Wellinger",
+        "nation": "GER",
+        "points": 45,
+        "competitorId": "174244"
+      },
+      {
+        "rank": 29,
+        "name": "Johann Andre Forfang",
+        "nation": "NOR",
+        "points": 44,
+        "competitorId": "147549"
+      },
+      {
+        "rank": 30,
+        "name": "Roman Koudelka",
+        "nation": "CZE",
+        "points": 42,
+        "competitorId": "104161"
+      },
+      {
+        "rank": 30,
+        "name": "Timi Zajc",
+        "nation": "SLO",
+        "points": 42,
+        "competitorId": "188590"
+      },
+      {
+        "rank": 32,
+        "name": "Henry Loher",
+        "nation": "USA",
+        "points": 41,
+        "competitorId": "280175"
+      },
+      {
+        "rank": 32,
+        "name": "Vladimir Zografski",
+        "nation": "BUL",
+        "points": 41,
+        "competitorId": "111930"
+      },
+      {
+        "rank": 34,
+        "name": "Danil Vassilyev",
+        "nation": "KAZ",
+        "points": 36,
+        "competitorId": "213180"
+      },
+      {
+        "rank": 34,
+        "name": "Pawel Wasek",
+        "nation": "POL",
+        "points": 36,
+        "competitorId": "182407"
+      },
+      {
+        "rank": 36,
+        "name": "Yukiya Sato",
+        "nation": "JPN",
+        "points": 30,
+        "competitorId": "149215"
+      },
+      {
+        "rank": 36,
+        "name": "Tate Frantz",
+        "nation": "USA",
+        "points": 30,
+        "competitorId": "274243"
+      },
+      {
+        "rank": 38,
+        "name": "Kaimar Vagul",
+        "nation": "EST",
+        "points": 13,
+        "competitorId": "238368"
+      },
+      {
+        "rank": 39,
+        "name": "Ilya Mizernykh",
+        "nation": "KAZ",
+        "points": 11,
+        "competitorId": "239926"
+      },
+      {
+        "rank": 40,
+        "name": "Rok Oblak",
+        "nation": "SLO",
+        "points": 10,
+        "competitorId": "201761"
+      },
+      {
+        "rank": 40,
+        "name": "Kasperi Valto",
+        "nation": "FIN",
+        "points": 10,
+        "competitorId": "212624"
+      },
+      {
+        "rank": 42,
+        "name": "Luca Roth",
+        "nation": "GER",
+        "points": 9,
+        "competitorId": "188723"
+      },
+      {
+        "rank": 43,
+        "name": "Killian Peier",
+        "nation": "SUI",
+        "points": 8,
+        "competitorId": "153777"
+      },
+      {
+        "rank": 44,
+        "name": "Adrian Thon Gundersrud",
+        "nation": "NOR",
+        "points": 7,
+        "competitorId": "227859"
+      },
+      {
+        "rank": 45,
+        "name": "Klemens Joniak",
+        "nation": "POL",
+        "points": 4,
+        "competitorId": "229687"
+      },
+      {
+        "rank": 46,
+        "name": "Niko Kytosaho",
+        "nation": "FIN",
+        "points": 3,
+        "competitorId": "180889"
+      },
+      {
+        "rank": 46,
+        "name": "Karl Geiger",
+        "nation": "GER",
+        "points": 3,
+        "competitorId": "128621"
+      },
+      {
+        "rank": 46,
+        "name": "Aleksander Zniszczol",
+        "nation": "POL",
+        "points": 3,
+        "competitorId": "128281"
+      },
+      {
+        "rank": 49,
+        "name": "Maciej Kot",
+        "nation": "POL",
+        "points": 2,
+        "competitorId": "118113"
+      },
+      {
+        "rank": 49,
+        "name": "Eetu Nousiainen",
+        "nation": "FIN",
+        "points": 2,
+        "competitorId": "196315"
+      },
+      {
+        "rank": 51,
+        "name": "Yuto Nakamura",
+        "nation": "JPN",
+        "points": 1,
+        "competitorId": "237825"
       }
     ],
     "women": [
@@ -78,61 +375,309 @@
         "rank": 1,
         "name": "Nika Prevc",
         "nation": "SLO",
-        "points": 380
+        "points": 580,
+        "competitorId": "222153"
       },
       {
         "rank": 2,
         "name": "Ingvild Synnoeve Midtskogen",
         "nation": "NOR",
-        "points": 341
+        "points": 457,
+        "competitorId": "270906"
       },
       {
         "rank": 3,
         "name": "Anna Odine Stroem",
         "nation": "NOR",
-        "points": 314
+        "points": 356,
+        "competitorId": "180411"
       },
       {
         "rank": 4,
         "name": "Eirin Maria Kvandal",
         "nation": "NOR",
-        "points": 285
+        "points": 346,
+        "competitorId": "227274"
       },
       {
         "rank": 5,
         "name": "Lisa Fettner",
         "nation": "AUT",
-        "points": 276
+        "points": 313,
+        "competitorId": "189072"
       },
       {
         "rank": 6,
         "name": "Gyda Westvold Hansen",
         "nation": "NOR",
-        "points": 230
+        "points": 288,
+        "competitorId": "234928"
       },
       {
         "rank": 7,
-        "name": "Nika Vodan",
-        "nation": "SLO",
-        "points": 212
+        "name": "Yuki Ito",
+        "nation": "JPN",
+        "points": 279,
+        "competitorId": "134975"
       },
       {
         "rank": 8,
         "name": "Agnes Reisch",
         "nation": "GER",
-        "points": 195
+        "points": 261,
+        "competitorId": "183861"
       },
       {
-        "rank": 9,
-        "name": "Frida Westman",
-        "nation": "SWE",
-        "points": 187
+        "rank": 8,
+        "name": "Nozomi Maruyama",
+        "nation": "JPN",
+        "points": 261,
+        "competitorId": "174083"
       },
       {
         "rank": 10,
+        "name": "Nika Vodan",
+        "nation": "SLO",
+        "points": 255,
+        "competitorId": "185807"
+      },
+      {
+        "rank": 11,
+        "name": "Frida Westman",
+        "nation": "SWE",
+        "points": 236,
+        "competitorId": "201394"
+      },
+      {
+        "rank": 12,
+        "name": "Abigail Strate",
+        "nation": "CAN",
+        "points": 230,
+        "competitorId": "203125"
+      },
+      {
+        "rank": 13,
         "name": "Heidi Dyhre Traaserud",
         "nation": "NOR",
-        "points": 173
+        "points": 197,
+        "competitorId": "223150"
+      },
+      {
+        "rank": 14,
+        "name": "Ping Zeng",
+        "nation": "CHN",
+        "points": 190,
+        "competitorId": "237730"
+      },
+      {
+        "rank": 15,
+        "name": "Josephine Pagnier",
+        "nation": "FRA",
+        "points": 166,
+        "competitorId": "188722"
+      },
+      {
+        "rank": 16,
+        "name": "Selina Freitag",
+        "nation": "GER",
+        "points": 134,
+        "competitorId": "196441"
+      },
+      {
+        "rank": 17,
+        "name": "Luisa Goerlich",
+        "nation": "GER",
+        "points": 120,
+        "competitorId": "173114"
+      },
+      {
+        "rank": 18,
+        "name": "Anna Twardosz",
+        "nation": "POL",
+        "points": 110,
+        "competitorId": "190207"
+      },
+      {
+        "rank": 19,
+        "name": "Jenny Rautionaho",
+        "nation": "FIN",
+        "points": 92,
+        "competitorId": "161100"
+      },
+      {
+        "rank": 20,
+        "name": "Sofia Mattila",
+        "nation": "FIN",
+        "points": 90,
+        "competitorId": "261708"
+      },
+      {
+        "rank": 21,
+        "name": "Hannah Wiegele",
+        "nation": "AUT",
+        "points": 80,
+        "competitorId": "226380"
+      },
+      {
+        "rank": 22,
+        "name": "Yuka Seto",
+        "nation": "JPN",
+        "points": 75,
+        "competitorId": "159620"
+      },
+      {
+        "rank": 23,
+        "name": "Sara Takanashi",
+        "nation": "JPN",
+        "points": 70,
+        "competitorId": "153102"
+      },
+      {
+        "rank": 24,
+        "name": "Jessica Malsiner",
+        "nation": "ITA",
+        "points": 68,
+        "competitorId": "201632"
+      },
+      {
+        "rank": 24,
+        "name": "Ringo Miyajima",
+        "nation": "JPN",
+        "points": 68,
+        "competitorId": "228988"
+      },
+      {
+        "rank": 26,
+        "name": "Alexandria Loutitt",
+        "nation": "CAN",
+        "points": 58,
+        "competitorId": "245487"
+      },
+      {
+        "rank": 27,
+        "name": "Maja Kovacic",
+        "nation": "SLO",
+        "points": 57,
+        "competitorId": "254748"
+      },
+      {
+        "rank": 28,
+        "name": "Julia Muehlbacher",
+        "nation": "AUT",
+        "points": 51,
+        "competitorId": "212446"
+      },
+      {
+        "rank": 29,
+        "name": "Anna-Fay Scharfenberg",
+        "nation": "GER",
+        "points": 42,
+        "competitorId": "262120"
+      },
+      {
+        "rank": 30,
+        "name": "Taja Bodlaj",
+        "nation": "SLO",
+        "points": 34,
+        "competitorId": "251757"
+      },
+      {
+        "rank": 31,
+        "name": "Katra Komar",
+        "nation": "SLO",
+        "points": 33,
+        "competitorId": "197320"
+      },
+      {
+        "rank": 32,
+        "name": "Bing Dong",
+        "nation": "CHN",
+        "points": 25,
+        "competitorId": "172150"
+      },
+      {
+        "rank": 32,
+        "name": "Kjersti Graesli",
+        "nation": "NOR",
+        "points": 25,
+        "competitorId": "270907"
+      },
+      {
+        "rank": 34,
+        "name": "Juliane Seyfarth",
+        "nation": "GER",
+        "points": 23,
+        "competitorId": "97562"
+      },
+      {
+        "rank": 34,
+        "name": "Sina Arnet",
+        "nation": "SUI",
+        "points": 23,
+        "competitorId": "227480"
+      },
+      {
+        "rank": 36,
+        "name": "Oosa Thure",
+        "nation": "FIN",
+        "points": 18,
+        "competitorId": "276236"
+      },
+      {
+        "rank": 37,
+        "name": "Kira Maria Kapustikova",
+        "nation": "SVK",
+        "points": 9,
+        "competitorId": "261055"
+      },
+      {
+        "rank": 37,
+        "name": "Alvine Holz",
+        "nation": "GER",
+        "points": 9,
+        "competitorId": "262118"
+      },
+      {
+        "rank": 39,
+        "name": "Thea Minyan Bjoerseth",
+        "nation": "NOR",
+        "points": 7,
+        "competitorId": "236278"
+      },
+      {
+        "rank": 40,
+        "name": "Nicole Maurer",
+        "nation": "CAN",
+        "points": 6,
+        "competitorId": "203127"
+      },
+      {
+        "rank": 40,
+        "name": "Mia Ingolic",
+        "nation": "SLO",
+        "points": 6,
+        "competitorId": "262220"
+      },
+      {
+        "rank": 42,
+        "name": "Josie Johnson",
+        "nation": "USA",
+        "points": 3,
+        "competitorId": "258828"
+      },
+      {
+        "rank": 43,
+        "name": "Klara Ulrichova",
+        "nation": "CZE",
+        "points": 2,
+        "competitorId": "211536"
+      },
+      {
+        "rank": 44,
+        "name": "Ajda Kosnjek",
+        "nation": "SLO",
+        "points": 1,
+        "competitorId": "262527"
       }
     ]
   },
@@ -539,7 +1084,7 @@
     },
     {
       "race_id": "7824",
-      "codex": "0019",
+      "codex": null,
       "category": "WC",
       "place": "Titisee-Neustadt",
       "country": "GER",
@@ -551,11 +1096,11 @@
       "is_team": false,
       "cancelled": false,
       "hill_info": null,
-      "has_results": false
+      "has_results": true
     },
     {
       "race_id": "7808",
-      "codex": "0321",
+      "codex": null,
       "category": "WC",
       "place": "Titisee-Neustadt",
       "country": "GER",
@@ -567,11 +1112,11 @@
       "is_team": true,
       "cancelled": false,
       "hill_info": null,
-      "has_results": false
+      "has_results": true
     },
     {
       "race_id": "7809",
-      "codex": "0009",
+      "codex": null,
       "category": "WC",
       "place": "Titisee-Neustadt",
       "country": "GER",
@@ -583,11 +1128,11 @@
       "is_team": false,
       "cancelled": false,
       "hill_info": null,
-      "has_results": false
+      "has_results": true
     },
     {
       "race_id": "7825",
-      "codex": "0020",
+      "codex": null,
       "category": "WC",
       "place": "Titisee-Neustadt",
       "country": "GER",
@@ -599,11 +1144,11 @@
       "is_team": false,
       "cancelled": false,
       "hill_info": null,
-      "has_results": false
+      "has_results": true
     },
     {
       "race_id": "7810",
-      "codex": "0010",
+      "codex": null,
       "category": "WC",
       "place": "Titisee-Neustadt",
       "country": "GER",
@@ -615,11 +1160,11 @@
       "is_team": false,
       "cancelled": false,
       "hill_info": null,
-      "has_results": false
+      "has_results": true
     },
     {
       "race_id": "7826",
-      "codex": "0021",
+      "codex": null,
       "category": "WC",
       "place": "Titisee-Neustadt",
       "country": "GER",
@@ -631,11 +1176,11 @@
       "is_team": false,
       "cancelled": false,
       "hill_info": null,
-      "has_results": false
+      "has_results": true
     },
     {
       "race_id": "7811",
-      "codex": "0011",
+      "codex": null,
       "category": "WC",
       "place": "Titisee-Neustadt",
       "country": "GER",
@@ -647,7 +1192,7 @@
       "is_team": false,
       "cancelled": false,
       "hill_info": null,
-      "has_results": false
+      "has_results": true
     },
     {
       "race_id": "7812",
