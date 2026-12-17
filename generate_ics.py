@@ -764,6 +764,25 @@ def fetch_cup_standings(
             if val:
                 avail_discs.add(val)
 
+    # FIS fällt bei fehlender Saison/Wertung still auf eine andere Saison oder Gesamt-WC zurück!
+    # Deshalb die tatsächlich ausgewählten <select>-Optionen prüfen.
+    def _selected_val(select_name: str) -> Optional[str]:
+        sel = soup.find("select", attrs={"name": select_name})
+        if not sel:
+            return None
+        opt = sel.find("option", attrs={"selected": True})
+        return str(opt.get("value", "")).strip() if opt else None
+
+    sel_season = _selected_val("seasoncode")
+    sel_cup = _selected_val("cupcode")
+    sel_disc = _selected_val("disciplinecode")
+    if sel_season and sel_season != str(season):
+        return [], avail_discs
+    if sel_cup and sel_cup.upper() != cup_code.upper():
+        return [], avail_discs
+    if discipline_code != "ALL" and sel_disc and sel_disc.upper() != discipline_code.upper():
+        return [], avail_discs
+
     is_nations = cup_code.startswith("NC-")
     return _parse_cup_standings_rows(soup, is_nations=is_nations), avail_discs
 
