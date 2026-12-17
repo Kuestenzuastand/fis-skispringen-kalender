@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-17T17:37:26.354457+00:00",
+  "generated_utc": "2026-12-17T18:53:23.481273+00:00",
   "seasons": [
     2027,
     2028
@@ -9,7 +9,7 @@
   "timed_from_fis_pdf": 61,
   "all_day_pending": 25,
   "events_with_results": 32,
-  "events_with_live_codex": 92,
+  "events_with_live_codex": 91,
   "standings_overall_wc": {
     "men": [
       {
@@ -1212,7 +1212,7 @@
     },
     {
       "race_id": "7813",
-      "codex": "0323",
+      "codex": null,
       "category": "WC",
       "place": "Engelberg",
       "country": "SUI",
