@@ -1010,6 +1010,87 @@ def fetch_athlete_career_profile(competitor_id: str, now_utc: dt.datetime) -> Op
     }
 
 
+def build_championship_medals_json(
+    athletes_dir: Path,
+    out_file: Path,
+    now_utc: dt.datetime,
+) -> int:
+    """Aggregiert alle WM-, Skiflug-WM- & Olympia-Podestplätze (1.–3.) aus den gespeicherten Athleten-Profilen."""
+    cat_labels = {
+        "OWG": "Olympische Winterspiele",
+        "WSC": "Nordische Ski-WM",
+        "SFWC": "Skiflug-WM",
+    }
+    events_map: dict[str, dict] = {}
+    if not athletes_dir.exists():
+        return 0
+
+    for p in athletes_dir.glob("*.json"):
+        try:
+            prof = json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        cid = str(prof.get("competitorId", p.stem))
+        name = str(prof.get("name", ""))
+        nation = str(prof.get("nation", "")).upper()
+        for r in prof.get("results", []):
+            cat = str(r.get("categoryCode", "")).upper()
+            pos = r.get("position")
+            if cat not in cat_labels or pos not in (1, 2, 3):
+                continue
+            if r.get("isQualification"):
+                continue
+            rid = str(r.get("raceId", ""))
+            if not rid:
+                continue
+            ev = events_map.get(rid)
+            if not ev:
+                ev = {
+                    "raceId": rid,
+                    "date": r.get("date", ""),
+                    "season": r.get("season", ""),
+                    "categoryCode": cat,
+                    "categoryLabel": cat_labels[cat],
+                    "place": r.get("place", ""),
+                    "country": r.get("country", ""),
+                    "discipline": r.get("discipline", "Individual"),
+                    "fisUrl": r.get("fisUrl", ""),
+                    "gold": [],
+                    "silver": [],
+                    "bronze": [],
+                }
+                events_map[rid] = ev
+            slot = "gold" if pos == 1 else "silver" if pos == 2 else "bronze"
+            if not any(x["competitorId"] == cid for x in ev[slot]):
+                ev[slot].append({"name": name, "nation": nation, "competitorId": cid})
+
+    events = sorted(events_map.values(), key=lambda e: (e["date"], e["raceId"]), reverse=True)
+
+    # Medaillenspiegel nach Nation (bei Team-Events zählt jede Nation pro Event-Slot 1x)
+    nation_counts: dict[str, dict] = {}
+    for ev in events:
+        for slot in ("gold", "silver", "bronze"):
+            seen_nats = {m["nation"] for m in ev[slot] if m["nation"]}
+            for nat in seen_nats:
+                row = nation_counts.setdefault(nat, {"nation": nat, "gold": 0, "silver": 0, "bronze": 0, "total": 0})
+                row[slot] += 1
+                row["total"] += 1
+
+    nation_table = sorted(
+        nation_counts.values(),
+        key=lambda x: (-x["gold"], -x["silver"], -x["bronze"], x["nation"]),
+    )
+
+    payload = {
+        "events": events,
+        "nationTable": nation_table,
+        "generatedAt": now_utc.isoformat(),
+    }
+    out_file.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    log.info("Großereignis-Medaillenspiegel gespeichert: %d Events, %d Nationen -> %s", len(events), len(nation_table), out_file)
+    return len(events)
+
+
 def sync_athlete_careers(
     standings: dict[str, list[StandingEntry]],
     athletes_dir: Path,
@@ -1680,6 +1761,7 @@ def main() -> int:
     standings = enrich_results_and_standings(races, seasons[0], now_utc.date())
     sync_multi_season_standings(seasons[0], out_dir / "standings", now_utc, history_years=10)
     sync_athlete_careers(standings, out_dir / "athletes", now_utc)
+    build_championship_medals_json(out_dir / "athletes", out_dir / "medals.json", now_utc)
 
     with_db = sum(1 for r in races if r.time_source == "fis-db")
     with_pdf = sum(1 for r in races if r.time_source == "fis-pdf")
