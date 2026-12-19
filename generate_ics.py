@@ -621,13 +621,28 @@ def parse_event_page(event_id: str, season: int, default_category: str) -> list[
     return races
 
 
+def extract_codex_from_html(page: str) -> Optional[str]:
+    m = re.search(r'competitionCodex["\']?\s*:\s*["\']?(\d{1,4})', page, re.I)
+    if m:
+        return m.group(1).zfill(4)
+    m = re.search(r"\bCODEX\b[^0-9]{1,20}(\d{3,4})\b", page, re.I)
+    if m:
+        return m.group(1).zfill(4)
+    return None
+
+
 def fetch_race_results_top10(race: RaceEvent) -> list[ResultEntry]:
-    """Liest die offiziellen Top-10-Ergebnisse eines abgeschlossenen Springens."""
+    """Liest die offiziellen Top-10-Ergebnisse eines abgeschlossenen Springens (und rettet ggf. den FIS-Codex)."""
     try:
         page = fetch_text(race.result_url)
     except Exception as exc:
         log.warning("Ergebnisse für Race %s nicht abrufbar: %s", race.race_id, exc)
         return []
+
+    if not race.codex:
+        found_codex = extract_codex_from_html(page)
+        if found_codex:
+            race.codex = found_codex
 
     soup = BeautifulSoup(page, "html.parser")
     rows = soup.select("#events-info-results a.table-row")
@@ -1777,7 +1792,38 @@ def main() -> int:
         log.error("Keine Termine von fis-ski.com geladen – breche ab, um bestehende ICS-Dateien nicht zu leeren.")
         return 1
 
+    # Bereits bekannte Codices aus früherem status.json bewahren (FIS blendet den Codex auf event-details.html oft aus, sobald das Event läuft/beendet ist)
+    prev_status_path = out_dir / "status.json"
+    if prev_status_path.exists():
+        try:
+            prev_data = json.loads(prev_status_path.read_text(encoding="utf-8"))
+            prev_codex = {
+                str(item.get("race_id")): str(item.get("codex")).zfill(4)
+                for item in prev_data.get("schedule", [])
+                if item.get("race_id") and item.get("codex")
+            }
+            for r in races:
+                if not r.codex and r.race_id in prev_codex:
+                    r.codex = prev_codex[r.race_id]
+        except Exception:
+            pass
+
     standings = enrich_results_and_standings(races, seasons[0], now_utc.date())
+
+    # Für anstehende/heutige Termine (±3 Tage) ohne Codex diesen gezielt aus der FIS-Race-Seite nachladen
+    missing_near = [
+        r for r in races
+        if not r.codex and not r.cancelled and abs((r.race_date - now_utc.date()).days) <= 3
+    ]
+    if missing_near:
+        log.info("Löse fehlende FIS-Codices für %d nahe Termine auf...", len(missing_near))
+        def _resolve_one(r: RaceEvent) -> None:
+            try:
+                r.codex = extract_codex_from_html(fetch_text(r.result_url))
+            except Exception:
+                pass
+        with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+            list(pool.map(_resolve_one, missing_near))
     sync_multi_season_standings(seasons[0], out_dir / "standings", now_utc, history_years=10)
     sync_athlete_careers(standings, out_dir / "athletes", now_utc)
     build_championship_medals_json(out_dir / "athletes", out_dir / "medals.json", now_utc)

@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-19T05:15:53.517196+00:00",
+  "generated_utc": "2026-12-19T13:28:09.553295+00:00",
   "seasons": [
     2027,
     2028
@@ -9,7 +9,7 @@
   "timed_from_fis_pdf": 61,
   "all_day_pending": 25,
   "events_with_results": 36,
-  "events_with_live_codex": 89,
+  "events_with_live_codex": 124,
   "standings_overall_wc": {
     "men": [
       {
@@ -684,7 +684,7 @@
   "schedule": [
     {
       "race_id": "7798",
-      "codex": null,
+      "codex": "0004",
       "category": "WC",
       "place": "Lillehammer",
       "country": "NOR",
@@ -700,7 +700,7 @@
     },
     {
       "race_id": "7796",
-      "codex": null,
+      "codex": "0002",
       "category": "WC",
       "place": "Lillehammer",
       "country": "NOR",
@@ -716,7 +716,7 @@
     },
     {
       "race_id": "7794",
-      "codex": null,
+      "codex": "0315",
       "category": "WC",
       "place": "Lillehammer",
       "country": "NOR",
@@ -732,7 +732,7 @@
     },
     {
       "race_id": "7799",
-      "codex": null,
+      "codex": "0005",
       "category": "WC",
       "place": "Lillehammer",
       "country": "NOR",
@@ -748,7 +748,7 @@
     },
     {
       "race_id": "7795",
-      "codex": null,
+      "codex": "0001",
       "category": "WC",
       "place": "Lillehammer",
       "country": "NOR",
@@ -764,7 +764,7 @@
     },
     {
       "race_id": "8011",
-      "codex": null,
+      "codex": "0076",
       "category": "WC",
       "place": "Lillehammer",
       "country": "NOR",
@@ -780,7 +780,7 @@
     },
     {
       "race_id": "7800",
-      "codex": null,
+      "codex": "0006",
       "category": "WC",
       "place": "Lillehammer",
       "country": "NOR",
@@ -796,7 +796,7 @@
     },
     {
       "race_id": "8010",
-      "codex": null,
+      "codex": "0075",
       "category": "WC",
       "place": "Lillehammer",
       "country": "NOR",
@@ -812,7 +812,7 @@
     },
     {
       "race_id": "7797",
-      "codex": null,
+      "codex": "0003",
       "category": "WC",
       "place": "Lillehammer",
       "country": "NOR",
@@ -828,7 +828,7 @@
     },
     {
       "race_id": "7801",
-      "codex": null,
+      "codex": "0316",
       "category": "WC",
       "place": "Ruka",
       "country": "FIN",
@@ -860,7 +860,7 @@
     },
     {
       "race_id": "7819",
-      "codex": null,
+      "codex": "0326",
       "category": "WC",
       "place": "Hinzenbach",
       "country": "AUT",
@@ -876,7 +876,7 @@
     },
     {
       "race_id": "7802",
-      "codex": null,
+      "codex": "0317",
       "category": "WC",
       "place": "Ruka",
       "country": "FIN",
@@ -892,7 +892,7 @@
     },
     {
       "race_id": "8045",
-      "codex": null,
+      "codex": "0084",
       "category": "WC",
       "place": "Hinzenbach",
       "country": "AUT",
@@ -908,7 +908,7 @@
     },
     {
       "race_id": "7820",
-      "codex": null,
+      "codex": "0015",
       "category": "WC",
       "place": "Hinzenbach",
       "country": "AUT",
@@ -924,7 +924,7 @@
     },
     {
       "race_id": "8044",
-      "codex": null,
+      "codex": "0083",
       "category": "WC",
       "place": "Ruka",
       "country": "FIN",
@@ -940,7 +940,7 @@
     },
     {
       "race_id": "7803",
-      "codex": null,
+      "codex": "0007",
       "category": "WC",
       "place": "Ruka",
       "country": "FIN",
@@ -956,7 +956,7 @@
     },
     {
       "race_id": "7821",
-      "codex": null,
+      "codex": "0016",
       "category": "WC",
       "place": "Wisla",
       "country": "POL",
@@ -972,7 +972,7 @@
     },
     {
       "race_id": "7822",
-      "codex": null,
+      "codex": "0017",
       "category": "WC",
       "place": "Wisla",
       "country": "POL",
@@ -988,7 +988,7 @@
     },
     {
       "race_id": "7804",
-      "codex": null,
+      "codex": "0318",
       "category": "WC",
       "place": "Wisla",
       "country": "POL",
@@ -1004,7 +1004,7 @@
     },
     {
       "race_id": "8014",
-      "codex": null,
+      "codex": "0079",
       "category": "WC",
       "place": "Wisla",
       "country": "POL",
@@ -1020,7 +1020,7 @@
     },
     {
       "race_id": "7823",
-      "codex": null,
+      "codex": "0018",
       "category": "WC",
       "place": "Wisla",
       "country": "POL",
@@ -1036,7 +1036,7 @@
     },
     {
       "race_id": "7805",
-      "codex": null,
+      "codex": "0319",
       "category": "WC",
       "place": "Wisla",
       "country": "POL",
@@ -1052,7 +1052,7 @@
     },
     {
       "race_id": "8015",
-      "codex": null,
+      "codex": "0080",
       "category": "WC",
       "place": "Wisla",
       "country": "POL",
@@ -1068,7 +1068,7 @@
     },
     {
       "race_id": "7806",
-      "codex": null,
+      "codex": "0008",
       "category": "WC",
       "place": "Wisla",
       "country": "POL",
@@ -1084,7 +1084,7 @@
     },
     {
       "race_id": "7824",
-      "codex": null,
+      "codex": "0019",
       "category": "WC",
       "place": "Titisee-Neustadt",
       "country": "GER",
@@ -1100,7 +1100,7 @@
     },
     {
       "race_id": "7808",
-      "codex": null,
+      "codex": "0321",
       "category": "WC",
       "place": "Titisee-Neustadt",
       "country": "GER",
@@ -1116,7 +1116,7 @@
     },
     {
       "race_id": "7809",
-      "codex": null,
+      "codex": "0009",
       "category": "WC",
       "place": "Titisee-Neustadt",
       "country": "GER",
@@ -1132,7 +1132,7 @@
     },
     {
       "race_id": "7825",
-      "codex": null,
+      "codex": "0020",
       "category": "WC",
       "place": "Titisee-Neustadt",
       "country": "GER",
@@ -1148,7 +1148,7 @@
     },
     {
       "race_id": "7810",
-      "codex": null,
+      "codex": "0010",
       "category": "WC",
       "place": "Titisee-Neustadt",
       "country": "GER",
@@ -1164,7 +1164,7 @@
     },
     {
       "race_id": "7826",
-      "codex": null,
+      "codex": "0021",
       "category": "WC",
       "place": "Titisee-Neustadt",
       "country": "GER",
@@ -1180,7 +1180,7 @@
     },
     {
       "race_id": "7811",
-      "codex": null,
+      "codex": "0011",
       "category": "WC",
       "place": "Titisee-Neustadt",
       "country": "GER",
@@ -1196,7 +1196,7 @@
     },
     {
       "race_id": "7812",
-      "codex": null,
+      "codex": "0322",
       "category": "WC",
       "place": "Engelberg",
       "country": "SUI",
@@ -1212,7 +1212,7 @@
     },
     {
       "race_id": "7813",
-      "codex": null,
+      "codex": "0323",
       "category": "WC",
       "place": "Engelberg",
       "country": "SUI",
@@ -1228,7 +1228,7 @@
     },
     {
       "race_id": "7814",
-      "codex": null,
+      "codex": "0324",
       "category": "WC",
       "place": "Engelberg",
       "country": "SUI",
@@ -1244,7 +1244,7 @@
     },
     {
       "race_id": "7815",
-      "codex": null,
+      "codex": "0012",
       "category": "WC",
       "place": "Engelberg",
       "country": "SUI",
