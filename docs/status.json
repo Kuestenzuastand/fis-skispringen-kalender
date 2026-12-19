@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-18T17:16:14.452174+00:00",
+  "generated_utc": "2026-12-19T05:15:53.517196+00:00",
   "seasons": [
     2027,
     2028
@@ -8,8 +8,8 @@
   "timed_from_fis_db": 38,
   "timed_from_fis_pdf": 61,
   "all_day_pending": 25,
-  "events_with_results": 34,
-  "events_with_live_codex": 91,
+  "events_with_results": 36,
+  "events_with_live_codex": 89,
   "standings_overall_wc": {
     "men": [
       {
@@ -1228,7 +1228,7 @@
     },
     {
       "race_id": "7814",
-      "codex": "0324",
+      "codex": null,
       "category": "WC",
       "place": "Engelberg",
       "country": "SUI",
@@ -1240,11 +1240,11 @@
       "is_team": false,
       "cancelled": false,
       "hill_info": null,
-      "has_results": false
+      "has_results": true
     },
     {
       "race_id": "7815",
-      "codex": "0012",
+      "codex": null,
       "category": "WC",
       "place": "Engelberg",
       "country": "SUI",
@@ -1256,7 +1256,7 @@
       "is_team": false,
       "cancelled": false,
       "hill_info": null,
-      "has_results": false
+      "has_results": true
     },
     {
       "race_id": "8047",
