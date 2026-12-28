@@ -10,7 +10,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:fis-jp-race-7794@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20261120T150000Z
 DTEND:20261120T171500Z
 SUMMARY:🎿 WC Mixed: Lillehammer – Mixed-Team (Großschanze)
@@ -34,7 +34,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7799@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20261121T133500Z
 DTEND:20261121T153500Z
 SUMMARY:🎿 WC Damen: Lillehammer – Einzel (Großschanze)
@@ -62,7 +62,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7795@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20261121T155000Z
 DTEND:20261121T175000Z
 SUMMARY:🎿 WC Herren: Lillehammer – Einzel (Großschanze)
@@ -90,7 +90,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7800@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20261122T110000Z
 DTEND:20261122T130000Z
 SUMMARY:🎿 WC Damen: Lillehammer – Einzel (Großschanze)
@@ -118,7 +118,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7797@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20261122T150000Z
 DTEND:20261122T170000Z
 SUMMARY:🎿 WC Herren: Lillehammer – Einzel (Großschanze)
@@ -146,7 +146,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7819@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20261128T123000Z
 DTEND:20261128T143000Z
 SUMMARY:🎿 WC Damen: Hinzenbach – Einzel (Normalschanze)
@@ -173,7 +173,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7802@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20261128T153000Z
 DTEND:20261128T173000Z
 SUMMARY:🎿 WC Herren: Ruka – Einzel (Großschanze)
@@ -201,7 +201,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7820@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20261129T091500Z
 DTEND:20261129T111500Z
 SUMMARY:🎿 WC Damen: Hinzenbach – Einzel (Normalschanze)
@@ -229,7 +229,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7803@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20261129T132000Z
 DTEND:20261129T152000Z
 SUMMARY:🎿 WC Herren: Ruka – Einzel (Großschanze)
@@ -257,7 +257,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7822@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20261204T144500Z
 DTEND:20261204T164500Z
 SUMMARY:🎿 WC Damen: Wisla – Einzel (Großschanze)
@@ -285,7 +285,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7823@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20261205T114500Z
 DTEND:20261205T134500Z
 SUMMARY:🎿 WC Damen: Wisla – Einzel (Großschanze)
@@ -313,7 +313,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7805@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20261205T150000Z
 DTEND:20261205T170000Z
 SUMMARY:🎿 WC Herren: Wisla – Einzel (Großschanze)
@@ -341,7 +341,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7806@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20261206T144000Z
 DTEND:20261206T164000Z
 SUMMARY:🎿 WC Herren: Wisla – Einzel (Großschanze)
@@ -369,7 +369,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7808@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20261211T151000Z
 DTEND:20261211T172500Z
 SUMMARY:🎿 WC Herren: Titisee-Neustadt – Team (Großschanze)
@@ -393,7 +393,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7825@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20261212T120000Z
 DTEND:20261212T140000Z
 SUMMARY:🎿 WC Damen: Titisee-Neustadt – Einzel (Großschanze)
@@ -421,7 +421,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7810@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20261212T144000Z
 DTEND:20261212T164000Z
 SUMMARY:🎿 WC Herren: Titisee-Neustadt – Einzel (Großschanze)
@@ -449,7 +449,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7826@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20261213T120000Z
 DTEND:20261213T140000Z
 SUMMARY:🎿 WC Damen: Titisee-Neustadt – Einzel (Großschanze)
@@ -477,7 +477,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7811@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20261213T143000Z
 DTEND:20261213T163000Z
 SUMMARY:🎿 WC Herren: Titisee-Neustadt – Einzel (Großschanze)
@@ -505,7 +505,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7814@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20261219T121500Z
 DTEND:20261219T141500Z
 SUMMARY:🎿 WC Damen: Engelberg – Einzel (Großschanze)
@@ -533,7 +533,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7815@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20261219T150000Z
 DTEND:20261219T170000Z
 SUMMARY:🎿 WC Herren: Engelberg – Einzel (Großschanze)
@@ -561,7 +561,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7817@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20261220T123000Z
 DTEND:20261220T143000Z
 SUMMARY:🎿 WC Damen: Engelberg – Einzel (Großschanze)
@@ -575,17 +575,11 @@ DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Einzel (Gro
  \n6. Nika Vodan (SLO) · 129.5m / 139.0m · 257.1 Pkt.\n7. Agnes Reisch (G
  ER) · 129.0m / 136.0m · 250.4 Pkt.\n8. Gyda Westvold Hansen (NOR) · 129
  .0m / 136.5m · 248.2 Pkt.\n9. Abigail Strate (CAN) · 129.0m / 134.0m · 
- 243.7 Pkt.\n10. Sara Takanashi (JPN) · 131.0m / 130.5m · 243.5 Pkt.\n\n
- 🏆 Aktueller Gesamtweltcup Damen (Top 10):\n1. Nika Prevc (SLO) – 720 
- Pkt.\n2. Ingvild Synnoeve Midtskogen (NOR) – 482 Pkt.\n3. Eirin Maria Kv
- andal (NOR) – 441 Pkt.\n4. Yuki Ito (JPN) – 429 Pkt.\n5. Nozomi Maruya
- ma (JPN) – 421 Pkt.\n6. Anna Odine Stroem (NOR) – 383 Pkt.\n7. Agnes R
- eisch (GER) – 377 Pkt.\n8. Lisa Fettner (AUT) – 355 Pkt.\n9. Gyda West
- vold Hansen (NOR) – 349 Pkt.\n10. Nika Vodan (SLO) – 335 Pkt.\n\nStart
- liste & Ergebnisse: https://www.fis-ski.com/DB/general/results.html?season
- code=2027&sectorcode=JP&raceid=7817\nFIS Event-Übersicht: https://www.fis
- -ski.com/DB/general/event-details.html?sectorcode=JP&eventid=63028&seasonc
- ode=2027
+ 243.7 Pkt.\n10. Sara Takanashi (JPN) · 131.0m / 130.5m · 243.5 Pkt.\n\nS
+ tartliste & Ergebnisse: https://www.fis-ski.com/DB/general/results.html?se
+ asoncode=2027&sectorcode=JP&raceid=7817\nFIS Event-Übersicht: https://www
+ .fis-ski.com/DB/general/event-details.html?sectorcode=JP&eventid=63028&sea
+ soncode=2027
 LOCATION:Engelberg\, SUI
 URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
  ode=JP&raceid=7817
@@ -595,7 +589,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7816@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20261220T150000Z
 DTEND:20261220T170000Z
 SUMMARY:🎿 WC Herren: Engelberg – Einzel (Großschanze)
@@ -629,32 +623,41 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7829@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20261228T141500Z
 DTEND:20261228T161500Z
 SUMMARY:🎿 WC Damen: Oberstdorf – Einzel (Großschanze)
 DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Einzel (Gro
  ßschanze) (Damen)\nOrt: Oberstdorf (GER)\nStartzeit (Ortszeit): 15:15 (Eu
- rope/Berlin) [Quelle: FIS Datenbank]\n\n🔴 FIS Live-Ticker: https://live
- .fis-ski.com/jp-0329/results-pda.htm\n\n🏆 Aktueller Gesamtweltcup Damen
-  (Top 10):\n1. Nika Prevc (SLO) – 720 Pkt.\n2. Ingvild Synnoeve Midtskog
- en (NOR) – 482 Pkt.\n3. Eirin Maria Kvandal (NOR) – 441 Pkt.\n4. Yuki 
- Ito (JPN) – 429 Pkt.\n5. Nozomi Maruyama (JPN) – 421 Pkt.\n6. Anna Odi
- ne Stroem (NOR) – 383 Pkt.\n7. Agnes Reisch (GER) – 377 Pkt.\n8. Lisa 
- Fettner (AUT) – 355 Pkt.\n9. Gyda Westvold Hansen (NOR) – 349 Pkt.\n10
- . Nika Vodan (SLO) – 335 Pkt.\n\nStartliste & Ergebnisse: https://www.fi
- s-ski.com/DB/general/results.html?seasoncode=2027&sectorcode=JP&raceid=782
- 9\nFIS Event-Übersicht: https://www.fis-ski.com/DB/general/event-details.
- html?sectorcode=JP&eventid=63030&seasoncode=2027
+ rope/Berlin) [Quelle: FIS Datenbank]\n\n🏁 Offizielles Ergebnis (Top 10)
+ :\n🥇 Eirin Maria Kvandal (NOR) · 134.0m / 131.5m · 294.8 Pkt.\n🥈 N
+ ika Prevc (SLO) · 128.5m / 128.5m · 291.2 Pkt.\n🥉 Nozomi Maruyama (JP
+ N) · 129.5m / 127.5m · 288.6 Pkt.\n4. Frida Westman (SWE) · 130.0m / 12
+ 8.5m · 281.9 Pkt.\n5. Selina Freitag (GER) · 127.0m / 123.5m · 264.7 Pk
+ t.\n6. Gyda Westvold Hansen (NOR) · 125.5m / 122.0m · 257.6 Pkt.\n7. Yuk
+ i Ito (JPN) · 120.0m / 124.0m · 256.9 Pkt.\n8. Josephine Pagnier (FRA) 
+ · 119.0m / 124.5m · 251.9 Pkt.\n9. Heidi Dyhre Traaserud (NOR) · 118.5m
+  / 123.5m · 250.8 Pkt.\n10. Ingvild Synnoeve Midtskogen (NOR) · 118.5m /
+  120.0m · 247.9 Pkt.\n\n🏆 Aktueller Gesamtweltcup Damen (Top 10):\n1. 
+ Nika Prevc (SLO) – 800 Pkt.\n2. Eirin Maria Kvandal (NOR) – 541 Pkt.\n
+ 3. Ingvild Synnoeve Midtskogen (NOR) – 508 Pkt.\n4. Nozomi Maruyama (JPN
+ ) – 481 Pkt.\n5. Yuki Ito (JPN) – 465 Pkt.\n6. Anna Odine Stroem (NOR)
+  – 403 Pkt.\n7. Gyda Westvold Hansen (NOR) – 389 Pkt.\n8. Agnes Reisch
+  (GER) – 388 Pkt.\n9. Lisa Fettner (AUT) – 370 Pkt.\n10. Nika Vodan (S
+ LO) – 351 Pkt.\n\nStartliste & Ergebnisse: https://www.fis-ski.com/DB/ge
+ neral/results.html?seasoncode=2027&sectorcode=JP&raceid=7829\nFIS Event-Ü
+ bersicht: https://www.fis-ski.com/DB/general/event-details.html?sectorcode
+ =JP&eventid=63030&seasoncode=2027
 LOCATION:Oberstdorf\, GER
-URL:https://live.fis-ski.com/jp-0329/results-pda.htm
+URL:https://www.fis-ski.com/DB/general/results.html?seasoncode=2027&sectorc
+ ode=JP&raceid=7829
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7830@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20261229T153000Z
 DTEND:20261229T173000Z
 SUMMARY:🎿 WC Herren: Oberstdorf – Einzel (Großschanze)
@@ -679,7 +682,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7833@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20261231T130000Z
 DTEND:20261231T150000Z
 SUMMARY:🎿 WC Damen: Garmisch-Partenkirchen – Einzel (Großschanze)
@@ -687,10 +690,16 @@ DESCRIPTION:Wettbewerb: FIS Skispringen – Weltcup\nDisziplin: Einzel (Gro
  ßschanze) (Damen)\nOrt: Garmisch-Partenkirchen (GER)\nSchanze: HS 142\nSt
  artzeit (Ortszeit): 14:00 (Europe/Berlin) [Quelle: FIS Event-Programm]\n\n
  🔴 FIS Live-Ticker: https://live.fis-ski.com/jp-0332/results-pda.htm\n\n
- Startliste & Ergebnisse: https://www.fis-ski.com/DB/general/results.html?s
- easoncode=2027&sectorcode=JP&raceid=7833\nFIS Event-Übersicht: https://ww
- w.fis-ski.com/DB/general/event-details.html?sectorcode=JP&eventid=63031&se
- asoncode=2027
+ 🏆 Aktueller Gesamtweltcup Damen (Top 10):\n1. Nika Prevc (SLO) – 800 
+ Pkt.\n2. Eirin Maria Kvandal (NOR) – 541 Pkt.\n3. Ingvild Synnoeve Midts
+ kogen (NOR) – 508 Pkt.\n4. Nozomi Maruyama (JPN) – 481 Pkt.\n5. Yuki I
+ to (JPN) – 465 Pkt.\n6. Anna Odine Stroem (NOR) – 403 Pkt.\n7. Gyda We
+ stvold Hansen (NOR) – 389 Pkt.\n8. Agnes Reisch (GER) – 388 Pkt.\n9. L
+ isa Fettner (AUT) – 370 Pkt.\n10. Nika Vodan (SLO) – 351 Pkt.\n\nStart
+ liste & Ergebnisse: https://www.fis-ski.com/DB/general/results.html?season
+ code=2027&sectorcode=JP&raceid=7833\nFIS Event-Übersicht: https://www.fis
+ -ski.com/DB/general/event-details.html?sectorcode=JP&eventid=63031&seasonc
+ ode=2027
 LOCATION:Garmisch-Partenkirchen\, GER
 URL:https://live.fis-ski.com/jp-0332/results-pda.htm
 STATUS:CONFIRMED
@@ -699,7 +708,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7835@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20270101T153000Z
 DTEND:20270101T173000Z
 SUMMARY:🎿 WC Herren: Garmisch-Partenkirchen – Einzel (Großschanze)
@@ -719,7 +728,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7838@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20270102T143000Z
 DTEND:20270102T163000Z
 SUMMARY:🎿 WC Damen: Innsbruck – Einzel (Großschanze)
@@ -738,7 +747,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7839@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20270103T153000Z
 DTEND:20270103T173000Z
 SUMMARY:🎿 WC Herren: Innsbruck – Einzel (Großschanze)
@@ -757,7 +766,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7842@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20270105T131500Z
 DTEND:20270105T151500Z
 SUMMARY:🎿 WC Damen: Bischofshofen – Einzel (Großschanze)
@@ -777,7 +786,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7843@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20270106T153000Z
 DTEND:20270106T173000Z
 SUMMARY:🎿 WC Herren: Bischofshofen – Einzel (Großschanze)
@@ -797,7 +806,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7845@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20270109T133000Z
 DTEND:20270109T153000Z
 SUMMARY:🎿 WC Damen: Ljubno – Einzel (Normalschanze)
@@ -816,7 +825,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7847@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20270110T133000Z
 DTEND:20270110T153000Z
 SUMMARY:🎿 WC Damen: Ljubno – Einzel (Normalschanze)
@@ -835,7 +844,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7849@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20270115T073000Z
 DTEND:20270115T093000Z
 SUMMARY:🎿 WC Damen: Zhangjiakou – Einzel (Großschanze)
@@ -854,7 +863,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7851@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20270116T073000Z
 DTEND:20270116T093000Z
 SUMMARY:🎿 WC Damen: Zhangjiakou – Einzel (Großschanze)
@@ -873,7 +882,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7855@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20270116T150000Z
 DTEND:20270116T171500Z
 SUMMARY:🎿 WC Herren: Zakopane – Team (Großschanze)
@@ -892,7 +901,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7857@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20270117T150000Z
 DTEND:20270117T170000Z
 SUMMARY:🎿 WC Herren: Zakopane – Einzel (Großschanze)
@@ -911,7 +920,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7853@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20270119T071500Z
 DTEND:20270119T091500Z
 SUMMARY:🎿 WC Damen: Zao – Einzel (Normalschanze)
@@ -930,7 +939,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7854@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20270120T071500Z
 DTEND:20270120T091500Z
 SUMMARY:🎿 WC Damen: Zao – Einzel (Normalschanze)
@@ -949,7 +958,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7860@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20270122T073000Z
 DTEND:20270122T093000Z
 SUMMARY:🎿 WC Damen: Sapporo – Einzel (Großschanze)
@@ -968,7 +977,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7858@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20270123T043000Z
 DTEND:20270123T064500Z
 SUMMARY:🎿 WC Mixed: Sapporo – Mixed-Team (Großschanze)
@@ -987,7 +996,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7862@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20270123T071500Z
 DTEND:20270123T091500Z
 SUMMARY:🎿 WC Herren: Sapporo – Einzel (Großschanze)
@@ -1006,7 +1015,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7863@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20270124T020000Z
 DTEND:20270124T040000Z
 SUMMARY:🎿 WC Herren: Sapporo – Einzel (Großschanze)
@@ -1025,7 +1034,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7864@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20270129T151000Z
 DTEND:20270129T172500Z
 SUMMARY:🎿 WC Mixed: Willingen – Mixed-Team (Großschanze)
@@ -1044,7 +1053,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7867@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20270130T124500Z
 DTEND:20270130T144500Z
 SUMMARY:🎿 WC Damen: Willingen – Einzel (Großschanze)
@@ -1063,7 +1072,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7868@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20270130T151000Z
 DTEND:20270130T171000Z
 SUMMARY:🎿 WC Herren: Willingen – Einzel (Großschanze)
@@ -1082,7 +1091,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7869@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20270131T121500Z
 DTEND:20270131T141500Z
 SUMMARY:🎿 WC Damen: Willingen – Einzel (Großschanze)
@@ -1101,7 +1110,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7870@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20270131T150500Z
 DTEND:20270131T170500Z
 SUMMARY:🎿 WC Herren: Willingen – Einzel (Großschanze)
@@ -1120,7 +1129,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7873@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:🎿 WC Damen: Lake Placid – Einzel (Großschanze)
@@ -1140,7 +1149,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7874@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART;VALUE=DATE:20270206
 DTEND;VALUE=DATE:20270207
 SUMMARY:🎿 WC Herren: Lake Placid – Einzel (Großschanze)
@@ -1160,7 +1169,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7876@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART;VALUE=DATE:20270207
 DTEND;VALUE=DATE:20270208
 SUMMARY:🎿 WC Mixed: Lake Placid – Mixed-Team (Großschanze)
@@ -1180,7 +1189,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7878@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20270211T141500Z
 DTEND:20270211T161500Z
 SUMMARY:🎿 WC Damen: Lahti – Einzel (Großschanze)
@@ -1199,7 +1208,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7879@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20270212T135000Z
 DTEND:20270212T155000Z
 SUMMARY:🎿 WC Damen: Lahti – Einzel (Großschanze)
@@ -1218,7 +1227,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7881@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20270213T140500Z
 DTEND:20270213T162000Z
 SUMMARY:🎿 WC Herren: Lahti – Team (Großschanze)
@@ -1237,7 +1246,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7882@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20270214T154500Z
 DTEND:20270214T174500Z
 SUMMARY:🎿 WC Herren: Lahti – Einzel (Großschanze)
@@ -1256,7 +1265,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7886@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20270218T143000Z
 DTEND:20270218T163000Z
 SUMMARY:🎿 WC Damen: Vikersund – Skifliegen Einzel
@@ -1275,7 +1284,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7884@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20270220T124500Z
 DTEND:20270220T144500Z
 SUMMARY:🎿 WC Damen: Villach – Einzel (Normalschanze)
@@ -1294,7 +1303,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7888@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20270220T143000Z
 DTEND:20270220T163000Z
 SUMMARY:🎿 WC Herren: Vikersund – Skifliegen Einzel
@@ -1313,7 +1322,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7885@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20270221T124500Z
 DTEND:20270221T144500Z
 SUMMARY:🎿 WC Damen: Villach – Einzel (Normalschanze)
@@ -1332,7 +1341,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7889@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20270221T151500Z
 DTEND:20270221T171500Z
 SUMMARY:🎿 WC Herren: Vikersund – Skifliegen Einzel
@@ -1351,7 +1360,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-8038@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART;VALUE=DATE:20270225
 DTEND;VALUE=DATE:20270226
 SUMMARY:🏆 WM Damen: Falun – Team (Normalschanze)
@@ -1370,7 +1379,7 @@ CATEGORIES:Skispringen,Nordische Ski-WM
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7920@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART;VALUE=DATE:20270226
 DTEND;VALUE=DATE:20270227
 SUMMARY:🏆 WM Damen: Falun – Einzel (Normalschanze)
@@ -1389,7 +1398,7 @@ CATEGORIES:Skispringen,Nordische Ski-WM
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7922@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART;VALUE=DATE:20270227
 DTEND;VALUE=DATE:20270228
 SUMMARY:🏆 WM Mixed: Falun – Mixed-Team (Normalschanze)
@@ -1409,7 +1418,7 @@ CATEGORIES:Skispringen,Nordische Ski-WM
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7924@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART;VALUE=DATE:20270228
 DTEND;VALUE=DATE:20270301
 SUMMARY:🏆 WM Herren: Falun – Einzel (Normalschanze)
@@ -1428,7 +1437,7 @@ CATEGORIES:Skispringen,Nordische Ski-WM
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7926@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART;VALUE=DATE:20270304
 DTEND;VALUE=DATE:20270305
 SUMMARY:🏆 WM Herren: Falun – Team (Großschanze)
@@ -1447,7 +1456,7 @@ CATEGORIES:Skispringen,Nordische Ski-WM
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7928@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270306
 SUMMARY:🏆 WM Damen: Falun – Einzel (Großschanze)
@@ -1466,7 +1475,7 @@ CATEGORIES:Skispringen,Nordische Ski-WM
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7930@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART;VALUE=DATE:20270306
 DTEND;VALUE=DATE:20270307
 SUMMARY:🏆 WM Herren: Falun – Einzel (Großschanze)
@@ -1485,7 +1494,7 @@ CATEGORIES:Skispringen,Nordische Ski-WM
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7892@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART;VALUE=DATE:20270313
 DTEND;VALUE=DATE:20270314
 SUMMARY:🎿 WC Damen: Oslo – Einzel (Großschanze)
@@ -1504,7 +1513,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7893@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART;VALUE=DATE:20270313
 DTEND;VALUE=DATE:20270314
 SUMMARY:🎿 WC Herren: Oslo – Einzel (Großschanze)
@@ -1523,7 +1532,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7894@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART;VALUE=DATE:20270314
 DTEND;VALUE=DATE:20270315
 SUMMARY:🎿 WC Damen: Oslo – Einzel (Großschanze)
@@ -1542,7 +1551,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7895@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART;VALUE=DATE:20270314
 DTEND;VALUE=DATE:20270315
 SUMMARY:🎿 WC Herren: Oslo – Einzel (Großschanze)
@@ -1561,7 +1570,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7897@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20270319T140000Z
 DTEND:20270319T160000Z
 SUMMARY:🎿 WC Herren: Planica – Skifliegen Einzel
@@ -1580,7 +1589,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7899@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20270320T083000Z
 DTEND:20270320T104500Z
 SUMMARY:🎿 WC Herren: Planica – Team (Skifliegen)
@@ -1599,7 +1608,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7898@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20270320T143000Z
 DTEND:20270320T163000Z
 SUMMARY:🎿 WC Damen: Planica – Skifliegen Einzel
@@ -1618,7 +1627,7 @@ CATEGORIES:Skispringen,Weltcup
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-jp-race-7900@fis-skispringen-kalender
-DTSTAMP:20261228T051832Z
+DTSTAMP:20261228T171605Z
 DTSTART:20270321T090000Z
 DTEND:20270321T110000Z
 SUMMARY:🎿 WC Herren: Planica – Skifliegen Einzel
