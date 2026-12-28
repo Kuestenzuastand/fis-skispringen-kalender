@@ -1,14 +1,14 @@
 {
-  "generated_utc": "2026-12-20T17:19:45.524034+00:00",
+  "generated_utc": "2026-12-28T05:18:32.718832+00:00",
   "seasons": [
     2027,
     2028
   ],
   "total_events": 124,
-  "timed_from_fis_db": 39,
-  "timed_from_fis_pdf": 60,
-  "all_day_pending": 25,
-  "events_with_results": 39,
+  "timed_from_fis_db": 43,
+  "timed_from_fis_pdf": 59,
+  "all_day_pending": 22,
+  "events_with_results": 41,
   "events_with_live_codex": 124,
   "standings_overall_wc": {
     "men": [
@@ -1341,7 +1341,7 @@
       "is_team": false,
       "cancelled": false,
       "hill_info": null,
-      "has_results": false
+      "has_results": true
     },
     {
       "race_id": "7829",
@@ -1373,7 +1373,7 @@
       "is_team": false,
       "cancelled": false,
       "hill_info": null,
-      "has_results": false
+      "has_results": true
     },
     {
       "race_id": "7830",
@@ -2256,6 +2256,38 @@
       "has_results": false
     },
     {
+      "race_id": "7883",
+      "codex": "0353",
+      "category": "WC",
+      "place": "Villach",
+      "country": "AUT",
+      "date": "2027-02-20",
+      "start_utc": "2027-02-20T11:15:00+00:00",
+      "gender": "l",
+      "discipline": "Qualifikation – Einzel (Normalschanze)",
+      "is_qualification": true,
+      "is_team": false,
+      "cancelled": false,
+      "hill_info": null,
+      "has_results": false
+    },
+    {
+      "race_id": "7884",
+      "codex": "0354",
+      "category": "WC",
+      "place": "Villach",
+      "country": "AUT",
+      "date": "2027-02-20",
+      "start_utc": "2027-02-20T12:45:00+00:00",
+      "gender": "l",
+      "discipline": "Einzel (Normalschanze)",
+      "is_qualification": false,
+      "is_team": false,
+      "cancelled": false,
+      "hill_info": null,
+      "has_results": false
+    },
+    {
       "race_id": "7888",
       "codex": "0054",
       "category": "WC",
@@ -2272,29 +2304,13 @@
       "has_results": false
     },
     {
-      "race_id": "7883",
-      "codex": "0353",
+      "race_id": "7885",
+      "codex": "0052",
       "category": "WC",
       "place": "Villach",
       "country": "AUT",
-      "date": "2027-02-20",
-      "start_utc": null,
-      "gender": "l",
-      "discipline": "Qualifikation – Einzel (Normalschanze)",
-      "is_qualification": true,
-      "is_team": false,
-      "cancelled": false,
-      "hill_info": null,
-      "has_results": false
-    },
-    {
-      "race_id": "7884",
-      "codex": "0354",
-      "category": "WC",
-      "place": "Villach",
-      "country": "AUT",
-      "date": "2027-02-20",
-      "start_utc": null,
+      "date": "2027-02-21",
+      "start_utc": "2027-02-21T12:45:00+00:00",
       "gender": "l",
       "discipline": "Einzel (Normalschanze)",
       "is_qualification": false,
@@ -2313,22 +2329,6 @@
       "start_utc": "2027-02-21T15:15:00+00:00",
       "gender": "m",
       "discipline": "Skifliegen Einzel",
-      "is_qualification": false,
-      "is_team": false,
-      "cancelled": false,
-      "hill_info": null,
-      "has_results": false
-    },
-    {
-      "race_id": "7885",
-      "codex": "0052",
-      "category": "WC",
-      "place": "Villach",
-      "country": "AUT",
-      "date": "2027-02-21",
-      "start_utc": null,
-      "gender": "l",
-      "discipline": "Einzel (Normalschanze)",
       "is_qualification": false,
       "is_team": false,
       "cancelled": false,
