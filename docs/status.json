@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-31T05:16:58.281834+00:00",
+  "generated_utc": "2026-12-31T17:16:10.127190+00:00",
   "seasons": [
     2027,
     2028
@@ -8,7 +8,7 @@
   "timed_from_fis_db": 47,
   "timed_from_fis_pdf": 55,
   "all_day_pending": 22,
-  "events_with_results": 45,
+  "events_with_results": 46,
   "events_with_live_codex": 124,
   "standings_overall_wc": {
     "men": [
@@ -396,218 +396,218 @@
         "rank": 1,
         "name": "Nika Prevc",
         "nation": "SLO",
-        "points": 800,
+        "points": 880,
         "competitorId": "222153"
       },
       {
         "rank": 2,
         "name": "Eirin Maria Kvandal",
         "nation": "NOR",
-        "points": 541,
+        "points": 556,
         "competitorId": "227274"
       },
       {
         "rank": 3,
         "name": "Ingvild Synnoeve Midtskogen",
         "nation": "NOR",
-        "points": 508,
+        "points": 532,
         "competitorId": "270906"
       },
       {
         "rank": 4,
         "name": "Nozomi Maruyama",
         "nation": "JPN",
-        "points": 481,
+        "points": 510,
         "competitorId": "174083"
       },
       {
         "rank": 5,
-        "name": "Yuki Ito",
-        "nation": "JPN",
-        "points": 465,
-        "competitorId": "134975"
-      },
-      {
-        "rank": 6,
         "name": "Anna Odine Stroem",
         "nation": "NOR",
-        "points": 403,
+        "points": 503,
         "competitorId": "180411"
       },
       {
+        "rank": 6,
+        "name": "Yuki Ito",
+        "nation": "JPN",
+        "points": 491,
+        "competitorId": "134975"
+      },
+      {
         "rank": 7,
-        "name": "Gyda Westvold Hansen",
-        "nation": "NOR",
-        "points": 389,
-        "competitorId": "234928"
+        "name": "Agnes Reisch",
+        "nation": "GER",
+        "points": 433,
+        "competitorId": "183861"
       },
       {
         "rank": 8,
-        "name": "Agnes Reisch",
-        "nation": "GER",
-        "points": 388,
-        "competitorId": "183861"
+        "name": "Gyda Westvold Hansen",
+        "nation": "NOR",
+        "points": 405,
+        "competitorId": "234928"
       },
       {
         "rank": 9,
         "name": "Lisa Fettner",
         "nation": "AUT",
-        "points": 370,
+        "points": 377,
         "competitorId": "189072"
       },
       {
         "rank": 10,
         "name": "Nika Vodan",
         "nation": "SLO",
-        "points": 351,
+        "points": 371,
         "competitorId": "185807"
       },
       {
         "rank": 11,
         "name": "Frida Westman",
         "nation": "SWE",
-        "points": 316,
+        "points": 366,
         "competitorId": "201394"
       },
       {
         "rank": 12,
-        "name": "Abigail Strate",
-        "nation": "CAN",
-        "points": 292,
-        "competitorId": "203125"
+        "name": "Josephine Pagnier",
+        "nation": "FRA",
+        "points": 319,
+        "competitorId": "188722"
       },
       {
         "rank": 13,
-        "name": "Josephine Pagnier",
-        "nation": "FRA",
-        "points": 279,
-        "competitorId": "188722"
+        "name": "Abigail Strate",
+        "nation": "CAN",
+        "points": 314,
+        "competitorId": "203125"
       },
       {
         "rank": 14,
         "name": "Heidi Dyhre Traaserud",
         "nation": "NOR",
-        "points": 256,
+        "points": 274,
         "competitorId": "223150"
       },
       {
         "rank": 15,
         "name": "Ping Zeng",
         "nation": "CHN",
-        "points": 203,
+        "points": 216,
         "competitorId": "237730"
       },
       {
         "rank": 16,
-        "name": "Selina Freitag",
-        "nation": "GER",
-        "points": 179,
-        "competitorId": "196441"
+        "name": "Sofia Mattila",
+        "nation": "FIN",
+        "points": 194,
+        "competitorId": "261708"
       },
       {
         "rank": 17,
-        "name": "Sofia Mattila",
-        "nation": "FIN",
-        "points": 158,
-        "competitorId": "261708"
+        "name": "Selina Freitag",
+        "nation": "GER",
+        "points": 190,
+        "competitorId": "196441"
       },
       {
         "rank": 18,
         "name": "Luisa Goerlich",
         "nation": "GER",
-        "points": 140,
+        "points": 141,
         "competitorId": "173114"
       },
       {
         "rank": 19,
+        "name": "Anna Twardosz",
+        "nation": "POL",
+        "points": 137,
+        "competitorId": "190207"
+      },
+      {
+        "rank": 19,
+        "name": "Yuka Seto",
+        "nation": "JPN",
+        "points": 137,
+        "competitorId": "159620"
+      },
+      {
+        "rank": 21,
+        "name": "Hannah Wiegele",
+        "nation": "AUT",
+        "points": 135,
+        "competitorId": "226380"
+      },
+      {
+        "rank": 22,
         "name": "Jenny Rautionaho",
         "nation": "FIN",
         "points": 130,
         "competitorId": "161100"
       },
       {
-        "rank": 20,
-        "name": "Yuka Seto",
-        "nation": "JPN",
-        "points": 127,
-        "competitorId": "159620"
-      },
-      {
-        "rank": 21,
-        "name": "Anna Twardosz",
-        "nation": "POL",
-        "points": 123,
-        "competitorId": "190207"
-      },
-      {
-        "rank": 21,
-        "name": "Hannah Wiegele",
-        "nation": "AUT",
-        "points": 123,
-        "competitorId": "226380"
-      },
-      {
         "rank": 23,
+        "name": "Alexandria Loutitt",
+        "nation": "CAN",
+        "points": 125,
+        "competitorId": "245487"
+      },
+      {
+        "rank": 24,
+        "name": "Anna-Fay Scharfenberg",
+        "nation": "GER",
+        "points": 124,
+        "competitorId": "262120"
+      },
+      {
+        "rank": 25,
         "name": "Sara Takanashi",
         "nation": "JPN",
         "points": 113,
         "competitorId": "153102"
       },
       {
-        "rank": 24,
+        "rank": 26,
         "name": "Jessica Malsiner",
         "nation": "ITA",
         "points": 93,
         "competitorId": "201632"
       },
       {
-        "rank": 24,
-        "name": "Alexandria Loutitt",
-        "nation": "CAN",
-        "points": 93,
-        "competitorId": "245487"
-      },
-      {
-        "rank": 26,
+        "rank": 27,
         "name": "Ringo Miyajima",
         "nation": "JPN",
         "points": 68,
         "competitorId": "228988"
       },
       {
-        "rank": 27,
+        "rank": 28,
+        "name": "Maja Kovacic",
+        "nation": "SLO",
+        "points": 65,
+        "competitorId": "254748"
+      },
+      {
+        "rank": 28,
         "name": "Julia Muehlbacher",
         "nation": "AUT",
         "points": 65,
         "competitorId": "212446"
       },
       {
-        "rank": 28,
-        "name": "Anna-Fay Scharfenberg",
-        "nation": "GER",
-        "points": 64,
-        "competitorId": "262120"
-      },
-      {
-        "rank": 29,
-        "name": "Maja Kovacic",
-        "nation": "SLO",
-        "points": 61,
-        "competitorId": "254748"
-      },
-      {
         "rank": 30,
-        "name": "Taja Bodlaj",
-        "nation": "SLO",
-        "points": 45,
-        "competitorId": "251757"
+        "name": "Sina Arnet",
+        "nation": "SUI",
+        "points": 52,
+        "competitorId": "227480"
       },
       {
         "rank": 31,
-        "name": "Sina Arnet",
-        "nation": "SUI",
-        "points": 44,
-        "competitorId": "227480"
+        "name": "Taja Bodlaj",
+        "nation": "SLO",
+        "points": 50,
+        "competitorId": "251757"
       },
       {
         "rank": 32,
@@ -617,53 +617,53 @@
         "competitorId": "197320"
       },
       {
-        "rank": 33,
+        "rank": 32,
         "name": "Kira Maria Kapustikova",
         "nation": "SVK",
-        "points": 31,
+        "points": 34,
         "competitorId": "261055"
       },
       {
         "rank": 34,
+        "name": "Yuzuki Sato",
+        "nation": "JPN",
+        "points": 33,
+        "competitorId": "253136"
+      },
+      {
+        "rank": 35,
         "name": "Bing Dong",
         "nation": "CHN",
         "points": 25,
         "competitorId": "172150"
       },
       {
-        "rank": 34,
+        "rank": 35,
         "name": "Kjersti Graesli",
         "nation": "NOR",
         "points": 25,
         "competitorId": "270907"
       },
       {
-        "rank": 34,
+        "rank": 35,
         "name": "Juliane Seyfarth",
         "nation": "GER",
         "points": 25,
         "competitorId": "97562"
       },
       {
-        "rank": 37,
-        "name": "Yuzuki Sato",
-        "nation": "JPN",
-        "points": 24,
-        "competitorId": "253136"
+        "rank": 38,
+        "name": "Josie Johnson",
+        "nation": "USA",
+        "points": 21,
+        "competitorId": "258828"
       },
       {
-        "rank": 38,
+        "rank": 39,
         "name": "Oosa Thure",
         "nation": "FIN",
         "points": 18,
         "competitorId": "276236"
-      },
-      {
-        "rank": 39,
-        "name": "Josie Johnson",
-        "nation": "USA",
-        "points": 15,
-        "competitorId": "258828"
       },
       {
         "rank": 40,
@@ -716,6 +716,13 @@
       },
       {
         "rank": 47,
+        "name": "Tara Geraghty-Moats",
+        "nation": "USA",
+        "points": 2,
+        "competitorId": "120490"
+      },
+      {
+        "rank": 48,
         "name": "Ajda Kosnjek",
         "nation": "SLO",
         "points": 1,
@@ -1435,14 +1442,14 @@
       "place": "Garmisch-Partenkirchen",
       "country": "GER",
       "date": "2026-12-31",
-      "start_utc": "2026-12-31T13:00:00+00:00",
+      "start_utc": "2026-12-31T13:05:00+00:00",
       "gender": "l",
       "discipline": "Einzel (Großschanze)",
       "is_qualification": false,
       "is_team": false,
       "cancelled": false,
       "hill_info": null,
-      "has_results": false
+      "has_results": true
     },
     {
       "race_id": "7832",
