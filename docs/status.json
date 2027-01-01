@@ -1,12 +1,12 @@
 {
-  "generated_utc": "2027-01-01T05:18:00.816991+00:00",
+  "generated_utc": "2027-01-01T22:40:52.765545+00:00",
   "seasons": [
     2027,
     2028
   ],
   "total_events": 124,
-  "timed_from_fis_db": 47,
-  "timed_from_fis_pdf": 55,
+  "timed_from_fis_db": 55,
+  "timed_from_fis_pdf": 47,
   "all_day_pending": 22,
   "events_with_results": 47,
   "events_with_live_codex": 124,
@@ -16,126 +16,126 @@
         "rank": 1,
         "name": "Stephan Embacher",
         "nation": "AUT",
-        "points": 726,
+        "points": 771,
         "competitorId": "229566"
       },
       {
         "rank": 2,
         "name": "Marius Lindvik",
         "nation": "NOR",
-        "points": 623,
+        "points": 683,
         "competitorId": "174872"
       },
       {
         "rank": 3,
         "name": "Ren Nikaido",
         "nation": "JPN",
-        "points": 460,
+        "points": 510,
         "competitorId": "194909"
       },
       {
         "rank": 4,
         "name": "Maximilian Ortner",
         "nation": "AUT",
-        "points": 448,
+        "points": 472,
         "competitorId": "209633"
       },
       {
         "rank": 5,
-        "name": "Ryoyu Kobayashi",
-        "nation": "JPN",
-        "points": 420,
-        "competitorId": "155620"
-      },
-      {
-        "rank": 6,
-        "name": "Raffael Zimmermann",
-        "nation": "AUT",
-        "points": 404,
-        "competitorId": "204073"
-      },
-      {
-        "rank": 7,
         "name": "Jan Hoerl",
         "nation": "AUT",
-        "points": 374,
+        "points": 454,
         "competitorId": "197640"
       },
       {
+        "rank": 6,
+        "name": "Ryoyu Kobayashi",
+        "nation": "JPN",
+        "points": 427,
+        "competitorId": "155620"
+      },
+      {
+        "rank": 7,
+        "name": "Raffael Zimmermann",
+        "nation": "AUT",
+        "points": 415,
+        "competitorId": "204073"
+      },
+      {
         "rank": 8,
-        "name": "Anze Lanisek",
-        "nation": "SLO",
-        "points": 325,
-        "competitorId": "162711"
+        "name": "Gregor Deschwanden",
+        "nation": "SUI",
+        "points": 352,
+        "competitorId": "124118"
       },
       {
         "rank": 9,
+        "name": "Anze Lanisek",
+        "nation": "SLO",
+        "points": 343,
+        "competitorId": "162711"
+      },
+      {
+        "rank": 10,
         "name": "Isak Andreas Langmo",
         "nation": "NOR",
         "points": 320,
         "competitorId": "253455"
       },
       {
-        "rank": 10,
-        "name": "Daniel Tschofenig",
+        "rank": 11,
+        "name": "Clemens Aigner",
         "nation": "AUT",
-        "points": 313,
-        "competitorId": "196759"
+        "points": 318,
+        "competitorId": "128447"
       },
       {
-        "rank": 11,
+        "rank": 12,
         "name": "Kristoffer Eriksen Sundal",
         "nation": "NOR",
-        "points": 310,
+        "points": 314,
         "competitorId": "219184"
       },
       {
         "rank": 12,
-        "name": "Clemens Aigner",
+        "name": "Daniel Tschofenig",
         "nation": "AUT",
-        "points": 292,
-        "competitorId": "128447"
-      },
-      {
-        "rank": 13,
-        "name": "Gregor Deschwanden",
-        "nation": "SUI",
-        "points": 252,
-        "competitorId": "124118"
+        "points": 314,
+        "competitorId": "196759"
       },
       {
         "rank": 14,
-        "name": "Sandro Hauswirth",
-        "nation": "SUI",
-        "points": 248,
-        "competitorId": "182595"
-      },
-      {
-        "rank": 15,
         "name": "Kacper Tomasiak",
         "nation": "POL",
-        "points": 242,
+        "points": 274,
         "competitorId": "239625"
       },
       {
+        "rank": 15,
+        "name": "Sandro Hauswirth",
+        "nation": "SUI",
+        "points": 258,
+        "competitorId": "182595"
+      },
+      {
         "rank": 16,
-        "name": "Domen Prevc",
-        "nation": "SLO",
-        "points": 219,
-        "competitorId": "186516"
+        "name": "Naoki Nakamura",
+        "nation": "JPN",
+        "points": 248,
+        "competitorId": "160506"
       },
       {
         "rank": 17,
-        "name": "Naoki Nakamura",
-        "nation": "JPN",
-        "points": 203,
-        "competitorId": "160506"
+        "name": "Domen Prevc",
+        "nation": "SLO",
+        "points": 225,
+        "competitorId": "186516"
       },
       {
         "rank": 18,
         "name": "Halvor Egner Granerud",
         "nation": "NOR",
-        "points": 195,
+        "points": 203,
         "competitorId": "180709"
       },
       {
@@ -161,230 +161,237 @@
       },
       {
         "rank": 22,
+        "name": "Andreas Wellinger",
+        "nation": "GER",
+        "points": 100,
+        "competitorId": "174244"
+      },
+      {
+        "rank": 23,
         "name": "Pius Paschke",
         "nation": "GER",
         "points": 97,
         "competitorId": "99976"
       },
       {
-        "rank": 23,
-        "name": "Antti Aalto",
-        "nation": "FIN",
-        "points": 76,
-        "competitorId": "182547"
-      },
-      {
         "rank": 24,
         "name": "Valentin Foubert",
         "nation": "FRA",
-        "points": 73,
+        "points": 82,
         "competitorId": "212387"
       },
       {
         "rank": 25,
+        "name": "Antti Aalto",
+        "nation": "FIN",
+        "points": 81,
+        "competitorId": "182547"
+      },
+      {
+        "rank": 26,
+        "name": "Roman Koudelka",
+        "nation": "CZE",
+        "points": 79,
+        "competitorId": "104161"
+      },
+      {
+        "rank": 27,
+        "name": "Pawel Wasek",
+        "nation": "POL",
+        "points": 69,
+        "competitorId": "182407"
+      },
+      {
+        "rank": 28,
         "name": "Jason Colby",
         "nation": "USA",
         "points": 68,
         "competitorId": "261496"
       },
       {
-        "rank": 26,
-        "name": "Roman Koudelka",
-        "nation": "CZE",
-        "points": 66,
-        "competitorId": "104161"
-      },
-      {
-        "rank": 27,
-        "name": "Andreas Wellinger",
-        "nation": "GER",
-        "points": 64,
-        "competitorId": "174244"
-      },
-      {
-        "rank": 28,
+        "rank": 29,
         "name": "Yukiya Sato",
         "nation": "JPN",
-        "points": 57,
+        "points": 59,
         "competitorId": "149215"
       },
       {
-        "rank": 29,
+        "rank": 30,
+        "name": "Jakob Steinberger",
+        "nation": "AUT",
+        "points": 58,
+        "competitorId": "221383"
+      },
+      {
+        "rank": 31,
+        "name": "Timi Zajc",
+        "nation": "SLO",
+        "points": 57,
+        "competitorId": "188590"
+      },
+      {
+        "rank": 31,
+        "name": "Luca Roth",
+        "nation": "GER",
+        "points": 57,
+        "competitorId": "188723"
+      },
+      {
+        "rank": 33,
         "name": "Johann Andre Forfang",
         "nation": "NOR",
         "points": 55,
         "competitorId": "147549"
       },
       {
-        "rank": 29,
-        "name": "Pawel Wasek",
-        "nation": "POL",
-        "points": 55,
-        "competitorId": "182407"
-      },
-      {
-        "rank": 31,
+        "rank": 34,
         "name": "Kevin Bickner",
         "nation": "USA",
         "points": 54,
         "competitorId": "173399"
       },
       {
-        "rank": 31,
-        "name": "Timi Zajc",
-        "nation": "SLO",
-        "points": 54,
-        "competitorId": "188590"
-      },
-      {
-        "rank": 33,
+        "rank": 35,
         "name": "Tate Frantz",
         "nation": "USA",
         "points": 48,
         "competitorId": "274243"
       },
       {
-        "rank": 34,
+        "rank": 36,
         "name": "Stefan Kraft",
         "nation": "AUT",
         "points": 46,
         "competitorId": "128286"
       },
       {
-        "rank": 35,
+        "rank": 37,
         "name": "Henry Loher",
         "nation": "USA",
         "points": 41,
         "competitorId": "280175"
       },
       {
-        "rank": 35,
+        "rank": 37,
         "name": "Vladimir Zografski",
         "nation": "BUL",
         "points": 41,
         "competitorId": "111930"
       },
       {
-        "rank": 37,
+        "rank": 39,
         "name": "Danil Vassilyev",
         "nation": "KAZ",
         "points": 37,
         "competitorId": "213180"
       },
       {
-        "rank": 38,
-        "name": "Luca Roth",
-        "nation": "GER",
-        "points": 35,
-        "competitorId": "188723"
-      },
-      {
-        "rank": 39,
-        "name": "Jakob Steinberger",
-        "nation": "AUT",
-        "points": 29,
-        "competitorId": "221383"
-      },
-      {
         "rank": 40,
+        "name": "Kaimar Vagul",
+        "nation": "EST",
+        "points": 29,
+        "competitorId": "238368"
+      },
+      {
+        "rank": 41,
+        "name": "Killian Peier",
+        "nation": "SUI",
+        "points": 23,
+        "competitorId": "153777"
+      },
+      {
+        "rank": 42,
+        "name": "Rok Oblak",
+        "nation": "SLO",
+        "points": 22,
+        "competitorId": "201761"
+      },
+      {
+        "rank": 43,
+        "name": "Lasse Deimel",
+        "nation": "GER",
+        "points": 20,
+        "competitorId": "265203"
+      },
+      {
+        "rank": 44,
         "name": "Karl Geiger",
         "nation": "GER",
         "points": 18,
         "competitorId": "128621"
       },
       {
-        "rank": 41,
-        "name": "Kaimar Vagul",
-        "nation": "EST",
-        "points": 13,
-        "competitorId": "238368"
-      },
-      {
-        "rank": 42,
+        "rank": 45,
         "name": "Ilya Mizernykh",
         "nation": "KAZ",
         "points": 11,
         "competitorId": "239926"
       },
       {
-        "rank": 42,
+        "rank": 45,
         "name": "Yuto Nakamura",
         "nation": "JPN",
         "points": 11,
         "competitorId": "237825"
       },
       {
-        "rank": 44,
-        "name": "Rok Oblak",
-        "nation": "SLO",
-        "points": 10,
-        "competitorId": "201761"
-      },
-      {
-        "rank": 44,
+        "rank": 47,
         "name": "Kasperi Valto",
         "nation": "FIN",
         "points": 10,
         "competitorId": "212624"
       },
       {
-        "rank": 46,
-        "name": "Killian Peier",
-        "nation": "SUI",
-        "points": 8,
-        "competitorId": "153777"
-      },
-      {
-        "rank": 47,
+        "rank": 48,
         "name": "Adrian Thon Gundersrud",
         "nation": "NOR",
         "points": 7,
         "competitorId": "227859"
       },
       {
-        "rank": 48,
+        "rank": 49,
         "name": "Juri Kesseli",
         "nation": "SUI",
         "points": 4,
         "competitorId": "229759"
       },
       {
-        "rank": 48,
+        "rank": 49,
         "name": "Klemens Joniak",
         "nation": "POL",
         "points": 4,
         "competitorId": "229687"
       },
       {
-        "rank": 50,
+        "rank": 51,
         "name": "Niko Kytosaho",
         "nation": "FIN",
         "points": 3,
         "competitorId": "180889"
       },
       {
-        "rank": 50,
+        "rank": 51,
         "name": "Aleksander Zniszczol",
         "nation": "POL",
         "points": 3,
         "competitorId": "128281"
       },
       {
-        "rank": 52,
+        "rank": 53,
         "name": "Maciej Kot",
         "nation": "POL",
         "points": 2,
         "competitorId": "118113"
       },
       {
-        "rank": 52,
+        "rank": 53,
         "name": "Eetu Nousiainen",
         "nation": "FIN",
         "points": 2,
         "competitorId": "196315"
       },
       {
-        "rank": 54,
+        "rank": 55,
         "name": "Rok Masle",
         "nation": "SLO",
         "points": 1,
@@ -1474,7 +1481,7 @@
       "place": "Garmisch-Partenkirchen",
       "country": "GER",
       "date": "2027-01-01",
-      "start_utc": "2027-01-01T15:30:00+00:00",
+      "start_utc": "2027-01-01T14:15:00+00:00",
       "gender": "m",
       "discipline": "Einzel (Großschanze)",
       "is_qualification": false,
@@ -1560,7 +1567,7 @@
       "is_qualification": true,
       "is_team": false,
       "cancelled": false,
-      "hill_info": "HS 142",
+      "hill_info": null,
       "has_results": false
     },
     {
@@ -1576,7 +1583,7 @@
       "is_qualification": false,
       "is_team": false,
       "cancelled": false,
-      "hill_info": "HS 142",
+      "hill_info": null,
       "has_results": false
     },
     {
@@ -1592,7 +1599,7 @@
       "is_qualification": true,
       "is_team": false,
       "cancelled": false,
-      "hill_info": "HS 142",
+      "hill_info": null,
       "has_results": false
     },
     {
@@ -1608,7 +1615,7 @@
       "is_qualification": false,
       "is_team": false,
       "cancelled": false,
-      "hill_info": "HS 142",
+      "hill_info": null,
       "has_results": false
     },
     {
