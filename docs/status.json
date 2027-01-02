@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2027-01-01T22:40:52.765545+00:00",
+  "generated_utc": "2027-01-02T12:07:50.065633+00:00",
   "seasons": [
     2027,
     2028
@@ -8,7 +8,7 @@
   "timed_from_fis_db": 55,
   "timed_from_fis_pdf": 47,
   "all_day_pending": 22,
-  "events_with_results": 47,
+  "events_with_results": 49,
   "events_with_live_codex": 124,
   "standings_overall_wc": {
     "men": [
@@ -1504,7 +1504,7 @@
       "is_team": false,
       "cancelled": false,
       "hill_info": null,
-      "has_results": false
+      "has_results": true
     },
     {
       "race_id": "7838",
@@ -1536,7 +1536,7 @@
       "is_team": false,
       "cancelled": false,
       "hill_info": null,
-      "has_results": false
+      "has_results": true
     },
     {
       "race_id": "7839",
